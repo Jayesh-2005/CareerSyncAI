@@ -1,0 +1,270 @@
+const jwt = require('jsonwebtoken');
+const User = require('../models/User');
+const { hashPassword, comparePassword } = require('../utils/hash');
+
+// Generate JWT Token
+const generateToken = (id) => {
+  return jwt.sign({ id }, process.env.JWT_SECRET, {
+    expiresIn: process.env.JWT_EXPIRE || '7d',
+  });
+};
+
+// @desc    Register a new user
+// @route   POST /api/auth/register
+// @access  Public
+const register = async (req, res) => {
+  try {
+    const {
+      name,
+      email,
+      password,
+      confirmPassword,
+      role,
+      education10th,
+      education12th,
+      skills,
+      areasOfInterest,
+    } = req.body;
+
+    const normalizedEmail = email?.trim().toLowerCase();
+
+    if (!name || !normalizedEmail || !password) {
+      return res.status(400).json({ message: 'Please provide your name, email, and password.' });
+    }
+
+    if (password !== confirmPassword) {
+      return res.status(400).json({ message: 'Passwords do not match.' });
+    }
+
+    if (password.length < 6) {
+      return res.status(400).json({ message: 'Password must be at least 6 characters long.' });
+    }
+
+    const userExists = await User.findOne({ email: normalizedEmail });
+    if (userExists) {
+      return res.status(400).json({ message: 'User already exists' });
+    }
+
+    const normalizedSkills = Array.isArray(skills) ? skills.filter(Boolean) : [];
+    const normalizedInterests = Array.isArray(areasOfInterest) ? areasOfInterest.filter(Boolean) : [];
+
+    const hashedPassword = await hashPassword(password);
+
+    let profileCompletion = 0;
+    const completionFields = [
+      name,
+      email,
+      password,
+      education10th?.board,
+      education10th?.schoolName,
+      education10th?.medium,
+      education10th?.overallPercentage,
+      education12th?.stream,
+      education12th?.schoolName,
+      education12th?.medium,
+      education12th?.overallPercentage,
+      normalizedSkills.length > 0,
+      normalizedInterests.length > 0,
+    ];
+
+    const completedCount = completionFields.filter(Boolean).length;
+    profileCompletion = Math.round((completedCount / completionFields.length) * 100);
+
+    const user = await User.create({
+      name,
+      email,
+      password: hashedPassword,
+      role: role || 'student',
+      education10th,
+      education12th,
+      skills: normalizedSkills,
+      areasOfInterest: normalizedInterests,
+      careerInterests: normalizedInterests,
+      registrationCompleted: true,
+      profileCompletion,
+    });
+
+    const token = generateToken(user._id);
+
+    res.status(201).json({
+      success: true,
+      message: 'Registration completed successfully.',
+      token,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+      },
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Login user
+// @route   POST /api/auth/login
+// @access  Public
+const login = async (req, res) => {
+  try {
+    console.log('Login request received:', { email: req.body.email });
+    const { email, password } = req.body;
+
+    if (!email || !password) {
+      return res.status(400).json({ message: 'Please provide email and password' });
+    }
+
+    const normalizedEmail = email?.trim().toLowerCase();
+    console.log('Searching for user with email:', normalizedEmail);
+    const user = await User.findOne({ email: normalizedEmail }).select('+password');
+    if (!user) {
+      console.log('User not found');
+      return res.status(401).json({ message: 'Invalid credentials' });
+    }
+
+    if (!user.isActive) {
+      console.log('User account inactive');
+      return res.status(401).json({ message: 'Account is inactive' });
+    }
+
+    console.log('Comparing password');
+    const isPasswordMatch = await comparePassword(password, user.password);
+    if (!isPasswordMatch) {
+      console.log('Password mismatch');
+      return res.status(401).json({ message: 'Invalid credentials' });
+    }
+
+    user.lastLogin = Date.now();
+    await user.save({ validateBeforeSave: false });
+
+    const token = generateToken(user._id);
+    console.log('Login successful for user:', user.email);
+
+    res.json({
+      success: true,
+      token,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        education10th: user.education10th,
+        education12th: user.education12th,
+        skills: user.skills,
+        areasOfInterest: user.areasOfInterest,
+        careerInterests: user.careerInterests,
+        skillRatings: user.skillRatings,
+        profileCompletion: user.profileCompletion,
+        assessmentProgress: user.assessmentProgress,
+        assessmentStatus: user.assessmentStatus,
+        assessmentScore: user.assessmentScore,
+      },
+    });
+  } catch (error) {
+    console.error('Login error:', error);
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Get user profile
+// @route   GET /api/auth/profile
+// @access  Private
+const getProfile = async (req, res) => {
+  try {
+    const user = await User.findById(req.user.id);
+
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    res.json({
+      success: true,
+      user,
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Update user profile
+// @route   PUT /api/auth/profile
+// @access  Private
+const updateProfile = async (req, res) => {
+  try {
+    const { name, school, grade, academicProfile } = req.body;
+
+    const user = await User.findById(req.user.id);
+
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    // Update fields
+    if (name) user.name = name;
+    if (school) user.school = school;
+    if (grade) user.grade = grade;
+    if (academicProfile) user.academicProfile = academicProfile;
+
+    // Calculate profile completion
+    let completedFields = 0;
+    const totalFields = 4; // name, email, school, grade
+
+    if (user.name) completedFields++;
+    if (user.email) completedFields++;
+    if (user.school) completedFields++;
+    if (user.grade) completedFields++;
+
+    user.profileCompletion = Math.round((completedFields / totalFields) * 100);
+
+    await user.save();
+
+    res.json({
+      success: true,
+      user,
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Get all students (admin only)
+// @route   GET /api/auth/students
+// @access  Admin
+const getStudents = async (req, res) => {
+  try {
+    const students = await User.find({ role: 'student' }).sort({ createdAt: -1 });
+
+    res.json({
+      success: true,
+      count: students.length,
+      students,
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Logout user
+// @route   POST /api/auth/logout
+// @access  Private
+const logout = async (req, res) => {
+  try {
+    // In a JWT-based auth system, logout is handled client-side by removing the token
+    // This endpoint can be used for server-side cleanup if needed
+    res.json({
+      success: true,
+      message: 'Logged out successfully',
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+module.exports = {
+  register,
+  login,
+  getProfile,
+  updateProfile,
+  getStudents,
+  logout,
+};

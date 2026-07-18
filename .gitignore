@@ -1,0 +1,189 @@
+# CareerSyncAI .gitignore
+# Full-stack project with React frontend, Node.js backend, and Python ML service
+
+# ====================
+# Node.js / Frontend
+# ====================
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+.nuxt/
+.cache/
+
+# ====================
+# Python / ML Service
+# ====================
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Model files (downloaded/trained models)
+*.joblib
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# ML model downloads (Hugging Face)
+ml/models/
+models/
+*.gguf
+
+# Python cache folders
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.cache/
+.tox/
+
+# ====================
+# Environment & Secrets
+# ====================
+# Environment variables (contains sensitive data)
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+.env.test
+
+# Secrets and keys
+*.key
+*.pem
+secrets.json
+credentials.json
+
+# ====================
+# IDE & Editor
+# ====================
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# JetBrains IDEs
+.idea/
+*.iml
+*.iws
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# ====================
+# OS Files
+# ====================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ====================
+# Logs & Temporary
+# ====================
+# Log files
+*.log
+logs/
+*.log.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# ====================
+# Testing & Coverage
+# ====================
+coverage/
+.nyc_output/
+*.lcov
+.jest/
+jest.config.local.js
+
+# ====================
+# Build Tools
+# ====================
+# Parcel
+.parcel-cache/
+
+# Webpack
+.webpack/
+
+# ====================
+# Database
+# ====================
+# SQLite databases
+*.sqlite
+*.sqlite3
+*.db
+
+# MongoDB (if running locally)
+data/
+db/
+
+# ====================
+# Keep Important Files
+# ====================
+# Source code (not ignored by default)
+# package.json (not ignored by default)
+# package-lock.json (not ignored by default)
+# requirements.txt (not ignored by default)
+# README.md (not ignored by default)
+# Configuration files (not ignored by default)

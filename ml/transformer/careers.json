@@ -1,0 +1,353 @@
+[
+  {
+    "career_name": "Software Engineer",
+    "description": "Design, develop, and maintain software applications and systems. Work with various programming languages and frameworks to build scalable solutions.",
+    "required_skills": ["Programming", "Problem Solving", "Algorithms", "Data Structures", "System Design", "Debugging", "Version Control"],
+    "recommended_certifications": ["AWS Certified Developer", "Google Cloud Professional Developer", "Microsoft Azure Developer Associate"],
+    "career_roadmap": ["Junior Developer", "Software Engineer", "Senior Engineer", "Tech Lead", "Engineering Manager", "CTO"],
+    "suitable_streams": ["PCMCS", "PCMBZ", "PCBZCS"],
+    "related_subjects": ["Computer Science", "Mathematics", "Physics"]
+  },
+  {
+    "career_name": "Data Scientist",
+    "description": "Analyze complex data to help organizations make informed decisions. Use statistical methods, machine learning, and data visualization to extract insights.",
+    "required_skills": ["Python", "Statistics", "Machine Learning", "Data Visualization", "SQL", "Mathematics", "Critical Thinking"],
+    "recommended_certifications": ["Google Data Engineer", "Microsoft Certified: Azure Data Scientist", "SAS Certified Data Scientist"],
+    "career_roadmap": ["Data Analyst", "Junior Data Scientist", "Data Scientist", "Senior Data Scientist", "Lead Data Scientist", "Head of Data Science"],
+    "suitable_streams": ["PCMCS", "PCMBZ", "PCBZCS"],
+    "related_subjects": ["Mathematics", "Computer Science", "Statistics", "Physics"]
+  },
+  {
+    "career_name": "Machine Learning Engineer",
+    "description": "Build and deploy machine learning models into production systems. Work on the intersection of software engineering and data science.",
+    "required_skills": ["Machine Learning", "Deep Learning", "Python", "MLOps", "Cloud Computing", "Software Engineering", "Mathematics"],
+    "recommended_certifications": ["AWS Machine Learning Specialty", "Google ML Engineer", "TensorFlow Developer Certificate"],
+    "career_roadmap": ["ML Engineer", "Senior ML Engineer", "ML Architect", "ML Research Engineer", "Head of ML"],
+    "suitable_streams": ["PCMCS", "PCMBZ"],
+    "related_subjects": ["Mathematics", "Computer Science", "Physics", "Statistics"]
+  },
+  {
+    "career_name": "Cybersecurity Analyst",
+    "description": "Protect organizations from cyber threats by monitoring systems, investigating security incidents, and implementing security measures.",
+    "required_skills": ["Network Security", "Ethical Hacking", "Risk Assessment", "Incident Response", "Security Tools", "Problem Solving", "Attention to Detail"],
+    "recommended_certifications": ["CISSP", "CEH", "CompTIA Security+", "GSEC"],
+    "career_roadmap": ["Security Analyst", "Senior Security Analyst", "Security Engineer", "Security Architect", "CISO"],
+    "suitable_streams": ["PCMCS", "PCMBZ"],
+    "related_subjects": ["Computer Science", "Mathematics", "Physics"]
+  },
+  {
+    "career_name": "Artificial Intelligence Researcher",
+    "description": "Conduct research to advance AI technologies. Work on cutting-edge projects in natural language processing, computer vision, and robotics.",
+    "required_skills": ["Deep Learning", "Research Methods", "Mathematics", "Python", "Academic Writing", "Critical Thinking", "Innovation"],
+    "recommended_certifications": ["TensorFlow Developer", "PyTorch Certification", "Google AI Certification"],
+    "career_roadmap": ["Research Assistant", "AI Researcher", "Senior Researcher", "Principal Researcher", "Research Director"],
+    "suitable_streams": ["PCMCS", "PCMBZ"],
+    "related_subjects": ["Mathematics", "Computer Science", "Physics", "Statistics"]
+  },
+  {
+    "career_name": "DevOps Engineer",
+    "description": "Bridge the gap between development and operations. Automate deployment processes, manage infrastructure, and ensure system reliability.",
+    "required_skills": ["Linux", "Cloud Computing", "CI/CD", "Docker", "Kubernetes", "Scripting", "System Administration"],
+    "recommended_certifications": ["AWS DevOps Engineer", "Google Cloud DevOps", "Kubernetes Administrator"],
+    "career_roadmap": ["DevOps Engineer", "Senior DevOps Engineer", "DevOps Architect", "Platform Engineer", "VP of Engineering"],
+    "suitable_streams": ["PCMCS", "PCMBZ"],
+    "related_subjects": ["Computer Science", "Mathematics"]
+  },
+  {
+    "career_name": "Full Stack Developer",
+    "description": "Develop both front-end and back-end components of web applications. Work with databases, APIs, and user interfaces.",
+    "required_skills": ["JavaScript", "React", "Node.js", "Databases", "APIs", "UI/UX Design", "Problem Solving"],
+    "recommended_certifications": ["AWS Certified Developer", "MongoDB Developer", "Meta Frontend Developer"],
+    "career_roadmap": ["Junior Developer", "Full Stack Developer", "Senior Developer", "Tech Lead", "Engineering Manager"],
+    "suitable_streams": ["PCMCS", "PCMBZ", "PCBZCS"],
+    "related_subjects": ["Computer Science", "Mathematics"]
+  },
+  {
+    "career_name": "Mobile App Developer",
+    "description": "Create applications for mobile devices using iOS, Android, or cross-platform frameworks. Focus on user experience and performance.",
+    "required_skills": ["Swift/Kotlin", "React Native", "Flutter", "Mobile UI", "APIs", "Testing", "Problem Solving"],
+    "recommended_certifications": ["Google Associate Android Developer", "Apple iOS Developer", "Meta React Native"],
+    "career_roadmap": ["Junior Mobile Developer", "Mobile Developer", "Senior Mobile Developer", "Mobile Lead", "Mobile Architect"],
+    "suitable_streams": ["PCMCS", "PCMBZ", "PCBZCS"],
+    "related_subjects": ["Computer Science", "Mathematics"]
+  },
+  {
+    "career_name": "Cloud Architect",
+    "description": "Design and implement cloud infrastructure solutions. Ensure scalability, security, and cost-effectiveness of cloud systems.",
+    "required_skills": ["Cloud Computing", "System Design", "Networking", "Security", "Cost Management", "Leadership", "Problem Solving"],
+    "recommended_certifications": ["AWS Solutions Architect", "Google Cloud Architect", "Azure Solutions Architect"],
+    "career_roadmap": ["Cloud Engineer", "Cloud Architect", "Senior Cloud Architect", "Principal Architect", "Cloud CTO"],
+    "suitable_streams": ["PCMCS", "PCMBZ"],
+    "related_subjects": ["Computer Science", "Mathematics", "Physics"]
+  },
+  {
+    "career_name": "Database Administrator",
+    "description": "Manage and maintain database systems. Ensure data integrity, performance optimization, and security of database infrastructure.",
+    "required_skills": ["SQL", "Database Design", "Performance Tuning", "Backup/Recovery", "Security", "Problem Solving", "Attention to Detail"],
+    "recommended_certifications": ["Oracle DBA", "Microsoft SQL Server", "MongoDB DBA"],
+    "career_roadmap": ["Junior DBA", "Database Administrator", "Senior DBA", "Database Architect", "Data Platform Manager"],
+    "suitable_streams": ["PCMCS", "PCMBZ", "PCBZCS"],
+    "related_subjects": ["Computer Science", "Mathematics"]
+  },
+  {
+    "career_name": "Network Engineer",
+    "description": "Design, implement, and maintain computer networks. Ensure connectivity, security, and performance of network infrastructure.",
+    "required_skills": ["Networking", "Routing/Switching", "Security", "Troubleshooting", "Cisco", "Firewalls", "Problem Solving"],
+    "recommended_certifications": ["CCNA", "CCNP", "CompTIA Network+", "JNCIA"],
+    "career_roadmap": ["Network Engineer", "Senior Network Engineer", "Network Architect", "Network Manager", "Director of Network Engineering"],
+    "suitable_streams": ["PCMCS", "PCMBZ"],
+    "related_subjects": ["Computer Science", "Physics", "Mathematics"]
+  },
+  {
+    "career_name": "Blockchain Developer",
+    "description": "Build decentralized applications and smart contracts using blockchain technology. Work with cryptocurrencies and distributed systems.",
+    "required_skills": ["Solidity", "Blockchain", "Cryptography", "Smart Contracts", "Web3", "JavaScript", "Problem Solving"],
+    "recommended_certifications": ["Certified Blockchain Developer", "Ethereum Developer", "Hyperledger Fabric"],
+    "career_roadmap": ["Blockchain Developer", "Senior Blockchain Developer", "Blockchain Architect", "Web3 Lead", "Blockchain CTO"],
+    "suitable_streams": ["PCMCS", "PCMBZ"],
+    "related_subjects": ["Computer Science", "Mathematics", "Cryptography"]
+  },
+  {
+    "career_name": "Game Developer",
+    "description": "Create video games for various platforms. Work on game mechanics, graphics, physics, and user experience.",
+    "required_skills": ["C++/C#", "Unity/Unreal", "Game Design", "Graphics Programming", "Physics", "Creativity", "Problem Solving"],
+    "recommended_certifications": ["Unity Certified Developer", "Unreal Engine Certification", "Game Design Certificate"],
+    "career_roadmap": ["Junior Game Developer", "Game Developer", "Senior Game Developer", "Lead Developer", "Game Director"],
+    "suitable_streams": ["PCMCS", "PCMBZ"],
+    "related_subjects": ["Computer Science", "Mathematics", "Physics"]
+  },
+  {
+    "career_name": "UI/UX Designer",
+    "description": "Design user interfaces and experiences for digital products. Focus on usability, accessibility, and visual design.",
+    "required_skills": ["Design Thinking", "Figma/Sketch", "User Research", "Prototyping", "Visual Design", "Empathy", "Communication"],
+    "recommended_certifications": ["Google UX Design", "Adobe Certified Expert", "Interaction Design Foundation"],
+    "career_roadmap": ["Junior Designer", "UI/UX Designer", "Senior Designer", "Design Lead", "Head of Design"],
+    "suitable_streams": ["PCMCS", "PCBZCS", "NON_SCIENCE"],
+    "related_subjects": ["Computer Science", "Arts", "Psychology"]
+  },
+  {
+    "career_name": "Product Manager",
+    "description": "Guide product development from conception to launch. Work with engineering, design, and business teams to deliver successful products.",
+    "required_skills": ["Product Strategy", "User Research", "Data Analysis", "Leadership", "Communication", "Prioritization", "Business Acumen"],
+    "recommended_certifications": ["Google Product Management", "Scrum Product Owner", "Product School Certificate"],
+    "career_roadmap": ["Associate PM", "Product Manager", "Senior PM", "Group PM", "VP of Product", "CPO"],
+    "suitable_streams": ["PCMCS", "PCMBZ", "PCBZCS", "NON_SCIENCE"],
+    "related_subjects": ["Computer Science", "Business Studies", "Economics", "Mathematics"]
+  },
+  {
+    "career_name": "Business Analyst",
+    "description": "Analyze business processes and requirements to help organizations improve efficiency and make data-driven decisions.",
+    "required_skills": ["Data Analysis", "Requirements Gathering", "Process Mapping", "SQL", "Communication", "Problem Solving", "Critical Thinking"],
+    "recommended_certifications": ["CBAP", "PMI-PBA", "IIBA Certification"],
+    "career_roadmap": ["Junior Business Analyst", "Business Analyst", "Senior BA", "Business Analysis Lead", "Head of BA"],
+    "suitable_streams": ["PCMCS", "PCMBZ", "PCBZCS", "NON_SCIENCE"],
+    "related_subjects": ["Business Studies", "Economics", "Mathematics", "Computer Science"]
+  },
+  {
+    "career_name": "Financial Analyst",
+    "description": "Analyze financial data and market trends to provide investment recommendations and strategic financial advice.",
+    "required_skills": ["Financial Analysis", "Excel", "Financial Modeling", "Market Research", "Risk Assessment", "Mathematics", "Communication"],
+    "recommended_certifications": ["CFA", "FRM", "CPA"],
+    "career_roadmap": ["Junior Financial Analyst", "Financial Analyst", "Senior Analyst", "Portfolio Manager", "CFO"],
+    "suitable_streams": ["PCMCS", "PCMBZ", "NON_SCIENCE"],
+    "related_subjects": ["Mathematics", "Economics", "Accountancy", "Business Studies"]
+  },
+  {
+    "career_name": "Chartered Accountant",
+    "description": "Provide financial accounting, auditing, taxation, and advisory services to organizations and individuals.",
+    "required_skills": ["Accounting", "Auditing", "Taxation", "Financial Reporting", "Analytical Skills", "Attention to Detail", "Ethics"],
+    "recommended_certifications": ["CA (ICAI)", "CPA", "ACCA"],
+    "career_roadmap": ["Articled Assistant", "CA", "Senior CA", "Finance Manager", "CFO"],
+    "suitable_streams": ["NON_SCIENCE", "PCMCS", "PCMBZ"],
+    "related_subjects": ["Accountancy", "Economics", "Business Studies", "Mathematics"]
+  },
+  {
+    "career_name": "Marketing Manager",
+    "description": "Develop and execute marketing strategies to promote products and services. Manage campaigns, budgets, and marketing teams.",
+    "required_skills": ["Digital Marketing", "Brand Management", "Market Research", "Content Strategy", "Analytics", "Leadership", "Creativity"],
+    "recommended_certifications": ["Google Digital Marketing", "HubSpot Certification", "Facebook Blueprint"],
+    "career_roadmap": ["Marketing Executive", "Marketing Manager", "Senior Marketing Manager", "Marketing Director", "CMO"],
+    "suitable_streams": ["NON_SCIENCE", "PCBZCS", "PCMCS"],
+    "related_subjects": ["Business Studies", "Economics", "Psychology", "English"]
+  },
+  {
+    "career_name": "Human Resources Manager",
+    "description": "Manage employee relations, recruitment, training, and organizational development. Ensure HR policies align with business goals.",
+    "required_skills": ["People Management", "Recruitment", "Employee Relations", "Communication", "Conflict Resolution", "Leadership", "Organizational Skills"],
+    "recommended_certifications": ["SHRM-CP", "HRCI", "CIPD"],
+    "career_roadmap": ["HR Executive", "HR Manager", "Senior HR Manager", "HR Director", "CHRO"],
+    "suitable_streams": ["NON_SCIENCE", "PCBZCS"],
+    "related_subjects": ["Business Studies", "Psychology", "English"]
+  },
+  {
+    "career_name": "Doctor (MBBS)",
+    "description": "Diagnose and treat illnesses, prescribe medications, and provide medical care to patients. Specialize in various medical fields.",
+    "required_skills": ["Medical Knowledge", "Diagnosis", "Patient Care", "Communication", "Critical Thinking", "Empathy", "Attention to Detail"],
+    "recommended_certifications": ["MBBS Degree", "MD/MS Specialization", "Medical License"],
+    "career_roadmap": ["Intern", "Resident Doctor", "Specialist", "Senior Specialist", "Head of Department", "Medical Director"],
+    "suitable_streams": ["PCMBZ", "PCBZCS"],
+    "related_subjects": ["Biology", "Chemistry", "Physics", "Mathematics"]
+  },
+  {
+    "career_name": "Nurse",
+    "description": "Provide patient care, administer medications, and assist doctors in medical procedures. Work in hospitals, clinics, and community health.",
+    "required_skills": ["Patient Care", "Medical Knowledge", "Communication", "Empathy", "Attention to Detail", "Teamwork", "Critical Thinking"],
+    "recommended_certifications": ["B.Sc Nursing", "RN License", "Specialty Certifications"],
+    "career_roadmap": ["Staff Nurse", "Senior Nurse", "Nurse Manager", "Nurse Practitioner", "Nursing Director"],
+    "suitable_streams": ["PCBZCS", "PCMBZ"],
+    "related_subjects": ["Biology", "Chemistry"]
+  },
+  {
+    "career_name": "Pharmacist",
+    "description": "Dispense medications, provide drug information, and ensure safe use of pharmaceuticals. Work in hospitals, pharmacies, and research.",
+    "required_skills": ["Pharmacology", "Chemistry", "Patient Counseling", "Attention to Detail", "Communication", "Ethics", "Problem Solving"],
+    "recommended_certifications": ["B.Pharm/Pharm.D", "Pharmacy License", "Specialty Certifications"],
+    "career_roadmap": ["Pharmacist", "Clinical Pharmacist", "Senior Pharmacist", "Pharmacy Manager", "Chief Pharmacist"],
+    "suitable_streams": ["PCMBZ", "PCBZCS"],
+    "related_subjects": ["Chemistry", "Biology", "Mathematics"]
+  },
+  {
+    "career_name": "Biomedical Engineer",
+    "description": "Design and develop medical devices and equipment. Combine engineering principles with medical knowledge to improve healthcare.",
+    "required_skills": ["Engineering", "Biology", "Medical Devices", "Problem Solving", "Research", "Design", "Regulatory Knowledge"],
+    "recommended_certifications": ["Biomedical Engineering Degree", "Medical Device Certification", "PE License"],
+    "career_roadmap": ["Biomedical Engineer", "Senior Engineer", "R&D Engineer", "Engineering Manager", "CTO"],
+    "suitable_streams": ["PCMBZ", "PCMCS"],
+    "related_subjects": ["Biology", "Physics", "Chemistry", "Mathematics"]
+  },
+  {
+    "career_name": "Biotechnologist",
+    "description": "Apply biological principles to develop products and technologies in healthcare, agriculture, and environmental science.",
+    "required_skills": ["Biology", "Chemistry", "Laboratory Techniques", "Research", "Data Analysis", "Problem Solving", "Innovation"],
+    "recommended_certifications": ["B.Tech/M.Tech Biotechnology", "Research Certifications", "Lab Safety"],
+    "career_roadmap": ["Research Associate", "Biotechnologist", "Senior Scientist", "R&D Manager", "Director of Research"],
+    "suitable_streams": ["PCMBZ", "PCBZCS"],
+    "related_subjects": ["Biology", "Chemistry", "Mathematics"]
+  },
+  {
+    "career_name": "Environmental Scientist",
+    "description": "Study environmental issues and develop solutions for pollution control, conservation, and sustainable development.",
+    "required_skills": ["Environmental Science", "Data Analysis", "Research", "Field Work", "Policy Knowledge", "Communication", "Problem Solving"],
+    "recommended_certifications": ["Environmental Science Degree", "EPA Certifications", "LEED Certification"],
+    "career_roadmap": ["Environmental Scientist", "Senior Scientist", "Environmental Consultant", "Project Manager", "Director"],
+    "suitable_streams": ["PCMBZ", "PCBZCS"],
+    "related_subjects": ["Biology", "Chemistry", "Physics", "Mathematics"]
+  },
+  {
+    "career_name": "Civil Engineer",
+    "description": "Design, build, and maintain infrastructure projects like roads, bridges, buildings, and water systems.",
+    "required_skills": ["Engineering Design", "Structural Analysis", "Project Management", "AutoCAD", "Problem Solving", "Leadership", "Safety Knowledge"],
+    "recommended_certifications": ["Civil Engineering Degree", "PE License", "Project Management Professional"],
+    "career_roadmap": ["Junior Engineer", "Civil Engineer", "Senior Engineer", "Project Manager", "Director of Engineering"],
+    "suitable_streams": ["PCMCS", "PCMBZ"],
+    "related_subjects": ["Physics", "Mathematics", "Chemistry"]
+  },
+  {
+    "career_name": "Mechanical Engineer",
+    "description": "Design and develop mechanical systems, machines, and products. Work in automotive, aerospace, manufacturing, and energy sectors.",
+    "required_skills": ["Mechanical Design", "CAD/CAM", "Thermodynamics", "Problem Solving", "Manufacturing", "Project Management", "Innovation"],
+    "recommended_certifications": ["Mechanical Engineering Degree", "PE License", "CAD Certifications"],
+    "career_roadmap": ["Junior Engineer", "Mechanical Engineer", "Senior Engineer", "Engineering Manager", "VP of Engineering"],
+    "suitable_streams": ["PCMCS", "PCMBZ"],
+    "related_subjects": ["Physics", "Mathematics", "Chemistry"]
+  },
+  {
+    "career_name": "Electrical Engineer",
+    "description": "Design and develop electrical systems, circuits, and devices. Work in power generation, electronics, telecommunications, and automation.",
+    "required_skills": ["Circuit Design", "Electronics", "Power Systems", "Programming", "Problem Solving", "Safety Knowledge", "Project Management"],
+    "recommended_certifications": ["Electrical Engineering Degree", "PE License", "PLC Certification"],
+    "career_roadmap": ["Junior Engineer", "Electrical Engineer", "Senior Engineer", "Engineering Manager", "Chief Engineer"],
+    "suitable_streams": ["PCMCS", "PCMBZ"],
+    "related_subjects": ["Physics", "Mathematics", "Chemistry"]
+  },
+  {
+    "career_name": "Aerospace Engineer",
+    "description": "Design aircraft, spacecraft, and missiles. Work on aerodynamics, propulsion systems, and avionics.",
+    "required_skills": ["Aerodynamics", "Propulsion", "Structural Analysis", "CAD", "Problem Solving", "Mathematics", "Innovation"],
+    "recommended_certifications": ["Aerospace Engineering Degree", "PE License", "FAA Certifications"],
+    "career_roadmap": ["Junior Engineer", "Aerospace Engineer", "Senior Engineer", "Systems Engineer", "Chief Engineer"],
+    "suitable_streams": ["PCMCS", "PCMBZ"],
+    "related_subjects": ["Physics", "Mathematics", "Chemistry"]
+  },
+  {
+    "career_name": "Chemical Engineer",
+    "description": "Design and optimize chemical processes and products. Work in pharmaceuticals, energy, materials, and environmental sectors.",
+    "required_skills": ["Chemistry", "Process Engineering", "Thermodynamics", "Safety", "Problem Solving", "Research", "Project Management"],
+    "recommended_certifications": ["Chemical Engineering Degree", "PE License", "Process Safety Certification"],
+    "career_roadmap": ["Process Engineer", "Chemical Engineer", "Senior Engineer", "Plant Manager", "Director of Engineering"],
+    "suitable_streams": ["PCMBZ", "PCMCS"],
+    "related_subjects": ["Chemistry", "Physics", "Mathematics"]
+  },
+  {
+    "career_name": "Architectural Designer",
+    "description": "Design buildings and structures, focusing on aesthetics, functionality, and sustainability. Create blueprints and oversee construction.",
+    "required_skills": ["Design", "AutoCAD/Revit", "Creativity", "Project Management", "Building Codes", "Communication", "Problem Solving"],
+    "recommended_certifications": ["Architecture Degree", "Licensure", "LEED Certification"],
+    "career_roadmap": ["Junior Architect", "Architect", "Senior Architect", "Project Architect", "Principal Architect"],
+    "suitable_streams": ["PCMCS", "PCMBZ", "PCBZCS"],
+    "related_subjects": ["Mathematics", "Physics", "Arts"]
+  },
+  {
+    "career_name": "Lawyer",
+    "description": "Represent clients in legal matters, provide legal advice, and draft legal documents. Specialize in criminal, corporate, civil, or other law areas.",
+    "required_skills": ["Legal Knowledge", "Research", "Communication", "Critical Thinking", "Negotiation", "Writing", "Ethics"],
+    "recommended_certifications": ["LLB Degree", "Bar Exam", "Specialization Certifications"],
+    "career_roadmap": ["Associate", "Lawyer", "Senior Associate", "Partner", "Managing Partner"],
+    "suitable_streams": ["NON_SCIENCE", "PCBZCS"],
+    "related_subjects": ["English", "History", "Political Science", "Economics"]
+  },
+  {
+    "career_name": "Psychologist",
+    "description": "Study human behavior and mental processes. Provide therapy, counseling, and psychological assessment to individuals and groups.",
+    "required_skills": ["Psychology", "Empathy", "Communication", "Assessment", "Research", "Critical Thinking", "Ethics"],
+    "recommended_certifications": ["Psychology Degree", "Licensure", "Specialty Certifications"],
+    "career_roadmap": ["Counselor", "Psychologist", "Clinical Psychologist", "Senior Psychologist", "Director of Psychology"],
+    "suitable_streams": ["PCBZCS", "NON_SCIENCE"],
+    "related_subjects": ["Biology", "Psychology", "English"]
+  },
+  {
+    "career_name": "Teacher",
+    "description": "Educate students in various subjects at schools, colleges, or universities. Develop curriculum and assess student progress.",
+    "required_skills": ["Teaching", "Communication", "Subject Knowledge", "Patience", "Leadership", "Creativity", "Assessment"],
+    "recommended_certifications": ["B.Ed/M.Ed", "Teaching License", "Subject Certifications"],
+    "career_roadmap": ["Teacher", "Senior Teacher", "Head of Department", "Principal", "Education Administrator"],
+    "suitable_streams": ["PCMCS", "PCMBZ", "PCBZCS", "NON_SCIENCE"],
+    "related_subjects": ["All Subjects"]
+  },
+  {
+    "career_name": "Journalist",
+    "description": "Research, write, and report news stories for various media outlets. Investigate issues and inform the public.",
+    "required_skills": ["Writing", "Research", "Communication", "Critical Thinking", "Interviewing", "Ethics", "Digital Media"],
+    "recommended_certifications": ["Journalism Degree", "Media Certifications", "Specialized Training"],
+    "career_roadmap": ["Reporter", "Journalist", "Senior Journalist", "Editor", "Editor-in-Chief"],
+    "suitable_streams": ["NON_SCIENCE", "PCBZCS"],
+    "related_subjects": ["English", "History", "Political Science", "Economics"]
+  },
+  {
+    "career_name": "Content Writer",
+    "description": "Create engaging content for websites, blogs, social media, and marketing materials. Focus on SEO and audience engagement.",
+    "required_skills": ["Writing", "SEO", "Research", "Creativity", "Editing", "Digital Marketing", "Communication"],
+    "recommended_certifications": ["Content Marketing Certification", "SEO Certification", "Copywriting Certificate"],
+    "career_roadmap": ["Content Writer", "Senior Writer", "Content Lead", "Content Manager", "Head of Content"],
+    "suitable_streams": ["NON_SCIENCE", "PCBZCS"],
+    "related_subjects": ["English", "History", "Business Studies"]
+  },
+  {
+    "career_name": "Social Media Manager",
+    "description": "Manage social media accounts, create content, engage with audiences, and analyze social media metrics for brands.",
+    "required_skills": ["Social Media", "Content Creation", "Analytics", "Marketing", "Communication", "Creativity", "Trend Awareness"],
+    "recommended_certifications": ["Social Media Marketing", "Google Analytics", "Facebook Blueprint"],
+    "career_roadmap": ["Social Media Executive", "Social Media Manager", "Senior Manager", "Social Media Director", "CMO"],
+    "suitable_streams": ["NON_SCIENCE", "PCBZCS"],
+    "related_subjects": ["Business Studies", "English", "Psychology"]
+  },
+  {
+    "career_name": "Entrepreneur",
+    "description": "Start and manage businesses, identify market opportunities, develop products/services, and build teams to achieve business goals.",
+    "required_skills": ["Leadership", "Innovation", "Risk Management", "Financial Management", "Networking", "Problem Solving", "Resilience"],
+    "recommended_certifications": ["Entrepreneurship Programs", "MBA", "Business Certifications"],
+    "career_roadmap": ["Startup Founder", "Small Business Owner", "Entrepreneur", "Serial Entrepreneur", "Angel Investor/VC"],
+    "suitable_streams": ["PCMCS", "PCMBZ", "PCBZCS", "NON_SCIENCE"],
+    "related_subjects": ["Business Studies", "Economics", "Mathematics", "Computer Science"]
+  }
+]

@@ -1,0 +1,1678 @@
+[
+  {
+    "board": "CBSE",
+    "stream": "PCMCS",
+    "marks": {
+      "English": 78,
+      "Physics": 82,
+      "Chemistry": 80,
+      "Mathematics": 90,
+      "Computer Science": 91
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "B.Tech / B.E. \u2014 Computer Science & IT"
+  },
+  {
+    "board": "TN_STATE_BOARD",
+    "stream": "PCMBZ",
+    "marks": {
+      "Tamil / Regional Language": 70,
+      "English": 73,
+      "Physics": 75,
+      "Chemistry": 78,
+      "Mathematics": 69,
+      "Botany": 87,
+      "Zoology": 89
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "MBBS \u2014 Medicine"
+  },
+  {
+    "board": "CBSE",
+    "stream": "PCBZCS",
+    "marks": {
+      "English": 81,
+      "Physics": 70,
+      "Chemistry": 77,
+      "Biology": 89,
+      "Computer Science": 68
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "B.Sc. Nursing"
+  },
+  {
+    "board": "TN_STATE_BOARD",
+    "stream": "NON_SCIENCE",
+    "marks": {
+      "Tamil / Regional Language": 77,
+      "English": 79,
+      "Business Studies": 88,
+      "Economics": 83,
+      "Accountancy": 75
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "BBA \u2014 Business Administration"
+  },
+  {
+    "board": "CBSE",
+    "stream": "PCMCS",
+    "marks": {
+      "English": 78,
+      "Physics": 82,
+      "Chemistry": 80,
+      "Mathematics": 90,
+      "Computer Science": 91
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "B.Tech / B.E. \u2014 Computer Science & IT"
+  },
+  {
+    "board": "TN_STATE_BOARD",
+    "stream": "PCMBZ",
+    "marks": {
+      "Tamil / Regional Language": 70,
+      "English": 73,
+      "Physics": 75,
+      "Chemistry": 78,
+      "Mathematics": 69,
+      "Botany": 87,
+      "Zoology": 89
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "MBBS \u2014 Medicine"
+  },
+  {
+    "board": "CBSE",
+    "stream": "PCBZCS",
+    "marks": {
+      "English": 81,
+      "Physics": 70,
+      "Chemistry": 77,
+      "Biology": 89,
+      "Computer Science": 68
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "B.Sc. Nursing"
+  },
+  {
+    "board": "TN_STATE_BOARD",
+    "stream": "NON_SCIENCE",
+    "marks": {
+      "Tamil / Regional Language": 77,
+      "English": 79,
+      "Business Studies": 88,
+      "Economics": 83,
+      "Accountancy": 75
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "BBA \u2014 Business Administration"
+  },
+  {
+    "board": "CBSE",
+    "stream": "PCMCS",
+    "marks": {
+      "English": 78,
+      "Physics": 82,
+      "Chemistry": 80,
+      "Mathematics": 90,
+      "Computer Science": 91
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "B.Tech / B.E. \u2014 Computer Science & IT"
+  },
+  {
+    "board": "TN_STATE_BOARD",
+    "stream": "PCMBZ",
+    "marks": {
+      "Tamil / Regional Language": 70,
+      "English": 73,
+      "Physics": 75,
+      "Chemistry": 78,
+      "Mathematics": 69,
+      "Botany": 87,
+      "Zoology": 89
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "MBBS \u2014 Medicine"
+  },
+  {
+    "board": "CBSE",
+    "stream": "PCBZCS",
+    "marks": {
+      "English": 81,
+      "Physics": 70,
+      "Chemistry": 77,
+      "Biology": 89,
+      "Computer Science": 68
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "B.Sc. Nursing"
+  },
+  {
+    "board": "TN_STATE_BOARD",
+    "stream": "NON_SCIENCE",
+    "marks": {
+      "Tamil / Regional Language": 77,
+      "English": 79,
+      "Business Studies": 88,
+      "Economics": 83,
+      "Accountancy": 75
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "BBA \u2014 Business Administration"
+  },
+  {
+    "board": "CBSE",
+    "stream": "PCMCS",
+    "marks": {
+      "English": 78,
+      "Physics": 82,
+      "Chemistry": 80,
+      "Mathematics": 90,
+      "Computer Science": 91
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "B.Tech / B.E. \u2014 Computer Science & IT"
+  },
+  {
+    "board": "TN_STATE_BOARD",
+    "stream": "PCMBZ",
+    "marks": {
+      "Tamil / Regional Language": 70,
+      "English": 73,
+      "Physics": 75,
+      "Chemistry": 78,
+      "Mathematics": 69,
+      "Botany": 87,
+      "Zoology": 89
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "MBBS \u2014 Medicine"
+  },
+  {
+    "board": "CBSE",
+    "stream": "PCBZCS",
+    "marks": {
+      "English": 81,
+      "Physics": 70,
+      "Chemistry": 77,
+      "Biology": 89,
+      "Computer Science": 68
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "B.Sc. Nursing"
+  },
+  {
+    "board": "TN_STATE_BOARD",
+    "stream": "NON_SCIENCE",
+    "marks": {
+      "Tamil / Regional Language": 77,
+      "English": 79,
+      "Business Studies": 88,
+      "Economics": 83,
+      "Accountancy": 75
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "BBA \u2014 Business Administration"
+  },
+  {
+    "board": "CBSE",
+    "stream": "PCMCS",
+    "marks": {
+      "English": 78,
+      "Physics": 82,
+      "Chemistry": 80,
+      "Mathematics": 90,
+      "Computer Science": 91
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "B.Tech / B.E. \u2014 Computer Science & IT"
+  },
+  {
+    "board": "TN_STATE_BOARD",
+    "stream": "PCMBZ",
+    "marks": {
+      "Tamil / Regional Language": 70,
+      "English": 73,
+      "Physics": 75,
+      "Chemistry": 78,
+      "Mathematics": 69,
+      "Botany": 87,
+      "Zoology": 89
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "MBBS \u2014 Medicine"
+  },
+  {
+    "board": "CBSE",
+    "stream": "PCBZCS",
+    "marks": {
+      "English": 81,
+      "Physics": 70,
+      "Chemistry": 77,
+      "Biology": 89,
+      "Computer Science": 68
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "B.Sc. Nursing"
+  },
+  {
+    "board": "TN_STATE_BOARD",
+    "stream": "NON_SCIENCE",
+    "marks": {
+      "Tamil / Regional Language": 77,
+      "English": 79,
+      "Business Studies": 88,
+      "Economics": 83,
+      "Accountancy": 75
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "BBA \u2014 Business Administration"
+  },
+  {
+    "board": "CBSE",
+    "stream": "PCMCS",
+    "marks": {
+      "English": 78,
+      "Physics": 82,
+      "Chemistry": 80,
+      "Mathematics": 90,
+      "Computer Science": 91
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "B.Tech / B.E. \u2014 Computer Science & IT"
+  },
+  {
+    "board": "TN_STATE_BOARD",
+    "stream": "PCMBZ",
+    "marks": {
+      "Tamil / Regional Language": 70,
+      "English": 73,
+      "Physics": 75,
+      "Chemistry": 78,
+      "Mathematics": 69,
+      "Botany": 87,
+      "Zoology": 89
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "MBBS \u2014 Medicine"
+  },
+  {
+    "board": "CBSE",
+    "stream": "PCBZCS",
+    "marks": {
+      "English": 81,
+      "Physics": 70,
+      "Chemistry": 77,
+      "Biology": 89,
+      "Computer Science": 68
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "B.Sc. Nursing"
+  },
+  {
+    "board": "TN_STATE_BOARD",
+    "stream": "NON_SCIENCE",
+    "marks": {
+      "Tamil / Regional Language": 77,
+      "English": 79,
+      "Business Studies": 88,
+      "Economics": 83,
+      "Accountancy": 75
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "BBA \u2014 Business Administration"
+  },
+  {
+    "board": "CBSE",
+    "stream": "PCMCS",
+    "marks": {
+      "English": 78,
+      "Physics": 82,
+      "Chemistry": 80,
+      "Mathematics": 90,
+      "Computer Science": 91
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "B.Tech / B.E. \u2014 Computer Science & IT"
+  },
+  {
+    "board": "TN_STATE_BOARD",
+    "stream": "PCMBZ",
+    "marks": {
+      "Tamil / Regional Language": 70,
+      "English": 73,
+      "Physics": 75,
+      "Chemistry": 78,
+      "Mathematics": 69,
+      "Botany": 87,
+      "Zoology": 89
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "MBBS \u2014 Medicine"
+  },
+  {
+    "board": "CBSE",
+    "stream": "PCBZCS",
+    "marks": {
+      "English": 81,
+      "Physics": 70,
+      "Chemistry": 77,
+      "Biology": 89,
+      "Computer Science": 68
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "B.Sc. Nursing"
+  },
+  {
+    "board": "TN_STATE_BOARD",
+    "stream": "NON_SCIENCE",
+    "marks": {
+      "Tamil / Regional Language": 77,
+      "English": 79,
+      "Business Studies": 88,
+      "Economics": 83,
+      "Accountancy": 75
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "BBA \u2014 Business Administration"
+  },
+  {
+    "board": "CBSE",
+    "stream": "PCMCS",
+    "marks": {
+      "English": 78,
+      "Physics": 82,
+      "Chemistry": 80,
+      "Mathematics": 90,
+      "Computer Science": 91
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "B.Tech / B.E. \u2014 Computer Science & IT"
+  },
+  {
+    "board": "TN_STATE_BOARD",
+    "stream": "PCMBZ",
+    "marks": {
+      "Tamil / Regional Language": 70,
+      "English": 73,
+      "Physics": 75,
+      "Chemistry": 78,
+      "Mathematics": 69,
+      "Botany": 87,
+      "Zoology": 89
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "MBBS \u2014 Medicine"
+  },
+  {
+    "board": "CBSE",
+    "stream": "PCBZCS",
+    "marks": {
+      "English": 81,
+      "Physics": 70,
+      "Chemistry": 77,
+      "Biology": 89,
+      "Computer Science": 68
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "B.Sc. Nursing"
+  },
+  {
+    "board": "TN_STATE_BOARD",
+    "stream": "NON_SCIENCE",
+    "marks": {
+      "Tamil / Regional Language": 77,
+      "English": 79,
+      "Business Studies": 88,
+      "Economics": 83,
+      "Accountancy": 75
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "BBA \u2014 Business Administration"
+  },
+  {
+    "board": "CBSE",
+    "stream": "PCMCS",
+    "marks": {
+      "English": 78,
+      "Physics": 82,
+      "Chemistry": 80,
+      "Mathematics": 90,
+      "Computer Science": 91
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "B.Tech / B.E. \u2014 Computer Science & IT"
+  },
+  {
+    "board": "TN_STATE_BOARD",
+    "stream": "PCMBZ",
+    "marks": {
+      "Tamil / Regional Language": 70,
+      "English": 73,
+      "Physics": 75,
+      "Chemistry": 78,
+      "Mathematics": 69,
+      "Botany": 87,
+      "Zoology": 89
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "MBBS \u2014 Medicine"
+  },
+  {
+    "board": "CBSE",
+    "stream": "PCBZCS",
+    "marks": {
+      "English": 81,
+      "Physics": 70,
+      "Chemistry": 77,
+      "Biology": 89,
+      "Computer Science": 68
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "B.Sc. Nursing"
+  },
+  {
+    "board": "TN_STATE_BOARD",
+    "stream": "NON_SCIENCE",
+    "marks": {
+      "Tamil / Regional Language": 77,
+      "English": 79,
+      "Business Studies": 88,
+      "Economics": 83,
+      "Accountancy": 75
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "BBA \u2014 Business Administration"
+  },
+  {
+    "board": "CBSE",
+    "stream": "PCMCS",
+    "marks": {
+      "English": 78,
+      "Physics": 82,
+      "Chemistry": 80,
+      "Mathematics": 90,
+      "Computer Science": 91
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "B.Tech / B.E. \u2014 Computer Science & IT"
+  },
+  {
+    "board": "TN_STATE_BOARD",
+    "stream": "PCMBZ",
+    "marks": {
+      "Tamil / Regional Language": 70,
+      "English": 73,
+      "Physics": 75,
+      "Chemistry": 78,
+      "Mathematics": 69,
+      "Botany": 87,
+      "Zoology": 89
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "MBBS \u2014 Medicine"
+  },
+  {
+    "board": "CBSE",
+    "stream": "PCBZCS",
+    "marks": {
+      "English": 81,
+      "Physics": 70,
+      "Chemistry": 77,
+      "Biology": 89,
+      "Computer Science": 68
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "B.Sc. Nursing"
+  },
+  {
+    "board": "TN_STATE_BOARD",
+    "stream": "NON_SCIENCE",
+    "marks": {
+      "Tamil / Regional Language": 77,
+      "English": 79,
+      "Business Studies": 88,
+      "Economics": 83,
+      "Accountancy": 75
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "BBA \u2014 Business Administration"
+  },
+  {
+    "board": "CBSE",
+    "stream": "PCMCS",
+    "marks": {
+      "English": 78,
+      "Physics": 82,
+      "Chemistry": 80,
+      "Mathematics": 90,
+      "Computer Science": 91
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "B.Tech / B.E. \u2014 Computer Science & IT"
+  },
+  {
+    "board": "TN_STATE_BOARD",
+    "stream": "PCMBZ",
+    "marks": {
+      "Tamil / Regional Language": 70,
+      "English": 73,
+      "Physics": 75,
+      "Chemistry": 78,
+      "Mathematics": 69,
+      "Botany": 87,
+      "Zoology": 89
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "MBBS \u2014 Medicine"
+  },
+  {
+    "board": "CBSE",
+    "stream": "PCBZCS",
+    "marks": {
+      "English": 81,
+      "Physics": 70,
+      "Chemistry": 77,
+      "Biology": 89,
+      "Computer Science": 68
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "B.Sc. Nursing"
+  },
+  {
+    "board": "TN_STATE_BOARD",
+    "stream": "NON_SCIENCE",
+    "marks": {
+      "Tamil / Regional Language": 77,
+      "English": 79,
+      "Business Studies": 88,
+      "Economics": 83,
+      "Accountancy": 75
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "BBA \u2014 Business Administration"
+  },
+  {
+    "board": "CBSE",
+    "stream": "PCMCS",
+    "marks": {
+      "English": 78,
+      "Physics": 82,
+      "Chemistry": 80,
+      "Mathematics": 90,
+      "Computer Science": 91
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "B.Tech / B.E. \u2014 Computer Science & IT"
+  },
+  {
+    "board": "TN_STATE_BOARD",
+    "stream": "PCMBZ",
+    "marks": {
+      "Tamil / Regional Language": 70,
+      "English": 73,
+      "Physics": 75,
+      "Chemistry": 78,
+      "Mathematics": 69,
+      "Botany": 87,
+      "Zoology": 89
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "MBBS \u2014 Medicine"
+  },
+  {
+    "board": "CBSE",
+    "stream": "PCBZCS",
+    "marks": {
+      "English": 81,
+      "Physics": 70,
+      "Chemistry": 77,
+      "Biology": 89,
+      "Computer Science": 68
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "B.Sc. Nursing"
+  },
+  {
+    "board": "TN_STATE_BOARD",
+    "stream": "NON_SCIENCE",
+    "marks": {
+      "Tamil / Regional Language": 77,
+      "English": 79,
+      "Business Studies": 88,
+      "Economics": 83,
+      "Accountancy": 75
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "BBA \u2014 Business Administration"
+  },
+  {
+    "board": "CBSE",
+    "stream": "PCMCS",
+    "marks": {
+      "English": 78,
+      "Physics": 82,
+      "Chemistry": 80,
+      "Mathematics": 90,
+      "Computer Science": 91
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "B.Tech / B.E. \u2014 Computer Science & IT"
+  },
+  {
+    "board": "TN_STATE_BOARD",
+    "stream": "PCMBZ",
+    "marks": {
+      "Tamil / Regional Language": 70,
+      "English": 73,
+      "Physics": 75,
+      "Chemistry": 78,
+      "Mathematics": 69,
+      "Botany": 87,
+      "Zoology": 89
+    },
+    "answers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "skills": {
+      "Problem Solving": 4,
+      "Communication": 3
+    },
+    "recommended_course": "MBBS \u2014 Medicine"
+  }
+]
