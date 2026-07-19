@@ -12,7 +12,7 @@ export default function Contact() {
           <div className="mt-6 space-y-4 text-sm text-slate-400">
             <p className="flex items-center gap-3"><FiMail className="text-cyan-400" /> support@careersyncai.com</p>
             <p className="flex items-center gap-3"><FiPhone className="text-cyan-400" /> +91 98765 43210</p>
-            <p className="flex items-center gap-3"><FiMapPin className="text-cyan-400" /> Bangalore, India</p>
+            <p className="flex items-center gap-3"><FiMapPin className="text-cyan-400" /> Erode, Tamil Nadu, India</p>
           </div>
         </Card>
         <Card>

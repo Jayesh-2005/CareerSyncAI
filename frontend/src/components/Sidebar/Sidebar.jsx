@@ -34,17 +34,7 @@ export default function Sidebar() {
         ))}
       </nav>
 
-      <div className="mt-8 rounded-3xl border border-slate-800 bg-slate-900/70 p-4">
-        <div className="flex items-center gap-3">
-          <div className="rounded-2xl bg-gradient-to-br from-fuchsia-500 to-cyan-500 p-2">
-            <FiBarChart2 className="h-4 w-4 text-white" />
-          </div>
-          <div>
-            <p className="text-sm font-semibold text-white">Momentum</p>
-            <p className="text-xs text-slate-400">78% readiness</p>
-          </div>
-        </div>
-      </div>
+
 
       <button className="mt-8 flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-slate-800/80 hover:text-white">
         <FiLogOut className="h-4 w-4" />

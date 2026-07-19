@@ -20,6 +20,11 @@ const getProfile = async (req, res) => {
       status: 'completed'
     }).sort({ completedAt: -1 });
 
+    const Prediction = require('../models/Prediction');
+    const latestPrediction = await Prediction.findOne({
+      userId: req.user.id
+    }).sort({ createdAt: -1 });
+
     const profileData = {
       id: user._id,
       name: user.name,
@@ -27,19 +32,20 @@ const getProfile = async (req, res) => {
       role: user.role,
       education10th: user.education10th,
       education12th: user.education12th,
-      careerInterests: user.careerInterests,
+      skills: user.skills || [],
+      areasOfInterest: (user.areasOfInterest && user.areasOfInterest.length > 0) ? user.areasOfInterest : (user.careerInterests || []),
+      careerInterests: (user.careerInterests && user.careerInterests.length > 0) ? user.careerInterests : (user.areasOfInterest || []),
       skillRatings: user.skillRatings,
       assessmentProgress: user.assessmentProgress,
       assessmentStatus: user.assessmentStatus,
-      assessmentScore: user.assessmentScore,
+      assessmentScore: latestPrediction?.topPrediction?.probability || user.assessmentScore || 0,
       profileCompletion: user.profileCompletion,
-      latestAssessment: latestAssessment ? {
-        id: latestAssessment._id,
-        score: latestAssessment.score,
-        totalQuestions: latestAssessment.totalQuestions,
-        percentage: latestAssessment.percentage,
-        completedAt: latestAssessment.completedAt,
-        careerInterests: latestAssessment.careerInterests
+      latestPrediction: latestPrediction ? {
+        topPrediction: latestPrediction.topPrediction,
+        top3Suggestions: latestPrediction.top3Suggestions,
+        topRecommendations: latestPrediction.transformerRecommendations,
+        confidence: latestPrediction.topPrediction?.probability,
+        createdAt: latestPrediction.createdAt,
       } : null,
       createdAt: user.createdAt,
       updatedAt: user.updatedAt
@@ -62,6 +68,9 @@ const getProfile = async (req, res) => {
 const createOrUpdateProfile = async (req, res) => {
   try {
     const {
+      name,
+      skills,
+      areasOfInterest,
       education10th,
       education12th,
       careerInterests,
@@ -74,7 +83,20 @@ const createOrUpdateProfile = async (req, res) => {
       return res.status(404).json({ message: 'User not found' });
     }
 
-    // Update education details
+    if (name) user.name = name;
+    if (skills && Array.isArray(skills)) user.skills = skills;
+    if (areasOfInterest && Array.isArray(areasOfInterest)) {
+      user.areasOfInterest = areasOfInterest;
+      user.careerInterests = areasOfInterest;
+    }
+
+    if (careerInterests && Array.isArray(careerInterests)) {
+      user.careerInterests = careerInterests;
+      if (!user.areasOfInterest || user.areasOfInterest.length === 0) {
+        user.areasOfInterest = careerInterests;
+      }
+    }
+
     if (education10th) {
       user.education10th = {
         ...user.education10th,
@@ -87,11 +109,6 @@ const createOrUpdateProfile = async (req, res) => {
         ...user.education12th,
         ...education12th
       };
-    }
-
-    // Update career interests
-    if (careerInterests && Array.isArray(careerInterests)) {
-      user.careerInterests = careerInterests;
     }
 
     // Update skill ratings
@@ -112,10 +129,15 @@ const createOrUpdateProfile = async (req, res) => {
       id: user._id,
       name: user.name,
       email: user.email,
+      role: user.role,
+      skills: user.skills,
+      areasOfInterest: user.areasOfInterest,
       education10th: user.education10th,
       education12th: user.education12th,
       careerInterests: user.careerInterests,
       skillRatings: user.skillRatings,
+      assessmentStatus: user.assessmentStatus,
+      assessmentScore: user.assessmentScore,
       profileCompletion: user.profileCompletion,
       updatedAt: user.updatedAt
     };

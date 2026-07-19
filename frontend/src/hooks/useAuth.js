@@ -32,7 +32,11 @@ export function useAuth() {
       localStorage.setItem('user', JSON.stringify(response.data.user))
       setIsAuthenticated(true)
       setUser(response.data.user)
-      navigate('/dashboard')
+      if (response.data.user?.role === 'admin') {
+        navigate('/admin/dashboard')
+      } else {
+        navigate('/dashboard')
+      }
       return response.data
     } catch (err) {
       console.error('Login error:', err)

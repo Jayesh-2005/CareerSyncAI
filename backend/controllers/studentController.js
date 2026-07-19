@@ -24,6 +24,11 @@ const saveAcademicDetails = async (req, res) => {
     if (payload.biology !== undefined) user.education12th.biology = payload.biology;
     if (payload.computerScience !== undefined) user.education12th.computerScience = payload.computerScience;
     if (payload.tamilLanguage !== undefined) user.education12th.tamilLanguage = payload.tamilLanguage;
+    if (payload.tamilOrElective !== undefined) user.education12th.tamilOrElective = payload.tamilOrElective;
+    if (payload.businessMaths !== undefined) user.education12th.businessMaths = payload.businessMaths;
+    if (payload.computerApplications !== undefined) user.education12th.computerApplications = payload.computerApplications;
+    if (payload.zoology !== undefined) user.education12th.zoology = payload.zoology;
+    if (payload.botany !== undefined) user.education12th.botany = payload.botany;
     if (payload.economics !== undefined) user.education12th.economics = payload.economics;
     if (payload.accountancy !== undefined) user.education12th.accountancy = payload.accountancy;
     if (payload.businessStudies !== undefined) user.education12th.businessStudies = payload.businessStudies;

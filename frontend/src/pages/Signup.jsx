@@ -14,12 +14,78 @@ const steps = [
   { id: 5, title: 'Areas of Interest' },
 ]
 
-const skillOptions = ['Communication', 'Problem Solving', 'Leadership', 'Programming', 'Teamwork', 'Critical Thinking']
-const interestOptions = ['Artificial Intelligence', 'Machine Learning', 'Data Science', 'Software Development', 'Cyber Security', 'Web Development', 'Cloud Computing', 'UI/UX', 'Robotics', 'Embedded Systems']
+const skillOptions = [
+  'Problem Solving & Logic',
+  'Communication & Public Speaking',
+  'Critical Thinking & Research',
+  'Programming & Software Engineering',
+  'Data Analysis & Mathematics',
+  'Clinical Diagnosis & Patient Care',
+  'Financial Management & Accounting',
+  'Creative Design & Content Strategy',
+  'Team Leadership & Management',
+  'Strategic Planning & Operations'
+]
+
+const interestOptions = [
+  'Artificial Intelligence & Machine Learning',
+  'Software Development & Cloud Computing',
+  'Data Science & Analytics',
+  'Cyber Security & Networking',
+  'Medicine, Surgery & Clinical Practice',
+  'Biotechnology, Genetics & Research',
+  'Pharmacy & Pharmaceutical Sciences',
+  'Nursing, Healthcare & Patient Care',
+  'Corporate Finance, CA & Accounting',
+  'Business Administration & Entrepreneurship',
+  'Digital Marketing & E-Commerce',
+  'Financial Analysis & Banking',
+  'Economics, Public Policy & Analytics',
+  'Corporate Law, Cyber Law & Judiciary',
+  'Journalism, Media & Digital Content',
+  'Psychology, HR & Human Behavior'
+]
 const streamSubjectMap = {
-  Science: ['English', 'Physics', 'Chemistry', 'Mathematics', 'Science Elective'],
-  Commerce: ['English', 'Accountancy', 'Business Studies', 'Economics', 'Commerce', 'Mathematics'],
-  Arts: ['English', 'History', 'Economics', 'Political Science', 'Regional Language'],
+  Science: [
+    { key: 'tamilOrElective', label: 'Tamil / Elective' },
+    { key: 'english', label: 'English' },
+    { key: 'physics', label: 'Physics' },
+    { key: 'mathematics', label: 'Mathematics' },
+    { key: 'chemistry', label: 'Chemistry' },
+    { key: 'computerScience', label: 'Computer Science' },
+  ],
+  Arts: [
+    { key: 'tamilOrElective', label: 'Tamil / Elective' },
+    { key: 'english', label: 'English' },
+    { key: 'accountancy', label: 'Accountancy' },
+    { key: 'commerce', label: 'Commerce' },
+    { key: 'computerApplications', label: 'Computer Applications' },
+    { key: 'economics', label: 'Economics' },
+  ],
+  'Business Maths': [
+    { key: 'tamilOrElective', label: 'Tamil / Elective' },
+    { key: 'english', label: 'English' },
+    { key: 'businessMaths', label: 'Business Mathematics' },
+    { key: 'economics', label: 'Economics' },
+    { key: 'commerce', label: 'Commerce' },
+    { key: 'accountancy', label: 'Accountancy' },
+  ],
+  Biology: [
+    { key: 'tamilOrElective', label: 'Tamil / Elective' },
+    { key: 'english', label: 'English' },
+    { key: 'mathematics', label: 'Mathematics' },
+    { key: 'physics', label: 'Physics' },
+    { key: 'chemistry', label: 'Chemistry' },
+    { key: 'biology', label: 'Biology' },
+  ],
+  'Pure Science': [
+    { key: 'tamilOrElective', label: 'Tamil / Elective' },
+    { key: 'english', label: 'English' },
+    { key: 'physics', label: 'Physics' },
+    { key: 'chemistry', label: 'Chemistry' },
+    { key: 'zoology', label: 'Zoology' },
+    { key: 'botany', label: 'Botany' },
+  ],
 }
 
 const initialForm = {
@@ -43,18 +109,20 @@ const initialForm = {
     schoolName: '',
     medium: '',
     overallPercentage: '',
+    tamilOrElective: '',
     english: '',
     physics: '',
-    chemistry: '',
     mathematics: '',
-    scienceElective: '',
+    chemistry: '',
+    computerScience: '',
     accountancy: '',
-    businessStudies: '',
-    economics: '',
     commerce: '',
-    history: '',
-    politicalScience: '',
-    regionalLanguage: '',
+    computerApplications: '',
+    economics: '',
+    businessMaths: '',
+    biology: '',
+    zoology: '',
+    botany: '',
   },
   skills: [],
   areasOfInterest: [],
@@ -86,17 +154,6 @@ export default function Signup() {
     }))
   }
 
-  const toggleSelection = (field, value) => {
-    setForm((prev) => {
-      const current = prev[field]
-      const exists = current.includes(value)
-      return {
-        ...prev,
-        [field]: exists ? current.filter((item) => item !== value) : [...current, value],
-      }
-    })
-  }
-
   const validateStep = () => {
     if (step === 1) {
       if (!form.name.trim()) return 'Please enter your full name.'
@@ -122,32 +179,37 @@ export default function Signup() {
       if (!form.education12th.schoolName.trim()) return 'Please enter your Class 12 school name.'
       if (!form.education12th.medium) return 'Please select your Class 12 medium of study.'
       if (form.education12th.overallPercentage === '') return 'Please enter your Class 12 overall percentage.'
-      const subjects = streamSubjectMap[form.education12th.stream]?.map((subject) => subject.toLowerCase().replace(/[^a-z]/g, '')) || []
-      const requiredFields = {
-        english: 'english',
-        physics: 'physics',
-        chemistry: 'chemistry',
-        mathematics: 'mathematics',
-        scienceelective: 'scienceElective',
-        accountancy: 'accountancy',
-        businessstudies: 'businessStudies',
-        economics: 'economics',
-        commerce: 'commerce',
-        history: 'history',
-        politicalscience: 'politicalScience',
-        regionallanguage: 'regionalLanguage',
-      }
-      const missing = subjects.find((subject) => {
-        const fieldName = requiredFields[subject.toLowerCase().replace(/[^a-z]/g, '')]
-        return fieldName && form.education12th[fieldName] === ''
-      })
-      if (missing) return 'Please fill all Class 12 subject marks for the selected stream.'
+      const currentSubjects = streamSubjectMap[form.education12th.stream] || streamSubjectMap['Science']
+      const missing = currentSubjects.find(
+        (subj) => form.education12th[subj.key] === '' || form.education12th[subj.key] === undefined || form.education12th[subj.key] === null
+      )
+      if (missing) return `Please fill all subject marks (${missing.label}).`
       return ''
     }
 
-    if (step === 4 && form.skills.length === 0) return 'Please select at least one skill.'
-    if (step === 5 && form.areasOfInterest.length === 0) return 'Please select at least one area of interest.'
+    if (step === 4) {
+      if (form.skills.length === 0) return 'Please select at least one skill.'
+      return ''
+    }
+
+    if (step === 5) {
+      if (form.areasOfInterest.length === 0) return 'Please select at least one area of interest.'
+      return ''
+    }
+
     return ''
+  }
+
+  const toggleSelection = (field, value) => {
+    setLocalError('')
+    setForm((prev) => {
+      const current = prev[field]
+      const exists = current.includes(value)
+      return {
+        ...prev,
+        [field]: exists ? current.filter((item) => item !== value) : [...current, value],
+      }
+    })
   }
 
   const handleNext = () => {
@@ -168,6 +230,13 @@ export default function Signup() {
 
   const handleSubmit = async (event) => {
     event.preventDefault()
+    
+    // Prevent submitting registration before reaching the final step
+    if (step < steps.length) {
+      handleNext()
+      return
+    }
+
     const validationError = validateStep()
     if (validationError) {
       setLocalError(validationError)
@@ -319,8 +388,10 @@ export default function Signup() {
                       <span className="mb-2 block">Stream</span>
                       <select value={form.education12th.stream} onChange={(event) => handleNestedChange('education12th', 'stream', event.target.value)} className="w-full rounded-2xl border border-slate-700 bg-slate-950/80 px-4 py-3 outline-none">
                         <option value="Science">Science</option>
-                        <option value="Commerce">Commerce</option>
                         <option value="Arts">Arts</option>
+                        <option value="Business Maths">Business Maths</option>
+                        <option value="Biology">Biology</option>
+                        <option value="Pure Science">Pure Science</option>
                       </select>
                     </label>
                     <label className="block text-sm text-slate-300">
@@ -345,24 +416,12 @@ export default function Signup() {
                     </label>
                   </div>
                   <div className="grid gap-4 md:grid-cols-2">
-                    {streamSubjectMap[form.education12th.stream].map((subject) => {
-                      const fieldName = subject === 'Science Elective'
-                        ? 'scienceElective'
-                        : subject === 'Business Studies'
-                          ? 'businessStudies'
-                          : subject === 'Political Science'
-                            ? 'politicalScience'
-                            : subject === 'Regional Language'
-                              ? 'regionalLanguage'
-                              : subject.toLowerCase().replace(/[^a-z]/g, '')
-                      const label = subject
-                      return (
-                        <label key={subject} className="block text-sm text-slate-300">
-                          <span className="mb-2 block">{label}</span>
-                          <input type="number" min="0" max="100" value={form.education12th[fieldName]} onChange={(event) => handleNestedChange('education12th', fieldName, event.target.value)} className="w-full rounded-2xl border border-slate-700 bg-slate-950/80 px-4 py-3 outline-none" placeholder="90" />
-                        </label>
-                      )
-                    })}
+                    {(streamSubjectMap[form.education12th.stream] || streamSubjectMap['Science']).map((subject) => (
+                      <label key={subject.key} className="block text-sm text-slate-300">
+                        <span className="mb-2 block">{subject.label}</span>
+                        <input type="number" min="0" max="100" value={form.education12th[subject.key] ?? ''} onChange={(event) => handleNestedChange('education12th', subject.key, event.target.value)} className="w-full rounded-2xl border border-slate-700 bg-slate-950/80 px-4 py-3 outline-none" placeholder="90" />
+                      </label>
+                    ))}
                   </div>
                 </div>
               ) : null}

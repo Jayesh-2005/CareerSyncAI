@@ -3,8 +3,8 @@ const User = require('../models/User');
 const { hashPassword, comparePassword } = require('../utils/hash');
 
 // Generate JWT Token
-const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET, {
+const generateToken = (id, role) => {
+  return jwt.sign({ id, role }, process.env.JWT_SECRET || 'careersyncai_secret', {
     expiresIn: process.env.JWT_EXPIRE || '7d',
   });
 };
@@ -28,21 +28,27 @@ const register = async (req, res) => {
 
     const normalizedEmail = email?.trim().toLowerCase();
 
+    console.log('Registration attempt for email:', normalizedEmail);
+
     if (!name || !normalizedEmail || !password) {
+      console.log('Registration failed: Missing required fields');
       return res.status(400).json({ message: 'Please provide your name, email, and password.' });
     }
 
     if (password !== confirmPassword) {
+      console.log('Registration failed: Passwords do not match');
       return res.status(400).json({ message: 'Passwords do not match.' });
     }
 
     if (password.length < 6) {
+      console.log('Registration failed: Password too short');
       return res.status(400).json({ message: 'Password must be at least 6 characters long.' });
     }
 
     const userExists = await User.findOne({ email: normalizedEmail });
     if (userExists) {
-      return res.status(400).json({ message: 'User already exists' });
+      console.log('Registration failed: User already exists for', normalizedEmail);
+      return res.status(400).json({ message: 'User already exists. Please log in or use a different email.' });
     }
 
     const normalizedSkills = Array.isArray(skills) ? skills.filter(Boolean) : [];
@@ -84,7 +90,7 @@ const register = async (req, res) => {
       profileCompletion,
     });
 
-    const token = generateToken(user._id);
+    const token = generateToken(user._id, user.role);
 
     res.status(201).json({
       success: true,
@@ -107,8 +113,8 @@ const register = async (req, res) => {
 // @access  Public
 const login = async (req, res) => {
   try {
-    console.log('Login request received:', { email: req.body.email });
-    const { email, password } = req.body;
+    console.log('Login request received:', { email: req.body.email, role: req.body.role });
+    const { email, password, role } = req.body;
 
     if (!email || !password) {
       return res.status(400).json({ message: 'Please provide email and password' });
@@ -119,7 +125,16 @@ const login = async (req, res) => {
     const user = await User.findOne({ email: normalizedEmail }).select('+password');
     if (!user) {
       console.log('User not found');
-      return res.status(401).json({ message: 'Invalid credentials' });
+      return res.status(404).json({ message: 'User does not exist' });
+    }
+
+    if (role && user.role !== role) {
+      console.log(`Role mismatch: Expected ${role}, got ${user.role}`);
+      if (role === 'admin') {
+        return res.status(403).json({ message: 'Access denied: This portal is for Admin accounts only.' });
+      } else {
+        return res.status(403).json({ message: 'Access denied: Please use the Admin Login portal for admin accounts.' });
+      }
     }
 
     if (!user.isActive) {
@@ -131,13 +146,13 @@ const login = async (req, res) => {
     const isPasswordMatch = await comparePassword(password, user.password);
     if (!isPasswordMatch) {
       console.log('Password mismatch');
-      return res.status(401).json({ message: 'Invalid credentials' });
+      return res.status(401).json({ message: 'Incorrect password' });
     }
 
     user.lastLogin = Date.now();
     await user.save({ validateBeforeSave: false });
 
-    const token = generateToken(user._id);
+    const token = generateToken(user._id, user.role);
     console.log('Login successful for user:', user.email);
 
     res.json({

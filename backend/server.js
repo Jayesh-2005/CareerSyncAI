@@ -12,11 +12,15 @@ const studentRoutes = require('./routes/studentRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
 const errorHandler = require('./middleware/errorHandler');
 
+const seedAdmin = require('./seeds/seedAdmin');
+
 // Load environment variables
 dotenv.config();
 
 // Connect to MongoDB
-connectDB();
+connectDB().then(() => {
+  seedAdmin();
+});
 
 const app = express();
 

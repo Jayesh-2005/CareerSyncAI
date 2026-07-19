@@ -11,14 +11,21 @@ const getDashboardData = async (req, res) => {
       return res.status(404).json({ message: 'User not found' });
     }
 
-    if (!latestPrediction && user.registrationCompleted) {
-      try {
-        await predictFromUserProfile(user);
-        latestPrediction = await Prediction.findOne({ userId: req.user.id }).sort({ createdAt: -1 });
-      } catch (predictionError) {
-        console.warn('Dashboard prediction generation failed:', predictionError.message);
-      }
-    }
+
+
+    const allUserPredictions = await Prediction.find({ userId: req.user.id })
+      .sort({ createdAt: -1 })
+      .select('topPrediction top3Suggestions createdAt academicDetails');
+
+    const predictionHistory = allUserPredictions.map((p, idx) => ({
+      id: p._id,
+      attemptNumber: allUserPredictions.length - idx,
+      topCourse: p.topPrediction?.course || 'Career Pathway',
+      confidence: p.topPrediction?.probability || 0,
+      createdAt: p.createdAt,
+      top3Suggestions: p.top3Suggestions || [],
+      stream: p.academicDetails?.stream || user.education12th?.stream || 'Science',
+    }));
 
     const response = {
       success: true,
@@ -35,12 +42,15 @@ const getDashboardData = async (req, res) => {
       },
       latestPrediction: latestPrediction ? {
         topPrediction: latestPrediction.topPrediction,
+        top3Suggestions: latestPrediction.top3Suggestions,
+        topRecommendations: latestPrediction.transformerRecommendations,
         prediction: latestPrediction.prediction,
         confidence: latestPrediction.topPrediction?.probability,
         createdAt: latestPrediction.createdAt,
         colleges: latestPrediction.colleges || [],
         certifications: latestPrediction.certifications || [],
       } : null,
+      predictionHistory,
       roadmap: {
         status: user.learningRoadmap?.status || 'not_started',
         recommendedPath: user.learningRoadmap?.recommendedPath || 'Foundation → Beginner → Intermediate → Advanced → Job Ready',

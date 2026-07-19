@@ -4,6 +4,8 @@ import DashboardLayout from './layouts/DashboardLayout'
 import Home from './pages/Home'
 import About from './pages/About'
 import Login from './pages/Login'
+import AdminLogin from './pages/AdminLogin'
+import AdminDashboard from './pages/AdminDashboard'
 import Signup from './pages/Signup'
 import Dashboard from './pages/Dashboard'
 import Assessment from './pages/Assessment'
@@ -26,11 +28,14 @@ function App() {
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/login" element={<Login />} />
-            <Route path="/signup" element={<Signup />} />
+            <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="*" element={<NotFound />} />
           </Route>
 
-          <Route element={<ProtectedRoute><DashboardLayout /></ProtectedRoute>}>
+          <Route path="/signup" element={<Signup />} />
+
+          {/* Student Dashboard & Workflows */}
+          <Route element={<ProtectedRoute requiredRole="student"><DashboardLayout /></ProtectedRoute>}>
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/assessment" element={<Assessment />} />
             <Route path="/career-result" element={<CareerResult />} />
@@ -40,7 +45,12 @@ function App() {
             <Route path="/saved-careers" element={<Dashboard />} />
           </Route>
 
-          <Route path="/" element={<Navigate to="/" replace />} />
+          {/* Admin Portal & Dashboard */}
+          <Route element={<ProtectedRoute requiredRole="admin"><MainLayout /></ProtectedRoute>}>
+            <Route path="/admin/dashboard" element={<AdminDashboard />} />
+          </Route>
+
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
     </AppProvider>
