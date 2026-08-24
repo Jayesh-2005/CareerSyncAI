@@ -1,10 +1,13 @@
 import os
 import json
+import logging
 import numpy as np  # type: ignore
 import joblib  # type: ignore
 import sys
 from flask import Flask, request, jsonify  # type: ignore
 from flask_cors import CORS  # type: ignore
+
+logger = logging.getLogger(__name__)
 
 # Add transformer directory to path for imports
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'transformer'))
@@ -23,17 +26,57 @@ label_encoder = None
 board_encoder = None
 stream_encoder = None
 
+CANDIDATE_DIR = os.path.join(BASE_DIR, 'models', 'candidate_phase20d')
+CANDIDATE_MODEL_PATH = os.path.join(CANDIDATE_DIR, 'candidate_career_model.joblib')
+CANDIDATE_LABEL_ENCODER_PATH = os.path.join(CANDIDATE_DIR, 'candidate_label_encoder.joblib')
+CANDIDATE_BOARD_ENCODER_PATH = os.path.join(CANDIDATE_DIR, 'candidate_board_encoder.joblib')
+CANDIDATE_STREAM_ENCODER_PATH = os.path.join(CANDIDATE_DIR, 'candidate_stream_encoder.joblib')
+
+candidate_model = None
+candidate_label_encoder = None
+candidate_board_encoder = None
+candidate_stream_encoder = None
+
+def load_candidate_artifacts():
+    global candidate_model, candidate_label_encoder, candidate_board_encoder, candidate_stream_encoder
+    if candidate_model is None:
+        try:
+            candidate_model = joblib.load(CANDIDATE_MODEL_PATH)
+            candidate_label_encoder = joblib.load(CANDIDATE_LABEL_ENCODER_PATH)
+            candidate_board_encoder = joblib.load(CANDIDATE_BOARD_ENCODER_PATH)
+            candidate_stream_encoder = joblib.load(CANDIDATE_STREAM_ENCODER_PATH)
+            logger.info('Candidate model artifacts loaded successfully')
+        except Exception:
+            logger.exception('Candidate model unavailable')
+
 
 def load_artifacts():
     global model, label_encoder, board_encoder, stream_encoder
     if model is None:
-        model = joblib.load(MODEL_PATH)
-        label_encoder = joblib.load(LABEL_ENCODER_PATH)
-        board_encoder = joblib.load(BOARD_ENCODER_PATH)
-        stream_encoder = joblib.load(STREAM_ENCODER_PATH)
+        try:
+            model = joblib.load(MODEL_PATH)
+            label_encoder = joblib.load(LABEL_ENCODER_PATH)
+            board_encoder = joblib.load(BOARD_ENCODER_PATH)
+            stream_encoder = joblib.load(STREAM_ENCODER_PATH)
+            logger.info('Supervised model artifacts loaded successfully')
+        except Exception:
+            logger.exception('Supervised model unavailable')
+
+
+def prewarm_transformer():
+    try:
+        from hybrid_recommender import _semantic_resources
+        _semantic_resources()
+        logger.info('SentenceTransformer pre-warmed successfully')
+    except Exception as e:
+        logger.warning(f'SentenceTransformer pre-warm failed: {e}')
 
 
 load_artifacts()
+
+# Start pre-warming in a background thread to speed up initial requests
+import threading
+threading.Thread(target=prewarm_transformer, daemon=True).start()
 
 
 @app.route('/health', methods=['GET'])
@@ -44,108 +87,65 @@ def health():
 def is_course_eligible(course_name, payload, probability=100):
     """
     Validation Layer: Filter course eligibility based on actual dataset stream values.
-    Dataset stream values: PCMCS, PCMBZ, PCBZCS, NON_SCIENCE.
+    Delegates to evaluate_course_eligibility in eligibility_safety.py for strict policy consistency.
     """
-    course = str(course_name).strip()
-    c_lower = course.lower()
-    raw_stream = str(payload.get('stream', 'PCMCS')).strip().upper()
-
-    stream_map = {
-        'SCIENCE': 'PCMCS',
-        'BIOLOGY': 'PCMBZ',
-        'PURE SCIENCE': 'PCMBZ',
-        'ARTS': 'NON_SCIENCE',
-        'COMMERCE': 'NON_SCIENCE',
-        'BUSINESS MATHS': 'NON_SCIENCE'
-    }
-    stream = stream_map.get(raw_stream, raw_stream)
-
-    # 1. PCMCS
-    if stream == 'PCMCS':
-        blocked = ['mbbs', 'bds', 'bams', 'bhms', 'nursing', 'pharmacy', 'pharm', 'agriculture', 'veterinary']
-        if any(b in c_lower for b in blocked):
-            return False
-        return True
-
-    # 2. PCMBZ
-    elif stream == 'PCMBZ':
-        if ('computer science' in c_lower or 'b.tech' in c_lower or 'b.e.' in c_lower) and probability < 15:
-            return False
-        return True
-
-    # 3. PCBZCS
-    elif stream == 'PCBZCS':
-        blocked = ['mbbs', 'bds', 'bams', 'bhms']
-        if any(b in c_lower for b in blocked):
-            return False
-        return True
-
-    # 4. NON_SCIENCE
-    elif stream == 'NON_SCIENCE':
-        blocked = [
-            'mbbs', 'bds', 'bams', 'bhms', 'nursing', 'pharmacy', 'pharm',
-            'engineering', 'b.tech', 'b.e.', 'biotechnology', 'biotech',
-            'b.sc. physics', 'b.sc. chemistry', 'b.sc. biology'
-        ]
-        if any(b in c_lower for b in blocked):
-            return False
-        return True
-
-    return True
+    from eligibility_safety import evaluate_course_eligibility
+    status, code, msg = evaluate_course_eligibility(course_name, payload)
+    logger.info("Course %s eligibility: %s (%s - %s)", course_name, status, code, msg)
+    return status in ["ELIGIBLE", "CONDITIONAL"]
 
 
 @app.route('/predict', methods=['POST'])
 def predict():
     payload = request.get_json(silent=True) or {}
-    features = []
-    feature_names = list(getattr(model, 'feature_names_in_', []))
+    logger.info("Flask Predict Request Payload: %s", json.dumps(payload))
+    from eligibility_safety import validate_profile_for_inference, filter_ineligible_recommendations, build_safe_response
 
-    for feature in feature_names:
-        value = payload.get(feature, 0)
+    # 1. Pre-inference safety check
+    is_safe, err_response = validate_profile_for_inference(payload)
+    if not is_safe:
+        return jsonify([err_response])
 
-        if feature == 'board':
-            try:
-                value = board_encoder.transform([str(value)])[0]
-            except Exception:
-                value = 0
-        elif feature == 'stream':
-            try:
-                value = stream_encoder.transform([str(value)])[0]
-            except Exception:
-                value = 0
-        else:
-            try:
-                value = float(value)
-            except (TypeError, ValueError):
-                value = 0
+    from hybrid_recommender import recommend
 
-        features.append(value)
+    diagnostics = {}
+    raw_recommendations = recommend(
+        payload,
+        model,
+        label_encoder,
+        board_encoder,
+        stream_encoder,
+        is_course_eligible,
+        diagnostics=diagnostics,
+    )
 
-    if not feature_names:
-        return jsonify([])
+    # 2. Post-prediction safety filter
+    filtered_recommendations = filter_ineligible_recommendations(raw_recommendations, payload)
 
-    x = np.array([features], dtype=float)
-    probabilities = model.predict_proba(x)[0]
-    sorted_indices = np.argsort(probabilities)[::-1]
-    classes = model.classes_
+    # 3. Format response contract
+    if not filtered_recommendations:
+        return jsonify([build_safe_response(
+            status="INELIGIBLE",
+            recommendation=None,
+            safety_reason="No eligible career recommendations remain after post-prediction safety filtering.",
+            safety_filtered=True,
+            model_prediction=raw_recommendations[0]["course"] if raw_recommendations else None
+        )])
 
-    results = []
-    for idx in sorted_indices:
-        decoded_course = label_encoder.inverse_transform([classes[idx]])[0]
-        course_str = str(decoded_course)
-        prob_percent = int(round(float(probabilities[idx]) * 100))
+    response = []
+    for item in filtered_recommendations:
+        response.append({
+            "course": item["course"],
+            "probability": item["probability"],
+            "status": "ELIGIBLE" if item["eligibility_status"] == "ELIGIBLE" else "UNSUPPORTED_PROFILE" if item["eligibility_status"] == "CONDITIONAL" else "INELIGIBLE",
+            "recommendation": item["course"],
+            "eligibility_status": item["eligibility_status"],
+            "safety_filtered": len(raw_recommendations) != len(filtered_recommendations) or raw_recommendations[0]["course"] != item["course"],
+            "safety_reason": item.get("safety_reason"),
+            "model_prediction": raw_recommendations[0]["course"] if raw_recommendations else None
+        })
 
-        if is_course_eligible(course_str, payload, probability=prob_percent):
-            results.append({
-                'course': course_str,
-                'probability': prob_percent
-            })
-
-    # Sort results descending by probability
-    results.sort(key=lambda item: item['probability'], reverse=True)
-
-    # Return top valid courses (Top 5 / Top 3)
-    return jsonify(results[:5] if len(results) >= 5 else results)
+    return jsonify(response)
 
 
 @app.route('/transformer/recommend', methods=['POST'])
@@ -209,6 +209,73 @@ def transformer_recommend():
             'error': 'Transformer recommendation failed',
             'details': str(e)
         }), 500
+
+
+@app.route('/predict_candidate', methods=['POST'])
+def predict_candidate():
+    payload = request.get_json(silent=True) or {}
+    from eligibility_safety import validate_profile_for_inference, filter_ineligible_recommendations, build_safe_response
+
+    # 1. Pre-inference safety check
+    is_safe, err_response = validate_profile_for_inference(payload)
+    if not is_safe:
+        return jsonify([err_response])
+
+    load_candidate_artifacts()
+    if candidate_model is None:
+        return jsonify([build_safe_response(
+            status="ELIGIBILITY_UNRESOLVED",
+            recommendation=None,
+            safety_reason="Candidate ML model not loaded.",
+            safety_filtered=True
+        )]), 503
+
+    from hybrid_recommender import recommend
+
+    diagnostics = {}
+    raw_recommendations = recommend(
+        payload,
+        candidate_model,
+        candidate_label_encoder,
+        candidate_board_encoder,
+        candidate_stream_encoder,
+        is_course_eligible,
+        diagnostics=diagnostics,
+    )
+
+    # 2. Post-prediction safety filter
+    filtered_recommendations = filter_ineligible_recommendations(raw_recommendations, payload)
+
+    # 3. Format response contract
+    if not filtered_recommendations:
+        return jsonify([build_safe_response(
+            status="INELIGIBLE",
+            recommendation=None,
+            safety_reason="No eligible career recommendations remain after post-prediction safety filtering.",
+            safety_filtered=True,
+            model_prediction=raw_recommendations[0]["course"] if raw_recommendations else None
+        )])
+
+    response = []
+    for idx, item in enumerate(filtered_recommendations):
+        res_item = {
+            "course": item["course"],
+            "probability": item["probability"],
+            "status": "ELIGIBLE" if item["eligibility_status"] == "ELIGIBLE" else "UNSUPPORTED_PROFILE" if item["eligibility_status"] == "CONDITIONAL" else "INELIGIBLE",
+            "recommendation": item["course"],
+            "eligibility_status": item["eligibility_status"],
+            "safety_filtered": len(raw_recommendations) != len(filtered_recommendations) or raw_recommendations[0]["course"] != item["course"],
+            "safety_reason": item.get("safety_reason"),
+            "model_prediction": raw_recommendations[0]["course"] if raw_recommendations else None
+        }
+        if idx == 0:
+            from hybrid_recommender import _feature_values
+            feat_vals = _feature_values(payload, list(candidate_model.feature_names_in_), candidate_board_encoder, candidate_stream_encoder)
+            res_item["_evaluated_features"] = {k: float(v) for k, v in zip(list(candidate_model.feature_names_in_), feat_vals)}
+            res_item["_feature_names"] = list(candidate_model.feature_names_in_)
+        response.append(res_item)
+
+    return jsonify(response)
 
 
 if __name__ == '__main__':

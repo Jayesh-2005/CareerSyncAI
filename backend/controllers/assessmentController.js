@@ -1,29 +1,45 @@
 const Assessment = require('../models/Assessment');
 const User = require('../models/User');
-const { generateQuestions, calculateScore } = require('../services/questionGenerator');
+const { generateQuestions, calculateScore, dbQuestions } = require('../services/questionGenerator');
 
 // @desc    Generate assessment questions
 // @route   POST /api/assessment/generate
 // @access  Private
 const generateAssessment = async (req, res) => {
+  console.log("=== generateAssessment called ===");
+  console.log("User from req.user:", req.user ? { id: req.user._id, email: req.user.email } : null);
   try {
-    const { careerInterests } = req.body;
     const userId = req.user.id;
-
-    // Get user's career interests if not provided
-    let interests = careerInterests;
-    if (!interests || interests.length === 0) {
-      const user = await User.findById(userId);
-      interests = user.careerInterests || [];
+    const user = await User.findById(userId);
+    if (!user) {
+      console.log("generateAssessment: User not found in DB");
+      return res.status(404).json({ message: 'User not found' });
     }
 
-    // Generate 10 questions based on interests
-    const questions = generateQuestions(interests, 10);
+    const stream = user.education12th?.stream || 'Science';
+    const edu = user.education12th || {};
+    const subjects = Object.keys(edu).filter(k => 
+      !['stream', 'schoolName', 'medium', 'overallPercentage', '_id'].includes(k) &&
+      edu[k] !== undefined && edu[k] > 0
+    );
+
+    const seed = (req.body && req.body.seed !== undefined) ? req.body.seed : null;
+    const questionsRaw = generateQuestions(stream, subjects, seed);
+
+    // Map questions to match schema (excluding correct_answer!)
+    const questions = questionsRaw.map(q => ({
+      id: q.question_id,
+      question: q.question,
+      category: q.subject,
+      options: q.options,
+      subject: q.subject,
+      topic: q.topic,
+      difficulty: q.difficulty
+    }));
 
     // Create new assessment
     const assessment = await Assessment.create({
       userId,
-      careerInterests: interests,
       questions,
       totalQuestions: questions.length,
       status: 'in_progress',
@@ -35,10 +51,10 @@ const generateAssessment = async (req, res) => {
         id: assessment._id,
         questions: assessment.questions,
         totalQuestions: assessment.totalQuestions,
-        careerInterests: assessment.careerInterests,
       },
     });
   } catch (error) {
+    console.error("❌ generateAssessment caught error:", error);
     res.status(500).json({ message: error.message });
   }
 };
@@ -69,7 +85,6 @@ const getAssessment = async (req, res) => {
         totalQuestions: assessment.totalQuestions,
         percentage: assessment.percentage,
         status: assessment.status,
-        careerInterests: assessment.careerInterests,
         startedAt: assessment.startedAt,
         completedAt: assessment.completedAt,
       },
@@ -103,14 +118,21 @@ const saveAnswers = async (req, res) => {
 
     // Validate answers
     const validatedAnswers = answers.map(answer => {
-      const question = assessment.questions.find(q => q.id === answer.questionId);
+      const qId = answer.questionId;
+      const question = assessment.questions.find(q => q.id === qId);
       if (!question) {
-        throw new Error(`Question ${answer.questionId} not found`);
+        throw new Error(`Question ${qId} not found`);
       }
+
+      // Look up correct answer from dbQuestions
+      const dbQ = dbQuestions.find(item => item.question_id === qId);
+      const correctAns = dbQ ? dbQ.correct_answer : null;
+
+      const selected = answer.selectedOption || answer.selectedAnswer;
       return {
-        questionId: answer.questionId,
-        selectedOption: answer.selectedOption,
-        isCorrect: question.correctAnswer === answer.selectedOption,
+        questionId: qId,
+        selectedAnswer: selected,
+        isCorrect: correctAns !== null && correctAns === selected,
       };
     });
 
@@ -205,7 +227,6 @@ const getAssessmentHistory = async (req, res) => {
         totalQuestions: a.totalQuestions,
         percentage: a.percentage,
         status: a.status,
-        careerInterests: a.careerInterests,
         startedAt: a.startedAt,
         completedAt: a.completedAt,
       })),
@@ -239,7 +260,6 @@ const getCurrentAssessment = async (req, res) => {
         questions: assessment.questions,
         answers: assessment.answers,
         totalQuestions: assessment.totalQuestions,
-        careerInterests: assessment.careerInterests,
         startedAt: assessment.startedAt,
       },
     });

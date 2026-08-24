@@ -6,12 +6,13 @@ const variants = {
   ghost: 'bg-transparent text-slate-300 hover:bg-slate-800/70',
 }
 
-export default function Button({ children, variant = 'primary', className = '', ...props }) {
+export default function Button({ children, variant = 'primary', className = '', disabled, ...props }) {
   return (
     <motion.button
-      whileHover={{ scale: 1.02, y: -1 }}
-      whileTap={{ scale: 0.98 }}
-      className={`rounded-full px-5 py-3 font-medium transition ${variants[variant]} ${className}`}
+      whileHover={disabled ? {} : { scale: 1.02, y: -1 }}
+      whileTap={disabled ? {} : { scale: 0.98 }}
+      disabled={disabled}
+      className={`rounded-full px-5 py-3 font-medium transition disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none disabled:border-slate-800 disabled:bg-slate-800/40 disabled:text-slate-500 ${variants[variant]} ${className}`}
       {...props}
     >
       {children}

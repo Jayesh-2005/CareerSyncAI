@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { FiMail, FiLock, FiArrowRight, FiUser, FiShield } from 'react-icons/fi'
+import { FiMail, FiLock, FiArrowRight, FiUser, FiShield, FiEye, FiEyeOff } from 'react-icons/fi'
 import Button from '../components/UI/Button'
 import Card from '../components/UI/Card'
 import Toast from '../components/UI/Toast'
@@ -10,6 +10,7 @@ export default function Login() {
   const [form, setForm] = useState({ email: '', password: '' })
   const { login, loading, error } = useAuth()
   const navigate = useNavigate()
+  const [showPassword, setShowPassword] = useState(false)
 
   const handleSubmit = async (event) => {
     event.preventDefault()
@@ -58,8 +59,11 @@ export default function Login() {
               <label className="block text-sm text-slate-300">
                 <span className="mb-2 block">Password</span>
                 <div className="flex items-center gap-3 rounded-2xl border border-slate-700 bg-slate-950/80 px-4 py-3">
-                  <FiLock className="text-slate-400" />
-                  <input type="password" value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} className="w-full bg-transparent outline-none" placeholder="••••••••" required />
+                  <FiLock className="text-slate-400 shrink-0" />
+                  <input type={showPassword ? 'text' : 'password'} value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} className="w-full bg-transparent outline-none" placeholder="••••••••" required />
+                  <button type="button" onClick={() => setShowPassword(!showPassword)} className="text-slate-400 hover:text-slate-200 focus:outline-none">
+                    {showPassword ? <FiEyeOff className="h-4 w-4" /> : <FiEye className="h-4 w-4" />}
+                  </button>
                 </div>
               </label>
 

@@ -59,6 +59,49 @@ const buildRegistrationPayload = (user) => {
     q15: 4,
   }
 
+  const subjects = [
+    'english', 'physics', 'chemistry', 'mathematics', 'computer_science',
+    'biology', 'tamil_regional_language', 'economics', 'accountancy',
+    'business_studies', 'history', 'commerce'
+  ];
+  const subject_availability = {};
+  for (const subj of subjects) {
+    let hasSubj = false;
+    if (subj === 'mathematics') {
+      hasSubj = education.mathematics !== undefined || education.businessMaths !== undefined;
+    } else if (subj === 'computer_science') {
+      hasSubj = education.computerScience !== undefined || education.computerApplications !== undefined;
+    } else if (subj === 'biology') {
+      hasSubj = education.biology !== undefined || education.botany !== undefined || education.zoology !== undefined;
+    } else if (subj === 'tamil_regional_language') {
+      hasSubj = education.regionalLanguage !== undefined || education.tamilOrElective !== undefined || tenth.regionalLanguage !== undefined;
+    } else if (subj === 'english') {
+      hasSubj = education.english !== undefined || tenth.english !== undefined;
+    } else if (subj === 'business_studies') {
+      hasSubj = education.businessStudies !== undefined;
+    } else {
+      hasSubj = education[subj] !== undefined;
+    }
+    subject_availability[subj] = hasSubj ? 'STUDIED_NONZERO' : 'NOT_STUDIED';
+  }
+
+  let biology_original_subject = 'Biology';
+  if ((education.botany > 0 || education.zoology > 0) && !education.biology) {
+    if (education.botany > 0) {
+      biology_original_subject = 'Botany';
+    } else {
+      biology_original_subject = 'Zoology';
+    }
+  }
+
+  const eligibility_metadata = {
+    biology_original_subject,
+    biology_equivalence_status: (education.botany > 0 || education.zoology > 0) ? 'UNKNOWN' : 'KNOWN',
+    subject_availability,
+    mode: 'normal',
+    final_dataset_status: 'CONFIRMED_TARGET'
+  };
+
   return {
     board: education.board || tenth.board || 'CBSE',
     stream: normalizeStream(education.stream || 'Science'),
@@ -76,7 +119,19 @@ const buildRegistrationPayload = (user) => {
     commerce: scoreOrDefault(education.commerce),
     problem_solving,
     communication,
-    ...skillMapping,
+    programming_knowledge: computer_science,
+    mathematics_knowledge: mathematics,
+    physics_knowledge: physics,
+    chemistry_knowledge: chemistry,
+    biology_knowledge: biology,
+    accountancy_knowledge: scoreOrDefault(education.accountancy),
+    economics_knowledge: scoreOrDefault(education.economics),
+    business_studies_knowledge: scoreOrDefault(education.businessStudies),
+    history_knowledge: scoreOrDefault(education.history),
+    political_science_knowledge: scoreOrDefault(education.history),
+    geography_knowledge: scoreOrDefault(education.history),
+    reasoning_knowledge: 75,
+    eligibility_metadata
   }
 }
 
@@ -215,12 +270,14 @@ const isCourseEligibleForStream = (courseName, streamName, probability = 100) =>
   return true;
 };
 
-const createPrediction = async (payload, userId) => {
-  const FLASK_URL = process.env.FLASK_URL || 'http://localhost:5003/predict';
+const createPrediction = async (payload, userId, assessmentId = null, modelType = 'production') => {
+  const FLASK_URL = modelType === 'candidate'
+    ? (process.env.FLASK_URL?.replace('/predict', '/predict_candidate') || 'http://localhost:5003/predict_candidate')
+    : (process.env.FLASK_URL || 'http://localhost:5003/predict');
   const TRANSFORMER_URL = process.env.FLASK_URL?.replace('/predict', '/transformer/recommend') || 'http://localhost:5003/transformer/recommend';
 
   const rfResponse = await axios.post(FLASK_URL, payload, {
-    timeout: 20000,
+    timeout: 120000,
     headers: { 'Content-Type': 'application/json' }
   });
 
@@ -232,7 +289,7 @@ const createPrediction = async (payload, userId) => {
       student_profile: studentProfile,
       top_k: 5
     }, {
-      timeout: 30000,
+      timeout: 120000,
       headers: { 'Content-Type': 'application/json' }
     });
 
@@ -243,13 +300,19 @@ const createPrediction = async (payload, userId) => {
     console.warn('Transformer recommendation failed:', transformerError.message);
   }
 
-  // Filter raw ML predictions by stream eligibility rules
-  const validPredictions = (rfResponse.data || []).filter(item =>
-    isCourseEligibleForStream(item.course, payload.stream, item.probability)
-  );
+  // Check if safety filter flagged the request
+  const hasSafetyFlag = (rfResponse.data && rfResponse.data[0] && rfResponse.data[0].safety_filtered) || (payload.stream === 'NON_SCIENCE');
+  let validPredictions = [];
+  if (!hasSafetyFlag) {
+    validPredictions = (rfResponse.data || []).filter(item =>
+      isCourseEligibleForStream(item.course, payload.stream, item.probability)
+    );
+  } else {
+    validPredictions = rfResponse.data;
+  }
 
   // Fill remaining slots with stream-specific eligible courses if needed
-  if (validPredictions.length < 3) {
+  if (validPredictions.length < 3 && !hasSafetyFlag) {
     const rawStream = (payload.stream || 'PCMCS').trim().toUpperCase();
     const streamMap = {
       'SCIENCE': 'PCMCS',
@@ -300,6 +363,10 @@ const createPrediction = async (payload, userId) => {
     }
   }
 
+  if (!hasSafetyFlag) {
+    validPredictions.sort((a, b) => b.probability - a.probability);
+  }
+
   const rawTop3 = validPredictions.slice(0, 3);
   const topPrediction = rawTop3[0] || null;
 
@@ -319,23 +386,30 @@ const createPrediction = async (payload, userId) => {
   });
 
   const combinedResponse = {
-    prediction: topPrediction ? topPrediction.course : null,
-    confidence: topPrediction ? topPrediction.probability : 0,
-    top3Suggestions,
+    prediction: (topPrediction && !hasSafetyFlag) ? topPrediction.course : null,
+    confidence: (topPrediction && !hasSafetyFlag) ? topPrediction.probability : 0,
+    top3Suggestions: hasSafetyFlag ? [] : top3Suggestions,
     topRecommendations: transformerRecommendations.map(rec => ({
       career: rec.career,
       score: rec.score,
       description: rec.description,
       skills: rec.skills
     })),
-    allPredictions: rfResponse.data
+    allPredictions: rfResponse.data,
+    status: hasSafetyFlag ? (payload.stream === 'NON_SCIENCE' ? 'UNSUPPORTED_PROFILE' : (rfResponse.data && rfResponse.data[0] ? rfResponse.data[0].status : "UNSUPPORTED_PROFILE")) : "ELIGIBLE",
+    eligibility_status: hasSafetyFlag ? (payload.stream === 'NON_SCIENCE' ? 'CONDITIONAL' : (rfResponse.data && rfResponse.data[0] ? rfResponse.data[0].eligibility_status : "INELIGIBLE")) : "ELIGIBLE",
+    safety_filtered: hasSafetyFlag ? true : false,
+    safety_reason: hasSafetyFlag ? (payload.stream === 'NON_SCIENCE' ? 'Model inference bypassed for non-science profile.' : (rfResponse.data && rfResponse.data[0] ? rfResponse.data[0].safety_reason : null)) : null
   };
 
   const predictionData = {
     userId,
     prediction: rfResponse.data,
-    topPrediction,
-    top3Suggestions,
+    topPrediction: (topPrediction && topPrediction.course && !hasSafetyFlag) ? {
+      course: topPrediction.course,
+      probability: topPrediction.probability
+    } : undefined,
+    top3Suggestions: hasSafetyFlag ? [] : top3Suggestions,
     transformerRecommendations,
     academicDetails: {
       board: payload.board,
@@ -355,11 +429,48 @@ const createPrediction = async (payload, userId) => {
       problem_solving: payload.problem_solving,
       communication: payload.communication
     },
-    assessmentAnswers: {}
+    assessmentAnswers: {
+      knowledgeScores: {
+        programming_knowledge: payload.programming_knowledge,
+        mathematics_knowledge: payload.mathematics_knowledge,
+        physics_knowledge: payload.physics_knowledge,
+        chemistry_knowledge: payload.chemistry_knowledge,
+        biology_knowledge: payload.biology_knowledge,
+        accountancy_knowledge: payload.accountancy_knowledge,
+        economics_knowledge: payload.economics_knowledge,
+        business_studies_knowledge: payload.business_studies_knowledge,
+        history_knowledge: payload.history_knowledge,
+        political_science_knowledge: payload.political_science_knowledge,
+        geography_knowledge: payload.geography_knowledge,
+        reasoning_knowledge: payload.reasoning_knowledge
+      }
+    }
   };
 
-  for (let i = 1; i <= 15; i++) {
-    predictionData.assessmentAnswers[`q${i}`] = payload[`q${i}`];
+  if (payload.q1 !== undefined) {
+    for (let i = 1; i <= 15; i++) {
+      predictionData.assessmentAnswers[`q${i}`] = payload[`q${i}`];
+    }
+  }
+
+  if (assessmentId) {
+    try {
+      const Assessment = require('../models/Assessment');
+      const assessment = await Assessment.findById(assessmentId);
+      if (assessment) {
+        const { calculateScore } = require('../services/questionGenerator');
+        const scoreData = calculateScore(assessment.questions, assessment.answers);
+        predictionData.assessmentAnswers = {
+          ...predictionData.assessmentAnswers,
+          assessmentId,
+          score: scoreData.score,
+          percentage: scoreData.percentage,
+          subjectScores: scoreData.subjectScores
+        };
+      }
+    } catch (err) {
+      console.error("Failed to load/score assessment for prediction:", err);
+    }
   }
 
   await Prediction.create(predictionData);
@@ -488,16 +599,14 @@ const generateStudentProfile = (payload) => {
 // @access  Private
 const predict = async (req, res) => {
   try {
+    const isCandidate = (req.query && req.query.modelType === 'candidate') || (req.body && req.body.modelType === 'candidate');
+
     const requiredFields = [
       'board', 'stream', 'english', 'physics', 'chemistry', 'mathematics',
       'computer_science', 'biology', 'tamil_regional_language', 'economics',
       'accountancy', 'business_studies', 'history', 'commerce',
       'problem_solving', 'communication'
     ];
-
-    for (let i = 1; i <= 15; i++) {
-      requiredFields.push(`q${i}`);
-    }
 
     const missingFields = requiredFields.filter(field => req.body[field] === undefined);
     if (missingFields.length > 0) {
@@ -539,16 +648,76 @@ const predict = async (req, res) => {
       payload[field] = value;
     }
 
-    for (let i = 1; i <= 15; i++) {
-      const field = `q${i}`;
-      const value = Number(req.body[field]);
-      if (isNaN(value) || value < 1 || value > 5) {
-        return res.status(400).json({ message: `${field} must be a number between 1 and 5` });
+    let subjectScores = {};
+    if (req.body.assessmentId) {
+      const Assessment = require('../models/Assessment');
+      const assessment = await Assessment.findById(req.body.assessmentId);
+      if (assessment) {
+        const { calculateScore } = require('../services/questionGenerator');
+        const scoreData = calculateScore(assessment.questions, assessment.answers);
+        subjectScores = scoreData.subjectScores || {};
       }
-      payload[field] = value;
     }
 
-    const combinedResponse = await createPrediction(payload, req.user.id);
+    const mapScore = (subjKey, defaultVal = 0) => {
+      const score = subjectScores[subjKey];
+      if (score !== undefined) {
+        return Math.round(score * 100);
+      }
+      let actualField = subjKey.toLowerCase().replace(/ /g, '_') + '_knowledge';
+      if (subjKey === 'Computer Science') actualField = 'programming_knowledge';
+      if (subjKey === 'Logical Reasoning') actualField = 'reasoning_knowledge';
+      if (subjKey === 'Business Studies') actualField = 'business_studies_knowledge';
+      if (subjKey === 'Political Science') actualField = 'political_science_knowledge';
+      
+      const val = req.body[actualField];
+      if (val !== undefined) return Number(val);
+      
+      if (subjKey === 'Computer Science') return payload.computer_science;
+      if (subjKey === 'Mathematics') return payload.mathematics;
+      if (subjKey === 'Physics') return payload.physics;
+      if (subjKey === 'Chemistry') return payload.chemistry;
+      if (subjKey === 'Biology') return payload.biology;
+      if (subjKey === 'Accountancy') return payload.accountancy;
+      if (subjKey === 'Economics') return payload.economics;
+      if (subjKey === 'Business Studies') return payload.business_studies;
+      if (subjKey === 'History') return payload.history;
+      if (subjKey === 'Political Science') return payload.history;
+      if (subjKey === 'Geography') return payload.history;
+      if (subjKey === 'Logical Reasoning') return 75;
+      
+      return defaultVal;
+    };
+
+    payload.programming_knowledge = mapScore('Computer Science', 0);
+    payload.mathematics_knowledge = mapScore('Mathematics', 0);
+    payload.physics_knowledge = mapScore('Physics', 0);
+    payload.chemistry_knowledge = mapScore('Chemistry', 0);
+    payload.biology_knowledge = mapScore('Biology', 0);
+    payload.accountancy_knowledge = mapScore('Accountancy', 0);
+    payload.economics_knowledge = mapScore('Economics', 0);
+    payload.business_studies_knowledge = mapScore('Business Studies', 0);
+    payload.history_knowledge = mapScore('History', 0);
+    payload.political_science_knowledge = mapScore('Political Science', 0);
+    payload.geography_knowledge = mapScore('Geography', 0);
+    payload.reasoning_knowledge = mapScore('Logical Reasoning', 75);
+
+    for (let i = 1; i <= 15; i++) {
+      if (req.body[`q${i}`] !== undefined) {
+        payload[`q${i}`] = Number(req.body[`q${i}`]);
+      }
+    }
+
+    if (req.body.eligibility_metadata) {
+      payload.eligibility_metadata = req.body.eligibility_metadata;
+    }
+
+    const combinedResponse = await createPrediction(
+      payload, 
+      req.user.id, 
+      req.body.assessmentId, 
+      isCandidate ? 'candidate' : 'production'
+    );
     res.json(combinedResponse);
   } catch (error) {
     if (error.code === 'ECONNREFUSED' || error.code === 'ETIMEDOUT') {

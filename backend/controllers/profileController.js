@@ -40,6 +40,7 @@ const getProfile = async (req, res) => {
       assessmentStatus: user.assessmentStatus,
       assessmentScore: latestPrediction?.topPrediction?.probability || user.assessmentScore || 0,
       profileCompletion: user.profileCompletion,
+      preferredLocation: user.preferredLocation || { country: 'India', state: '', city: '' },
       latestPrediction: latestPrediction ? {
         topPrediction: latestPrediction.topPrediction,
         top3Suggestions: latestPrediction.top3Suggestions,
@@ -190,6 +191,12 @@ const updateProfileSection = async (req, res) => {
       case 'skillRatings':
         user.skillRatings = {
           ...user.skillRatings,
+          ...data
+        };
+        break;
+      case 'preferredLocation':
+        user.preferredLocation = {
+          ...user.preferredLocation,
           ...data
         };
         break;

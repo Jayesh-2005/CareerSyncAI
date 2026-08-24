@@ -1,425 +1,332 @@
-const questionBank = {
-  AI: [
-    {
-      id: 'ai-1',
-      question: 'What is the primary function of a neural network?',
-      category: 'Programming',
-      options: ['Data storage', 'Pattern recognition', 'File management', 'Network security'],
-      correctAnswer: 1
-    },
-    {
-      id: 'ai-2',
-      question: 'Which algorithm is commonly used for classification tasks?',
-      category: 'Programming',
-      options: ['Linear Regression', 'Decision Tree', 'K-Means Clustering', 'Principal Component Analysis'],
-      correctAnswer: 1
-    },
-    {
-      id: 'ai-3',
-      question: 'What does "overfitting" mean in machine learning?',
-      category: 'Logical Thinking',
-      options: ['Model performs well on training data only', 'Model performs well on test data only', 'Model has too many features', 'Model has too few features'],
-      correctAnswer: 0
-    },
-    {
-      id: 'ai-4',
-      question: 'Which programming language is most commonly used for AI development?',
-      category: 'Programming',
-      options: ['Java', 'Python', 'C++', 'JavaScript'],
-      correctAnswer: 1
-    },
-    {
-      id: 'ai-5',
-      question: 'What is the purpose of a loss function in neural networks?',
-      category: 'Problem Solving',
-      options: ['To increase accuracy', 'To measure error', 'To speed up training', 'To reduce memory usage'],
-      correctAnswer: 1
-    }
-  ],
-  'Software Development': [
-    {
-      id: 'sd-1',
-      question: 'What is the time complexity of binary search?',
-      category: 'Programming',
-      options: ['O(n)', 'O(log n)', 'O(n^2)', 'O(1)'],
-      correctAnswer: 1
-    },
-    {
-      id: 'sd-2',
-      question: 'Which principle states that a class should have only one reason to change?',
-      category: 'Logical Thinking',
-      options: ['Open/Closed Principle', 'Single Responsibility Principle', 'Liskov Substitution Principle', 'Interface Segregation Principle'],
-      correctAnswer: 1
-    },
-    {
-      id: 'sd-3',
-      question: 'What is the main purpose of version control systems like Git?',
-      category: 'Problem Solving',
-      options: ['Code compilation', 'Tracking changes and collaboration', 'Database management', 'Network security'],
-      correctAnswer: 1
-    },
-    {
-      id: 'sd-4',
-      question: 'Which data structure uses LIFO (Last In First Out) principle?',
-      category: 'Programming',
-      options: ['Queue', 'Stack', 'Array', 'Linked List'],
-      correctAnswer: 1
-    },
-    {
-      id: 'sd-5',
-      question: 'What is a RESTful API?',
-      category: 'Programming',
-      options: ['A database type', 'A web service architecture', 'A programming language', 'An operating system'],
-      correctAnswer: 1
-    }
-  ],
-  'Cyber Security': [
-    {
-      id: 'cs-1',
-      question: 'What is the purpose of encryption?',
-      category: 'Security',
-      options: ['To speed up data transfer', 'To protect data confidentiality', 'To compress files', 'To format data'],
-      correctAnswer: 1
-    },
-    {
-      id: 'cs-2',
-      question: 'What is a firewall?',
-      category: 'Security',
-      options: ['A type of virus', 'Network security system', 'A database', 'A programming language'],
-      correctAnswer: 1
-    },
-    {
-      id: 'cs-3',
-      question: 'What does phishing attempt to do?',
-      category: 'Problem Solving',
-      options: ['Improve network speed', 'Steal sensitive information', 'Fix software bugs', 'Encrypt data'],
-      correctAnswer: 1
-    },
-    {
-      id: 'cs-4',
-      question: 'What is two-factor authentication?',
-      category: 'Security',
-      options: ['Using two passwords', 'Two forms of verification', 'Two user accounts', 'Two devices'],
-      correctAnswer: 1
-    },
-    {
-      id: 'cs-5',
-      question: 'What is a DDoS attack?',
-      category: 'Problem Solving',
-      options: ['Data deletion', 'Overwhelming a service with traffic', 'Stealing passwords', 'Encrypting files'],
-      correctAnswer: 1
-    }
-  ],
-  Medicine: [
-    {
-      id: 'med-1',
-      question: 'What is the primary function of red blood cells?',
-      category: 'Biology',
-      options: ['Fight infection', 'Carry oxygen', 'Clot blood', 'Produce hormones'],
-      correctAnswer: 1
-    },
-    {
-      id: 'med-2',
-      question: 'What is the normal human body temperature in Celsius?',
-      category: 'Healthcare',
-      options: ['35°C', '37°C', '39°C', '41°C'],
-      correctAnswer: 1
-    },
-    {
-      id: 'med-3',
-      question: 'What is the first step in basic life support (BLS)?',
-      category: 'Patient Care',
-      options: ['Check breathing', 'Call for help', 'Start chest compressions', 'Check pulse'],
-      correctAnswer: 1
-    },
-    {
-      id: 'med-4',
-      question: 'Which organ is responsible for filtering blood?',
-      category: 'Biology',
-      options: ['Heart', 'Lungs', 'Kidneys', 'Liver'],
-      correctAnswer: 2
-    },
-    {
-      id: 'med-5',
-      question: 'What is the purpose of vaccination?',
-      category: 'Healthcare',
-      options: ['To cure diseases', 'To prevent diseases', 'To diagnose diseases', 'To treat symptoms'],
-      correctAnswer: 1
-    }
-  ],
-  Business: [
-    {
-      id: 'biz-1',
-      question: 'What is the primary goal of a business?',
-      category: 'Management',
-      options: ['To hire employees', 'To generate profit', 'To pay taxes', 'To increase expenses'],
-      correctAnswer: 1
-    },
-    {
-      id: 'biz-2',
-      question: 'What does ROI stand for?',
-      category: 'Finance',
-      options: ['Return on Investment', 'Rate of Interest', 'Risk of Inflation', 'Revenue on Income'],
-      correctAnswer: 0
-    },
-    {
-      id: 'biz-3',
-      question: 'What is a SWOT analysis used for?',
-      category: 'Management',
-      options: ['Financial planning', 'Strategic planning', 'Marketing research', 'Product development'],
-      correctAnswer: 1
-    },
-    {
-      id: 'biz-4',
-      question: 'What is the role of a CEO?',
-      category: 'Leadership',
-      options: ['Managing daily operations', 'Setting overall strategy', 'Handling customer service', 'Managing IT systems'],
-      correctAnswer: 1
-    },
-    {
-      id: 'biz-5',
-      question: 'What is a balance sheet?',
-      category: 'Finance',
-      options: ['Income statement', 'Financial position statement', 'Cash flow statement', 'Profit and loss statement'],
-      correctAnswer: 1
-    }
-  ],
-  Teaching: [
-    {
-      id: 'teach-1',
-      question: 'What is the primary role of a teacher?',
-      category: 'Education',
-      options: ['To assign homework', 'To facilitate learning', 'To grade exams', 'To maintain discipline'],
-      correctAnswer: 1
-    },
-    {
-      id: 'teach-2',
-      question: 'What is scaffolding in education?',
-      category: 'Education',
-      options: ['Building structures', 'Supporting learning process', 'Classroom decoration', 'Student punishment'],
-      correctAnswer: 1
-    },
-    {
-      id: 'teach-3',
-      question: 'What is formative assessment?',
-      category: 'Education',
-      options: ['Final exam', 'Ongoing assessment for learning', 'Grading system', 'Parent meeting'],
-      correctAnswer: 1
-    },
-    {
-      id: 'teach-4',
-      question: 'What is differentiated instruction?',
-      category: 'Education',
-      options: ['Teaching different subjects', 'Tailoring instruction to student needs', 'Separate classes', 'Standardized testing'],
-      correctAnswer: 1
-    },
-    {
-      id: 'teach-5',
-      question: 'What is the purpose of a lesson plan?',
-      category: 'Education',
-      options: ['To waste time', 'To organize teaching activities', 'To impress administrators', 'To fill paperwork'],
-      correctAnswer: 1
-    }
-  ],
-  Law: [
-    {
-      id: 'law-1',
-      question: 'What is the purpose of a constitution?',
-      category: 'Legal',
-      options: ['To punish criminals', 'To establish framework of government', 'To collect taxes', 'To regulate businesses'],
-      correctAnswer: 1
-    },
-    {
-      id: 'law-2',
-      question: 'What is civil law primarily concerned with?',
-      category: 'Legal',
-      options: ['Criminal offenses', 'Disputes between individuals', 'Government actions', 'International relations'],
-      correctAnswer: 1
-    },
-    {
-      id: 'law-3',
-      question: 'What is the role of a judge?',
-      category: 'Legal',
-      options: ['To prosecute cases', 'To defend clients', 'To interpret and apply law', 'To write laws'],
-      correctAnswer: 2
-    },
-    {
-      id: 'law-4',
-      question: 'What is due process?',
-      category: 'Legal',
-      options: ['Speedy trial', 'Fair treatment through legal system', 'Free legal aid', 'Jury trial'],
-      correctAnswer: 1
-    },
-    {
-      id: 'law-5',
-      question: 'What is a contract?',
-      category: 'Legal',
-      options: ['A verbal agreement', 'A legally binding agreement', 'A casual promise', 'A written document only'],
-      correctAnswer: 1
-    }
-  ],
-  Design: [
-    {
-      id: 'design-1',
-      question: 'What is the primary purpose of user interface design?',
-      category: 'Design',
-      options: ['To make things look pretty', 'To make products usable', 'To increase file size', 'To add animations'],
-      correctAnswer: 1
-    },
-    {
-      id: 'design-2',
-      question: 'What is the golden ratio in design?',
-      category: 'Design',
-      options: ['A color scheme', 'A mathematical proportion', 'A font size', 'A layout grid'],
-      correctAnswer: 1
-    },
-    {
-      id: 'design-3',
-      question: 'What is the purpose of a wireframe?',
-      category: 'Design',
-      options: ['Final design', 'Low-fidelity layout', 'Color palette', 'Typography selection'],
-      correctAnswer: 1
-    },
-    {
-      id: 'design-4',
-      question: 'What does UX stand for?',
-      category: 'Design',
-      options: ['User Experience', 'User Excellence', 'Universal Design', 'User Interface'],
-      correctAnswer: 0
-    },
-    {
-      id: 'design-5',
-      question: 'What is the rule of thirds in photography?',
-      category: 'Design',
-      options: ['Using three colors', 'Compositional guideline', 'Three lighting sources', 'Three camera angles'],
-      correctAnswer: 1
-    }
-  ],
-  'Government Jobs': [
-    {
-      id: 'gov-1',
-      question: 'What is the primary function of a civil service?',
-      category: 'Administration',
-      options: ['To make laws', 'To implement government policies', 'To judge elections', 'To collect taxes only'],
-      correctAnswer: 1
-    },
-    {
-      id: 'gov-2',
-      question: 'What is the purpose of public administration?',
-      category: 'Administration',
-      options: ['Private business management', 'Government policy implementation', 'Political campaigning', 'Military operations'],
-      correctAnswer: 1
-    },
-    {
-      id: 'gov-3',
-      question: 'What is a public policy?',
-      category: 'Administration',
-      options: ['A private decision', 'A government action plan', 'A business strategy', 'A personal opinion'],
-      correctAnswer: 1
-    },
-    {
-      id: 'gov-4',
-      question: 'What is the role of a bureaucrat?',
-      category: 'Administration',
-      options: ['To make political decisions', 'To administer government programs', 'To run for office', 'To lobby for laws'],
-      correctAnswer: 1
-    },
-    {
-      id: 'gov-5',
-      question: 'What is accountability in public service?',
-      category: 'Administration',
-      options: ['Being popular', 'Answering for actions and decisions', 'Working long hours', 'Having a high salary'],
-      correctAnswer: 1
-    }
-  ]
-};
+const fs = require('fs');
+const path = require('path');
 
-/**
- * Generate assessment questions based on career interests
- * @param {Array} careerInterests - Array of selected career interests
- * @param {Number} totalQuestions - Total number of questions to generate (default: 10)
- * @returns {Array} Array of questions
- */
-const generateQuestions = (careerInterests, totalQuestions = 10) => {
-  if (!careerInterests || careerInterests.length === 0) {
-    // Return default questions if no interests selected
-    const defaultQuestions = questionBank['Software Development'];
-    return shuffleArray(defaultQuestions).slice(0, totalQuestions);
+const questionBankPath = path.join(__dirname, '../../ml/question_bank.json');
+let dbQuestions = [];
+try {
+  if (fs.existsSync(questionBankPath)) {
+    const raw = fs.readFileSync(questionBankPath, 'utf8');
+    dbQuestions = JSON.parse(raw).questions;
+  } else {
+    console.warn("Question bank file not found at:", questionBankPath);
   }
+} catch (err) {
+  console.error("Failed to load question bank:", err);
+}
 
-  let allQuestions = [];
-
-  // Collect questions from all selected interests
-  careerInterests.forEach(interest => {
-    if (questionBank[interest]) {
-      allQuestions = [...allQuestions, ...questionBank[interest]];
-    }
-  });
-
-  // If no questions found, use default
-  if (allQuestions.length === 0) {
-    const defaultQuestions = questionBank['Software Development'];
-    return shuffleArray(defaultQuestions).slice(0, totalQuestions);
-  }
-
-  // Shuffle and select required number of questions
-  const shuffled = shuffleArray(allQuestions);
+const getPoolDistribution = (stream, subjects) => {
+  const rawStream = (stream || 'Science').trim().toLowerCase();
   
-  // If we have enough questions, return the required amount
-  if (shuffled.length >= totalQuestions) {
-    return shuffled.slice(0, totalQuestions);
+  // 1. Determine absolute maximum allowed subjects for this stream category
+  let categoryAllowed = [];
+  let defaultAllowed = [];
+
+  if (rawStream === 'commerce' || rawStream === 'business maths' || rawStream.includes('commerce')) {
+    categoryAllowed = ['Accountancy', 'Economics', 'Business Studies', 'Mathematics', 'Logical Reasoning'];
+    defaultAllowed = ['Accountancy', 'Economics', 'Business Studies', 'Mathematics', 'Logical Reasoning'];
+  } else if (rawStream === 'arts' || rawStream === 'humanities' || rawStream.includes('arts') || rawStream.includes('humanities')) {
+    categoryAllowed = ['History', 'Political Science', 'Geography', 'Economics', 'Logical Reasoning'];
+    defaultAllowed = ['History', 'Political Science', 'Geography', 'Economics', 'Logical Reasoning'];
+  } else {
+    // Science streams
+    categoryAllowed = ['Computer Science', 'Mathematics', 'Physics', 'Chemistry', 'Biology', 'Logical Reasoning'];
+    
+    // Choose specific default based on sub-stream if no registered subjects are provided
+    if (rawStream === 'pcmcs' || rawStream.includes('pcmc')) {
+      defaultAllowed = ['Computer Science', 'Mathematics', 'Physics', 'Chemistry', 'Logical Reasoning'];
+    } else if (rawStream === 'pcbzcs' || rawStream.includes('pcbzcs')) {
+      defaultAllowed = ['Biology', 'Computer Science', 'Physics', 'Chemistry', 'Logical Reasoning'];
+    } else if (rawStream === 'pcbz' || rawStream === 'pcb' || rawStream.includes('pcb')) {
+      defaultAllowed = ['Biology', 'Physics', 'Chemistry', 'Logical Reasoning'];
+    } else {
+      // Default Science (e.g. PCMB / general Science)
+      defaultAllowed = ['Biology', 'Mathematics', 'Physics', 'Chemistry', 'Logical Reasoning'];
+    }
   }
 
-  // If not enough questions, repeat questions to reach total
-  while (shuffled.length < totalQuestions) {
-    shuffled.push(...shuffleArray(allQuestions));
+  // 2. Map registered subjects keys to bank subject names
+  const keyToBankMap = {
+    'physics': 'Physics',
+    'chemistry': 'Chemistry',
+    'mathematics': 'Mathematics',
+    'businessmaths': 'Mathematics',
+    'biology': 'Biology',
+    'zoology': 'Biology',
+    'botany': 'Biology',
+    'computerscience': 'Computer Science',
+    'computerapplications': 'Computer Science',
+    'accountancy': 'Accountancy',
+    'economics': 'Economics',
+    'businessstudies': 'Business Studies',
+    'history': 'History',
+    'politicalscience': 'Political Science',
+    'geography': 'Geography'
+  };
+
+  let finalSubjects = [];
+  if (subjects && subjects.length > 0) {
+    const registeredBankNames = new Set();
+    subjects.forEach(subKey => {
+      const normKey = subKey.trim().toLowerCase();
+      if (keyToBankMap[normKey]) {
+        registeredBankNames.add(keyToBankMap[normKey]);
+      }
+    });
+
+    if (registeredBankNames.size > 0) {
+      // Filter categoryAllowed by the registered ones
+      finalSubjects = categoryAllowed.filter(sub => {
+        if (sub === 'Logical Reasoning') return true;
+        return registeredBankNames.has(sub);
+      });
+    } else {
+      finalSubjects = defaultAllowed;
+    }
+  } else {
+    finalSubjects = defaultAllowed;
   }
 
-  return shuffled.slice(0, totalQuestions);
+  // 3. Calculate distribution of 15 questions
+  const dist = {};
+  if (finalSubjects.length === 0) return dist;
+  
+  const baseCount = Math.floor(15 / finalSubjects.length);
+  let remainder = 15 % finalSubjects.length;
+  
+  finalSubjects.forEach(subj => {
+    dist[subj] = baseCount;
+  });
+  
+  for (let i = 0; i < remainder; i++) {
+    dist[finalSubjects[i]]++;
+  }
+  
+  return dist;
 };
 
 /**
- * Shuffle array using Fisher-Yates algorithm
- * @param {Array} array - Array to shuffle
- * @returns {Array} Shuffled array
+ * Validate a question against database constraints and trivial patterns.
  */
-const shuffleArray = (array) => {
-  const shuffled = [...array];
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+const validateQuestion = (q) => {
+  if (!q.question_id || !q.subject || !q.difficulty || !q.question || !q.options || !q.correct_answer || !q.skill) {
+    return false;
   }
-  return shuffled;
+  if (!Array.isArray(q.options) || q.options.length !== 4) {
+    return false;
+  }
+  if (!q.options.includes(q.correct_answer)) {
+    return false;
+  }
+
+  // Trivial / childish patterns checklist
+  const badPatterns = [
+    /4\s*\+\s*4/i,
+    /2\s*\+\s*2/i,
+    /how many hands/i,
+    /how many eyes/i,
+    /how many legs/i,
+    /what number comes after/i
+  ];
+  for (const pattern of badPatterns) {
+    if (pattern.test(q.question)) {
+      return false;
+    }
+  }
+
+  // Standalone numbers or trivial counting questions check
+  if (/^\s*\d+\s*$/i.test(q.question)) {
+    return false;
+  }
+
+  return true;
 };
 
 /**
- * Calculate assessment score
- * @param {Array} questions - Array of questions
- * @param {Array} answers - Array of user answers
- * @returns {Object} Score object with score, totalQuestions, and percentage
+ * Generate 15 dynamic assessment questions based on student profile.
+ */
+const generateQuestions = (stream, subjects, seed = null) => {
+  // Custom seedable random function
+  let rng = Math.random;
+  if (seed !== null) {
+    let s = Number(seed) || 12345;
+    rng = () => {
+      let x = Math.sin(s++) * 10000;
+      return x - Math.floor(x);
+    };
+  }
+
+  const targetDist = getPoolDistribution(stream, subjects);
+  const allowedSubjects = Object.keys(targetDist);
+
+  // Filter database questions by allowed subjects and validate them
+  const pool = dbQuestions.filter(q => allowedSubjects.includes(q.subject) && validateQuestion(q));
+
+  // Separate by difficulty
+  const easyPool = pool.filter(q => q.difficulty === 'easy');
+  const mediumPool = pool.filter(q => q.difficulty === 'medium');
+  const hardPool = pool.filter(q => q.difficulty === 'hard');
+
+  // Helper function to sample N questions from a list, prioritizing target subjects
+  const sampleFromPool = (sourcePool, count, currentSelected) => {
+    const selected = [];
+    const poolCopy = [...sourcePool].filter(q => !currentSelected.some(c => c.question_id === q.question_id));
+    
+    // Helper to calculate subject counts of currently selected list
+    const getSubjCounts = (list) => {
+      const counts = {};
+      list.forEach(q => counts[q.subject] = (counts[q.subject] || 0) + 1);
+      return counts;
+    };
+
+    for (let i = 0; i < count; i++) {
+      if (poolCopy.length === 0) break;
+      
+      // Prioritize subjects that are under their target values
+      const currCounts = getSubjCounts([...currentSelected, ...selected]);
+      
+      // Sort poolCopy so that questions belonging to under-represented subjects come first
+      poolCopy.sort((a, b) => {
+        const aDiff = targetDist[a.subject] - (currCounts[a.subject] || 0);
+        const bDiff = targetDist[b.subject] - (currCounts[b.subject] || 0);
+        return bDiff - aDiff; // higher diff (most under-represented) first
+      });
+
+      // Take the first few that share the same maximum under-representation and select randomly
+      const maxDiff = targetDist[poolCopy[0].subject] - (currCounts[poolCopy[0].subject] || 0);
+      const candidates = poolCopy.filter(q => (targetDist[q.subject] - (currCounts[q.subject] || 0)) === maxDiff);
+      
+      if (candidates.length === 0) {
+        // Fallback if no candidate meets criteria
+        const idx = Math.floor(rng() * poolCopy.length);
+        const chosen = poolCopy[idx];
+        selected.push(chosen);
+        poolCopy.splice(idx, 1);
+        continue;
+      }
+      
+      const idx = Math.floor(rng() * candidates.length);
+      const chosen = candidates[idx];
+      
+      selected.push(chosen);
+      
+      // Remove chosen from poolCopy
+      const removeIdx = poolCopy.findIndex(q => q.question_id === chosen.question_id);
+      if (removeIdx !== -1) poolCopy.splice(removeIdx, 1);
+    }
+    return selected;
+  };
+
+  const selected = [];
+  
+  // Select 6 Easy, 6 Medium, 3 Hard
+  const easy = sampleFromPool(easyPool, 6, selected);
+  selected.push(...easy);
+  
+  const medium = sampleFromPool(mediumPool, 6, selected);
+  selected.push(...medium);
+  
+  const hard = sampleFromPool(hardPool, 3, selected);
+  selected.push(...hard);
+
+  // Fallback in case pool sizes are insufficient
+  if (selected.length < 15) {
+    const missingCount = 15 - selected.length;
+    const remainingPool = pool.filter(q => !selected.some(s => s.question_id === q.question_id));
+    for (let i = 0; i < missingCount; i++) {
+      if (remainingPool.length === 0) break;
+      const idx = Math.floor(rng() * remainingPool.length);
+      selected.push(remainingPool.splice(idx, 1)[0]);
+    }
+  }
+
+  // Quality Check validation before shuffling or mapping
+  const qualityCheckPassed = selected.length === 15 &&
+                            new Set(selected.map(s => s.question_id)).size === 15 &&
+                            new Set(selected.map(s => s.question.trim())).size === 15 &&
+                            selected.every(s => allowedSubjects.includes(s.subject));
+  
+  if (!qualityCheckPassed) {
+    console.error("Quality Check Failed! Details:", {
+      length: selected.length,
+      uniques: new Set(selected.map(s => s.question_id)).size,
+      uniqueTexts: new Set(selected.map(s => s.question.trim())).size,
+      subjects: selected.map(s => s.subject),
+      allowed: allowedSubjects
+    });
+    throw new Error("Assessment Quality Check failed: generated assessment is invalid!");
+  }
+
+  // Shuffle the final list to mix difficulties
+  const finalShuffled = [];
+  const temp = [...selected];
+  while (temp.length > 0) {
+    const idx = Math.floor(rng() * temp.length);
+    finalShuffled.push(temp.splice(idx, 1)[0]);
+  }
+
+  const output = finalShuffled.map(q => ({
+    question_id: q.question_id,
+    stream: q.stream,
+    subject: q.subject,
+    topic: q.topic,
+    difficulty: q.difficulty,
+    question: q.question,
+    options: q.options,
+    skill: q.skill
+  }));
+
+  // Assert that correct answers are not exposed in the final response
+  const leakFound = output.some(q => q.correct_answer !== undefined || q.correctAnswer !== undefined);
+  if (leakFound) {
+    throw new Error("Assessment Quality Check failed: correct answers exposed in API response!");
+  }
+
+  return output;
+};
+
+/**
+ * Calculate correctness score
  */
 const calculateScore = (questions, answers) => {
-  let correctAnswers = 0;
+  let correctCount = 0;
+  const subjectMetrics = {};
 
-  answers.forEach(answer => {
-    const question = questions.find(q => q.id === answer.questionId);
-    if (question && question.correctAnswer === answer.selectedOption) {
-      correctAnswers++;
+  questions.forEach(q => {
+    const qId = q.id || q.question_id;
+    const userAns = answers.find(a => a.questionId === qId);
+    const selected = userAns ? userAns.selectedAnswer : null;
+    
+    // Look up correct answer from dbQuestions
+    const dbQ = dbQuestions.find(item => item.question_id === qId);
+    const correctAns = dbQ ? dbQ.correct_answer : null;
+    
+    const isCorrect = selected !== null && selected !== undefined && selected === correctAns;
+    if (isCorrect) correctCount++;
+
+    const subj = q.subject;
+    if (!subjectMetrics[subj]) {
+      subjectMetrics[subj] = { correct: 0, total: 0 };
     }
+    subjectMetrics[subj].total++;
+    if (isCorrect) subjectMetrics[subj].correct++;
   });
 
-  const totalQuestions = questions.length;
-  const percentage = Math.round((correctAnswers / totalQuestions) * 100);
+  const subjectScores = {};
+  Object.keys(subjectMetrics).forEach(subj => {
+    const m = subjectMetrics[subj];
+    subjectScores[subj] = m.total > 0 ? (m.correct / m.total) : 0.0;
+  });
 
   return {
-    score: correctAnswers,
-    totalQuestions,
-    percentage
+    score: correctCount,
+    totalQuestions: questions.length,
+    percentage: Math.round((correctCount / questions.length) * 100),
+    subjectScores
   };
 };
 
 module.exports = {
   generateQuestions,
   calculateScore,
-  questionBank
+  dbQuestions
 };

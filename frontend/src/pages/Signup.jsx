@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { FiArrowLeft, FiArrowRight, FiBookOpen, FiCheckCircle, FiLock, FiMail, FiUser } from 'react-icons/fi'
+import { FiArrowLeft, FiArrowRight, FiBookOpen, FiCheckCircle, FiLock, FiMail, FiUser, FiX, FiEye, FiEyeOff } from 'react-icons/fi'
 import Button from '../components/UI/Button'
 import Card from '../components/UI/Card'
 import Toast from '../components/UI/Toast'
@@ -138,6 +138,7 @@ export default function Signup() {
   const [localError, setLocalError] = useState('')
   const [successMessage, setSuccessMessage] = useState('')
   const { signup, loading, error } = useAuth()
+  const [showPassword, setShowPassword] = useState(false)
   const navigate = useNavigate()
 
   const handleInputChange = (field, value) => {
@@ -224,8 +225,22 @@ export default function Signup() {
   }
 
   const handlePrevious = () => {
+    if (step <= 1) return
     setLocalError('')
     setStep((prev) => Math.max(prev - 1, 1))
+  }
+
+  const handleStepClick = (targetStep) => {
+    if (targetStep === step) return
+    if (targetStep > step) {
+      const validationError = validateStep()
+      if (validationError) {
+        setLocalError(validationError)
+        return
+      }
+    }
+    setLocalError('')
+    setStep(targetStep)
   }
 
   const handleSubmit = async (event) => {
@@ -289,18 +304,49 @@ export default function Signup() {
             </div>
           </div>
 
-          <div className="p-8">
+          <div className="relative p-8">
+            {step === 1 && (
+              <button
+                type="button"
+                onClick={() => navigate('/')}
+                className="absolute top-4 right-4 flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-red-500/50 hover:bg-slate-700 hover:text-white"
+                aria-label="Close registration"
+                title="Close registration"
+              >
+                <FiX className="text-sm" />
+                <span>Close</span>
+              </button>
+            )}
+
             <form className="space-y-5" onSubmit={handleSubmit}>
-              <div className="flex flex-wrap gap-2">
-                {steps.map((item) => (
-                  <span key={item.id} className={`rounded-full px-3 py-2 text-xs font-medium ${item.id <= step ? 'bg-cyan-500/15 text-cyan-300' : 'bg-slate-800 text-slate-400'}`}>
-                    {item.title}
-                  </span>
-                ))}
+              <div className="flex flex-wrap gap-2 pr-16">
+                {steps.map((item) => {
+                  const isActive = item.id === step
+                  const isPassed = item.id < step
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => handleStepClick(item.id)}
+                      className={`rounded-full px-3 py-1.5 text-xs font-medium cursor-pointer transition-all ${
+                        isActive
+                          ? 'bg-cyan-500/25 text-cyan-200 border border-cyan-500/40 shadow-sm shadow-cyan-500/20'
+                          : isPassed
+                          ? 'bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20'
+                          : 'bg-slate-800/80 text-slate-400 hover:bg-slate-700 hover:text-slate-200'
+                      }`}
+                    >
+                      {item.title}
+                    </button>
+                  )
+                })}
               </div>
 
               {step === 1 ? (
                 <div className="space-y-4">
+                  <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+                    <h3 className="text-sm font-semibold text-slate-200">1. Personal Information</h3>
+                  </div>
                   <div className="grid gap-4 md:grid-cols-2">
                     <label className="block text-sm text-slate-300">
                       <span className="mb-2 block">Full Name</span>
@@ -321,15 +367,21 @@ export default function Signup() {
                     <label className="block text-sm text-slate-300">
                       <span className="mb-2 block">Password</span>
                       <div className="flex items-center gap-3 rounded-2xl border border-slate-700 bg-slate-950/80 px-4 py-3">
-                        <FiLock className="text-slate-400" />
-                        <input type="password" value={form.password} onChange={(event) => handleInputChange('password', event.target.value)} className="w-full bg-transparent outline-none" placeholder="••••••••" />
+                        <FiLock className="text-slate-400 shrink-0" />
+                        <input type={showPassword ? 'text' : 'password'} value={form.password} onChange={(event) => handleInputChange('password', event.target.value)} className="w-full bg-transparent outline-none" placeholder="••••••••" />
+                        <button type="button" onClick={() => setShowPassword(!showPassword)} className="text-slate-400 hover:text-slate-200 focus:outline-none">
+                          {showPassword ? <FiEyeOff className="h-4 w-4" /> : <FiEye className="h-4 w-4" />}
+                        </button>
                       </div>
                     </label>
                     <label className="block text-sm text-slate-300">
                       <span className="mb-2 block">Confirm Password</span>
                       <div className="flex items-center gap-3 rounded-2xl border border-slate-700 bg-slate-950/80 px-4 py-3">
-                        <FiLock className="text-slate-400" />
-                        <input type="password" value={form.confirmPassword} onChange={(event) => handleInputChange('confirmPassword', event.target.value)} className="w-full bg-transparent outline-none" placeholder="••••••••" />
+                        <FiLock className="text-slate-400 shrink-0" />
+                        <input type={showPassword ? 'text' : 'password'} value={form.confirmPassword} onChange={(event) => handleInputChange('confirmPassword', event.target.value)} className="w-full bg-transparent outline-none" placeholder="••••••••" />
+                        <button type="button" onClick={() => setShowPassword(!showPassword)} className="text-slate-400 hover:text-slate-200 focus:outline-none">
+                          {showPassword ? <FiEyeOff className="h-4 w-4" /> : <FiEye className="h-4 w-4" />}
+                        </button>
                       </div>
                     </label>
                   </div>

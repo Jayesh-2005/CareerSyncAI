@@ -53,12 +53,14 @@ ml/models/
 models/
 *.gguf
 
+# TEMPORARY: Allow access to generated audit documents for Phase 9 review
+!ml/data/generated/
+
 # Python cache folders
 .pytest_cache/
 .mypy_cache/
 .coverage
 htmlcov/
-.cache/
 .tox/
 
 # ====================

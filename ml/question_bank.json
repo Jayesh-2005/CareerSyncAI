@@ -1,0 +1,1924 @@
+{
+  "questions": [
+    {
+      "question_id": "SCI_CS_001",
+      "stream": "PCMCS",
+      "subject": "Computer Science",
+      "topic": "OOP Principles",
+      "difficulty": "easy",
+      "question": "Which of the following is a key feature of Object-Oriented Programming (OOP)?",
+      "options": [
+        "HTML layout",
+        "Inheritance",
+        "IP Address",
+        "RAM memory"
+      ],
+      "correct_answer": "Inheritance",
+      "skill": "programming_logic"
+    },
+    {
+      "question_id": "SCI_CS_002",
+      "stream": "PCMCS",
+      "subject": "Computer Science",
+      "topic": "Data Structures",
+      "difficulty": "easy",
+      "question": "Which data structure follows the First-In, First-Out (FIFO) principle?",
+      "options": [
+        "Stack",
+        "Queue",
+        "Tree",
+        "Graph"
+      ],
+      "correct_answer": "Queue",
+      "skill": "computational_thinking"
+    },
+    {
+      "question_id": "SCI_CS_003",
+      "stream": "PCMCS",
+      "subject": "Computer Science",
+      "topic": "Python Loops",
+      "difficulty": "medium",
+      "question": "Which of the following is used to loop a block of code a specific number of times in Python?",
+      "options": [
+        "if statement",
+        "for loop",
+        "import",
+        "def keyword"
+      ],
+      "correct_answer": "for loop",
+      "skill": "programming_logic"
+    },
+    {
+      "question_id": "SCI_CS_004",
+      "stream": "PCMCS",
+      "subject": "Computer Science",
+      "topic": "C++ Syntax",
+      "difficulty": "medium",
+      "question": "Which of the following is the correct syntax to declare an integer variable 'x' in C++?",
+      "options": [
+        "int x;",
+        "x = int;",
+        "integer x;",
+        "declare int x;"
+      ],
+      "correct_answer": "int x;",
+      "skill": "programming_logic"
+    },
+    {
+      "question_id": "SCI_CS_005",
+      "stream": "PCMCS",
+      "subject": "Computer Science",
+      "topic": "Python Lists",
+      "difficulty": "medium",
+      "question": "In Python, which expression retrieves the last element of a list named 'lst'?",
+      "options": [
+        "lst[last]",
+        "lst[len(lst)]",
+        "lst[-1]",
+        "lst[0]"
+      ],
+      "correct_answer": "lst[-1]",
+      "skill": "programming_logic"
+    },
+    {
+      "question_id": "SCI_CS_006",
+      "stream": "PCMCS",
+      "subject": "Computer Science",
+      "topic": "Data Types",
+      "difficulty": "easy",
+      "question": "Which data type is best suited to represent fractional numbers like 3.14?",
+      "options": [
+        "char",
+        "float",
+        "boolean",
+        "int"
+      ],
+      "correct_answer": "float",
+      "skill": "programming_logic"
+    },
+    {
+      "question_id": "SCI_CS_007",
+      "stream": "PCMCS",
+      "subject": "Computer Science",
+      "topic": "Python Functions",
+      "difficulty": "medium",
+      "question": "Which keyword is used to declare a function in Python?",
+      "options": [
+        "function",
+        "define",
+        "def",
+        "func"
+      ],
+      "correct_answer": "def",
+      "skill": "programming_logic"
+    },
+    {
+      "question_id": "SCI_CS_008",
+      "stream": "PCMCS",
+      "subject": "Computer Science",
+      "topic": "Algorithms",
+      "difficulty": "hard",
+      "question": "What is the average time complexity of searching for an element in a binary search tree (BST) of size N?",
+      "options": [
+        "O(1)",
+        "O(N)",
+        "O(log N)",
+        "O(N^2)"
+      ],
+      "correct_answer": "O(log N)",
+      "skill": "computational_thinking"
+    },
+    {
+      "question_id": "SCI_CS_009",
+      "stream": "PCMCS",
+      "subject": "Computer Science",
+      "topic": "Data Structures",
+      "difficulty": "hard",
+      "question": "Which of the following data structures is non-linear?",
+      "options": [
+        "Array",
+        "Linked List",
+        "Stack",
+        "Binary Tree"
+      ],
+      "correct_answer": "Binary Tree",
+      "skill": "computational_thinking"
+    },
+    {
+      "question_id": "SCI_CS_010",
+      "stream": "PCMCS",
+      "subject": "Computer Science",
+      "topic": "Python Strings",
+      "difficulty": "hard",
+      "question": "What is the output of print('Python'[1:4])?",
+      "options": [
+        "Pyt",
+        "yth",
+        "tho",
+        "hon"
+      ],
+      "correct_answer": "yth",
+      "skill": "programming_logic"
+    },
+    {
+      "question_id": "SCI_MATH_001",
+      "stream": "PCMCS",
+      "subject": "Mathematics",
+      "topic": "Algebra",
+      "difficulty": "easy",
+      "question": "If 2x + 3 = 11, what is the value of x?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correct_answer": "4",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_MATH_002",
+      "stream": "PCMCS",
+      "subject": "Mathematics",
+      "topic": "Probability",
+      "difficulty": "easy",
+      "question": "What is the probability of rolling a number greater than 4 on a standard six-sided die?",
+      "options": [
+        "1/6",
+        "1/3",
+        "1/2",
+        "2/3"
+      ],
+      "correct_answer": "1/3",
+      "skill": "numerical_reasoning"
+    },
+    {
+      "question_id": "SCI_MATH_003",
+      "stream": "PCMCS",
+      "subject": "Mathematics",
+      "topic": "Calculus",
+      "difficulty": "medium",
+      "question": "What is the derivative of x^2 + 5x with respect to x?",
+      "options": [
+        "2x + 5",
+        "x + 5",
+        "2x",
+        "x^2 + 5"
+      ],
+      "correct_answer": "2x + 5",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_MATH_004",
+      "stream": "PCMCS",
+      "subject": "Mathematics",
+      "topic": "Matrices",
+      "difficulty": "medium",
+      "question": "What is the determinant of the matrix [[2, 1], [3, 4]]?",
+      "options": [
+        "5",
+        "8",
+        "6",
+        "11"
+      ],
+      "correct_answer": "5",
+      "skill": "numerical_reasoning"
+    },
+    {
+      "question_id": "SCI_MATH_005",
+      "stream": "PCMCS",
+      "subject": "Mathematics",
+      "topic": "Trigonometry",
+      "difficulty": "medium",
+      "question": "What is the value of cos(0 degrees)?",
+      "options": [
+        "0",
+        "0.5",
+        "1",
+        "Undefined"
+      ],
+      "correct_answer": "1",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_MATH_006",
+      "stream": "PCMCS",
+      "subject": "Mathematics",
+      "topic": "Calculus",
+      "difficulty": "hard",
+      "question": "What is the limit of (x^2 - 4) / (x - 2) as x approaches 2?",
+      "options": [
+        "2",
+        "4",
+        "0",
+        "Undefined"
+      ],
+      "correct_answer": "4",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_MATH_007",
+      "stream": "PCMCS",
+      "subject": "Mathematics",
+      "topic": "Vectors",
+      "difficulty": "hard",
+      "question": "What is the dot product of the vectors [2, 3] and [4, -1]?",
+      "options": [
+        "5",
+        "8",
+        "6",
+        "11"
+      ],
+      "correct_answer": "5",
+      "skill": "numerical_reasoning"
+    },
+    {
+      "question_id": "SCI_MATH_008",
+      "stream": "PCMCS",
+      "subject": "Mathematics",
+      "topic": "Logarithms",
+      "difficulty": "easy",
+      "question": "What is the value of log2(8)?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "8"
+      ],
+      "correct_answer": "3",
+      "skill": "numerical_reasoning"
+    },
+    {
+      "question_id": "SCI_MATH_009",
+      "stream": "PCMCS",
+      "subject": "Mathematics",
+      "topic": "Geometry",
+      "difficulty": "medium",
+      "question": "What is the area of a circle with a radius of 7 units? (Take pi = 22/7)",
+      "options": [
+        "44 sq units",
+        "154 sq units",
+        "77 sq units",
+        "49 sq units"
+      ],
+      "correct_answer": "154 sq units",
+      "skill": "numerical_reasoning"
+    },
+    {
+      "question_id": "SCI_MATH_010",
+      "stream": "PCMCS",
+      "subject": "Mathematics",
+      "topic": "Geometry",
+      "difficulty": "hard",
+      "question": "If a right-angled triangle has sides of length 3 cm and 4 cm, what is the length of the hypotenuse?",
+      "options": [
+        "5 cm",
+        "6 cm",
+        "7 cm",
+        "8 cm"
+      ],
+      "correct_answer": "5 cm",
+      "skill": "numerical_reasoning"
+    },
+    {
+      "question_id": "SCI_PHYS_001",
+      "stream": "PCMCS",
+      "subject": "Physics",
+      "topic": "Mechanics",
+      "difficulty": "easy",
+      "question": "Which of the following is Newton's formula representing the relation between Force (F), Mass (m), and Acceleration (a)?",
+      "options": [
+        "F = m / a",
+        "F = m * a",
+        "F = a / m",
+        "F = m * a^2"
+      ],
+      "correct_answer": "F = m * a",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_PHYS_002",
+      "stream": "PCMCS",
+      "subject": "Physics",
+      "topic": "Electricity",
+      "difficulty": "easy",
+      "question": "What is the SI unit of resistance?",
+      "options": [
+        "Volt",
+        "Ohm",
+        "Ampere",
+        "Watt"
+      ],
+      "correct_answer": "Ohm",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_PHYS_003",
+      "stream": "PCMCS",
+      "subject": "Physics",
+      "topic": "Optics",
+      "difficulty": "medium",
+      "question": "Which phenomenon describes the bending of light when it passes from one medium to another?",
+      "options": [
+        "Reflection",
+        "Refraction",
+        "Diffraction",
+        "Polarization"
+      ],
+      "correct_answer": "Refraction",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_PHYS_004",
+      "stream": "PCMCS",
+      "subject": "Physics",
+      "topic": "Electricity",
+      "difficulty": "medium",
+      "question": "According to Ohm's Law, what is the relation between Voltage (V), Current (I), and Resistance (R)?",
+      "options": [
+        "V = I * R",
+        "V = I / R",
+        "V = R / I",
+        "I = V * R"
+      ],
+      "correct_answer": "V = I * R",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_PHYS_005",
+      "stream": "PCMCS",
+      "subject": "Physics",
+      "topic": "Electricity",
+      "difficulty": "medium",
+      "question": "What happens to the resistance of a conductor when its length is doubled, keeping other factors constant?",
+      "options": [
+        "Halved",
+        "Doubled",
+        "Quadrupled",
+        "Unchanged"
+      ],
+      "correct_answer": "Doubled",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_PHYS_006",
+      "stream": "PCMCS",
+      "subject": "Physics",
+      "topic": "Mechanics",
+      "difficulty": "hard",
+      "question": "If a force of 10 N acts on a body of mass 2 kg, what is the acceleration produced?",
+      "options": [
+        "2 m/s^2",
+        "5 m/s^2",
+        "10 m/s^2",
+        "20 m/s^2"
+      ],
+      "correct_answer": "5 m/s^2",
+      "skill": "numerical_reasoning"
+    },
+    {
+      "question_id": "SCI_PHYS_007",
+      "stream": "PCMCS",
+      "subject": "Physics",
+      "topic": "Electromagnetic Waves",
+      "difficulty": "hard",
+      "question": "Which of the following electromagnetic waves has the highest frequency?",
+      "options": [
+        "Radio waves",
+        "Microwaves",
+        "Infrared",
+        "Gamma rays"
+      ],
+      "correct_answer": "Gamma rays",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_PHYS_008",
+      "stream": "PCMCS",
+      "subject": "Physics",
+      "topic": "Gravity",
+      "difficulty": "easy",
+      "question": "What is the value of acceleration due to gravity (g) near the surface of the Earth?",
+      "options": [
+        "9.8 m/s^2",
+        "8.9 m/s^2",
+        "10.5 m/s^2",
+        "9.8 cm/s^2"
+      ],
+      "correct_answer": "9.8 m/s^2",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_PHYS_009",
+      "stream": "PCMCS",
+      "subject": "Physics",
+      "topic": "Optics",
+      "difficulty": "medium",
+      "question": "Which optical element is used as a magnifying glass?",
+      "options": [
+        "Concave lens",
+        "Convex lens",
+        "Concave mirror",
+        "Plane mirror"
+      ],
+      "correct_answer": "Convex lens",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_PHYS_010",
+      "stream": "PCMCS",
+      "subject": "Physics",
+      "topic": "Mechanics",
+      "difficulty": "hard",
+      "question": "What is the work done when a force of 5 N moves a body by 4 meters in the direction of the force?",
+      "options": [
+        "1.25 Joules",
+        "9 Joules",
+        "20 Joules",
+        "25 Joules"
+      ],
+      "correct_answer": "20 Joules",
+      "skill": "numerical_reasoning"
+    },
+    {
+      "question_id": "SCI_CHEM_001",
+      "stream": "PCMCS",
+      "subject": "Chemistry",
+      "topic": "Acids and Bases",
+      "difficulty": "easy",
+      "question": "What is the pH value of a neutral solution at 25 degrees Celsius?",
+      "options": [
+        "0",
+        "5",
+        "7",
+        "14"
+      ],
+      "correct_answer": "7",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_CHEM_002",
+      "stream": "PCMCS",
+      "subject": "Chemistry",
+      "topic": "Chemical Reactions",
+      "difficulty": "easy",
+      "question": "Which gas is produced when an active metal reacts with dilute hydrochloric acid?",
+      "options": [
+        "Oxygen",
+        "Carbon dioxide",
+        "Hydrogen",
+        "Nitrogen"
+      ],
+      "correct_answer": "Hydrogen",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_CHEM_003",
+      "stream": "PCMCS",
+      "subject": "Chemistry",
+      "topic": "Chemical Bonds",
+      "difficulty": "medium",
+      "question": "What type of chemical bond is formed when electrons are shared between two atoms?",
+      "options": [
+        "Ionic bond",
+        "Covalent bond",
+        "Hydrogen bond",
+        "Metallic bond"
+      ],
+      "correct_answer": "Covalent bond",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_CHEM_004",
+      "stream": "PCMCS",
+      "subject": "Chemistry",
+      "topic": "Organic Chemistry",
+      "difficulty": "medium",
+      "question": "What is the molecular formula of Benzene?",
+      "options": [
+        "C2H6",
+        "C6H6",
+        "C6H12",
+        "CH4"
+      ],
+      "correct_answer": "C6H6",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_CHEM_005",
+      "stream": "PCMCS",
+      "subject": "Chemistry",
+      "topic": "Periodic Table",
+      "difficulty": "medium",
+      "question": "Which group of elements in the periodic table is known as Halogens?",
+      "options": [
+        "Group 1",
+        "Group 2",
+        "Group 17",
+        "Group 18"
+      ],
+      "correct_answer": "Group 17",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_CHEM_006",
+      "stream": "PCMCS",
+      "subject": "Chemistry",
+      "topic": "Stoichiometry",
+      "difficulty": "hard",
+      "question": "How many moles of molecules are present in 44 grams of Carbon Dioxide (CO2)? (Molar mass of CO2 = 44 g/mol)",
+      "options": [
+        "0.5 mol",
+        "1.0 mol",
+        "2.0 mol",
+        "4.4 mol"
+      ],
+      "correct_answer": "1.0 mol",
+      "skill": "numerical_reasoning"
+    },
+    {
+      "question_id": "SCI_CHEM_007",
+      "stream": "PCMCS",
+      "subject": "Chemistry",
+      "topic": "Redox Reactions",
+      "difficulty": "hard",
+      "question": "What is the oxidation state of sulfur in Sulfuric Acid (H2SO4)?",
+      "options": [
+        "+2",
+        "+4",
+        "+6",
+        "-2"
+      ],
+      "correct_answer": "+6",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_CHEM_008",
+      "stream": "PCMCS",
+      "subject": "Chemistry",
+      "topic": "Salt formulas",
+      "difficulty": "easy",
+      "question": "Which of the following is the chemical formula for common table salt?",
+      "options": [
+        "HCl",
+        "NaCl",
+        "NaOH",
+        "NaHCO3"
+      ],
+      "correct_answer": "NaCl",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_CHEM_009",
+      "stream": "PCMCS",
+      "subject": "Chemistry",
+      "topic": "Organic Functional Groups",
+      "difficulty": "medium",
+      "question": "Which functional group is present in organic compounds classified as carboxylic acids?",
+      "options": [
+        "-OH",
+        "-CHO",
+        "-COOH",
+        "-NH2"
+      ],
+      "correct_answer": "-COOH",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_CHEM_010",
+      "stream": "PCMCS",
+      "subject": "Chemistry",
+      "topic": "Thermodynamics",
+      "difficulty": "hard",
+      "question": "Which of the following reaction types describes a process where heat is absorbed from the surroundings?",
+      "options": [
+        "Exothermic",
+        "Endothermic",
+        "Combustion",
+        "Precipitation"
+      ],
+      "correct_answer": "Endothermic",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_BIO_001",
+      "stream": "PCMBZ",
+      "subject": "Biology",
+      "topic": "Cell Biology",
+      "difficulty": "easy",
+      "question": "Which cell organelle is primarily responsible for generating ATP through respiration?",
+      "options": [
+        "Nucleus",
+        "Ribosome",
+        "Mitochondria",
+        "Lysosome"
+      ],
+      "correct_answer": "Mitochondria",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_BIO_002",
+      "stream": "PCMBZ",
+      "subject": "Biology",
+      "topic": "Human Physiology",
+      "difficulty": "easy",
+      "question": "What is the main function of red blood cells (erythrocytes) in humans?",
+      "options": [
+        "Immune defense",
+        "Oxygen transport",
+        "Hormone secretion",
+        "Blood clotting"
+      ],
+      "correct_answer": "Oxygen transport",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_BIO_003",
+      "stream": "PCMBZ",
+      "subject": "Biology",
+      "topic": "Genetics",
+      "difficulty": "medium",
+      "question": "Which scientist is recognized as the Father of Genetics for his work on inheritance patterns?",
+      "options": [
+        "Charles Darwin",
+        "Gregor Mendel",
+        "Louis Pasteur",
+        "Alexander Fleming"
+      ],
+      "correct_answer": "Gregor Mendel",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_BIO_004",
+      "stream": "PCMBZ",
+      "subject": "Biology",
+      "topic": "Biotechnology",
+      "difficulty": "medium",
+      "question": "Which class of enzymes is used to cut DNA strands at specific nucleotide sequences?",
+      "options": [
+        "DNA Ligase",
+        "Restriction Endonucleases",
+        "DNA Polymerases",
+        "Amylases"
+      ],
+      "correct_answer": "Restriction Endonucleases",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_BIO_005",
+      "stream": "PCMBZ",
+      "subject": "Biology",
+      "topic": "Photosynthesis",
+      "difficulty": "medium",
+      "question": "What is the primary role of chlorophyll in plants during photosynthesis?",
+      "options": [
+        "Absorb light energy",
+        "Store starch",
+        "Absorb carbon dioxide",
+        "Transport water"
+      ],
+      "correct_answer": "Absorb light energy",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_BIO_006",
+      "stream": "PCMBZ",
+      "subject": "Biology",
+      "topic": "Genetics",
+      "difficulty": "hard",
+      "question": "What is the expected phenotypic ratio in the F2 generation of a Mendelian dihybrid cross?",
+      "options": [
+        "3:1",
+        "9:3:3:1",
+        "1:2:1",
+        "9:7"
+      ],
+      "correct_answer": "9:3:3:1",
+      "skill": "numerical_reasoning"
+    },
+    {
+      "question_id": "SCI_BIO_007",
+      "stream": "PCMBZ",
+      "subject": "Biology",
+      "topic": "Cell Division",
+      "difficulty": "hard",
+      "question": "During which phase of cell division do sister chromatids separate and move to opposite poles?",
+      "options": [
+        "Prophase",
+        "Metaphase",
+        "Anaphase",
+        "Telophase"
+      ],
+      "correct_answer": "Anaphase",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_BIO_008",
+      "stream": "PCMBZ",
+      "subject": "Biology",
+      "topic": "Endocrine System",
+      "difficulty": "easy",
+      "question": "Which hormone is secreted by the pancreas to lower glucose levels in the blood?",
+      "options": [
+        "Thyroxine",
+        "Adrenaline",
+        "Insulin",
+        "Estrogen"
+      ],
+      "correct_answer": "Insulin",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_BIO_009",
+      "stream": "PCMBZ",
+      "subject": "Biology",
+      "topic": "Molecular Biology",
+      "difficulty": "medium",
+      "question": "Which molecule serves as the primary genetic material in almost all living organisms?",
+      "options": [
+        "RNA",
+        "DNA",
+        "Protein",
+        "Lipid"
+      ],
+      "correct_answer": "DNA",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "SCI_BIO_010",
+      "stream": "PCMBZ",
+      "subject": "Biology",
+      "topic": "Excretory System",
+      "difficulty": "hard",
+      "question": "Which structure in the human nephron is primarily responsible for ultrafiltration of blood?",
+      "options": [
+        "Bowman's capsule",
+        "Loop of Henle",
+        "Distal convoluted tubule",
+        "Collecting duct"
+      ],
+      "correct_answer": "Bowman's capsule",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "COM_ACC_001",
+      "stream": "Commerce",
+      "subject": "Accountancy",
+      "topic": "Balance Sheet Assets",
+      "difficulty": "easy",
+      "question": "Which of the following is a current asset for a commercial business?",
+      "options": [
+        "Land",
+        "Machinery",
+        "Cash and Cash Equivalents",
+        "Goodwill"
+      ],
+      "correct_answer": "Cash and Cash Equivalents",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "COM_ACC_002",
+      "stream": "Commerce",
+      "subject": "Accountancy",
+      "topic": "Account Types",
+      "difficulty": "easy",
+      "question": "What type of account is a Machinery Account?",
+      "options": [
+        "Real Account",
+        "Personal Account",
+        "Nominal Account",
+        "Representative Personal Account"
+      ],
+      "correct_answer": "Real Account",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "COM_ACC_003",
+      "stream": "Commerce",
+      "subject": "Accountancy",
+      "topic": "Journal Entry",
+      "difficulty": "medium",
+      "question": "Which account is debited when a firm purchases machinery for cash?",
+      "options": [
+        "Cash Account",
+        "Machinery Account",
+        "Purchase Account",
+        "Sales Account"
+      ],
+      "correct_answer": "Machinery Account",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "COM_ACC_004",
+      "stream": "Commerce",
+      "subject": "Accountancy",
+      "topic": "Accounting Concepts",
+      "difficulty": "medium",
+      "question": "Which accounting concept assumes that a business entity will continue its operations indefinitely?",
+      "options": [
+        "Going Concern Concept",
+        "Money Measurement Concept",
+        "Business Entity Concept",
+        "Consistency Concept"
+      ],
+      "correct_answer": "Going Concern Concept",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "COM_ACC_005",
+      "stream": "Commerce",
+      "subject": "Accountancy",
+      "topic": "Accounting Equation",
+      "difficulty": "medium",
+      "question": "What is the standard accounting equation?",
+      "options": [
+        "Assets = Liabilities - Capital",
+        "Assets = Liabilities + Capital",
+        "Liabilities = Assets + Capital",
+        "Capital = Assets + Liabilities"
+      ],
+      "correct_answer": "Assets = Liabilities + Capital",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "COM_ACC_006",
+      "stream": "Commerce",
+      "subject": "Accountancy",
+      "topic": "Ratios",
+      "difficulty": "hard",
+      "question": "If Net Sales is $100,000 and Cost of Goods Sold is $60,000, what is the Gross Profit Margin ratio?",
+      "options": [
+        "40%",
+        "60%",
+        "150%",
+        "25%"
+      ],
+      "correct_answer": "40%",
+      "skill": "numerical_reasoning"
+    },
+    {
+      "question_id": "COM_ACC_007",
+      "stream": "Commerce",
+      "subject": "Accountancy",
+      "topic": "Current Liabilities",
+      "difficulty": "hard",
+      "question": "Which of the following items is classified under Current Liabilities on a balance sheet?",
+      "options": [
+        "Retained Earnings",
+        "Share Capital",
+        "Sundry Creditors",
+        "General Reserve"
+      ],
+      "correct_answer": "Sundry Creditors",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "COM_ACC_008",
+      "stream": "Commerce",
+      "subject": "Accountancy",
+      "topic": "Depreciation",
+      "difficulty": "easy",
+      "question": "Under which depreciation method does the depreciation expense remain constant over the asset's useful life?",
+      "options": [
+        "Written Down Value Method",
+        "Straight Line Method",
+        "Annuity Method",
+        "Machine Hour Rate Method"
+      ],
+      "correct_answer": "Straight Line Method",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "COM_ACC_009",
+      "stream": "Commerce",
+      "subject": "Accountancy",
+      "topic": "Bank Reconciliation",
+      "difficulty": "medium",
+      "question": "A credit balance in a bank passbook indicates which of the following?",
+      "options": [
+        "Overdraft",
+        "Favorable balance",
+        "Unfavorable balance",
+        "None of these"
+      ],
+      "correct_answer": "Favorable balance",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "COM_ACC_010",
+      "stream": "Commerce",
+      "subject": "Accountancy",
+      "topic": "Partnership",
+      "difficulty": "hard",
+      "question": "In the absence of a partnership agreement, what is the rate of interest allowed on partner loans to the firm?",
+      "options": [
+        "5% p.a.",
+        "6% p.a.",
+        "8% p.a.",
+        "No interest allowed"
+      ],
+      "correct_answer": "6% p.a.",
+      "skill": "numerical_reasoning"
+    },
+    {
+      "question_id": "COM_ECO_001",
+      "stream": "Commerce",
+      "subject": "Economics",
+      "topic": "Microeconomics",
+      "difficulty": "easy",
+      "question": "What generally happens to the demand for a normal commodity when its price increases, ceteris paribus?",
+      "options": [
+        "Increases",
+        "Decreases",
+        "Remains unchanged",
+        "Doubles"
+      ],
+      "correct_answer": "Decreases",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "COM_ECO_002",
+      "stream": "Commerce",
+      "subject": "Economics",
+      "topic": "Macroeconomics",
+      "difficulty": "easy",
+      "question": "Which of the following is commonly used as a metric to measure inflation in an economy?",
+      "options": [
+        "GDP Deflator",
+        "Consumer Price Index (CPI)",
+        "Both GDP Deflator and CPI",
+        "None of these"
+      ],
+      "correct_answer": "Both GDP Deflator and CPI",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "COM_ECO_003",
+      "stream": "Commerce",
+      "subject": "Economics",
+      "topic": "Opportunity Cost",
+      "difficulty": "medium",
+      "question": "What is opportunity cost?",
+      "options": [
+        "Direct cost of an alternative",
+        "Value of next best alternative foregone",
+        "Total explicit cost",
+        "Marginal cost"
+      ],
+      "correct_answer": "Value of next best alternative foregone",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "COM_ECO_004",
+      "stream": "Commerce",
+      "subject": "Economics",
+      "topic": "Demand Elasticity",
+      "difficulty": "medium",
+      "question": "If the price elasticity of demand for a good is greater than 1, the demand is said to be:",
+      "options": [
+        "Inelastic",
+        "Elastic",
+        "Unit elastic",
+        "Perfectly inelastic"
+      ],
+      "correct_answer": "Elastic",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "COM_ECO_005",
+      "stream": "Commerce",
+      "subject": "Economics",
+      "topic": "Government Budget",
+      "difficulty": "medium",
+      "question": "What is the primary indicator of a government budget deficit?",
+      "options": [
+        "Revenues exceed expenditures",
+        "Expenditures exceed revenues",
+        "Imports exceed exports",
+        "Exports exceed imports"
+      ],
+      "correct_answer": "Expenditures exceed revenues",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "COM_ECO_006",
+      "stream": "Commerce",
+      "subject": "Economics",
+      "topic": "Investment Multiplier",
+      "difficulty": "hard",
+      "question": "If the marginal propensity to consume (MPC) is 0.8, what is the value of the investment multiplier?",
+      "options": [
+        "1.25",
+        "2.0",
+        "4.0",
+        "5.0"
+      ],
+      "correct_answer": "5.0",
+      "skill": "numerical_reasoning"
+    },
+    {
+      "question_id": "COM_ECO_007",
+      "stream": "Commerce",
+      "subject": "Economics",
+      "topic": "Market Structure",
+      "difficulty": "hard",
+      "question": "Under perfect competition, what is the relationship between Average Revenue (AR) and Marginal Revenue (MR)?",
+      "options": [
+        "AR > MR",
+        "AR < MR",
+        "AR = MR",
+        "AR and MR are unrelated"
+      ],
+      "correct_answer": "AR = MR",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "COM_ECO_008",
+      "stream": "Commerce",
+      "subject": "Economics",
+      "topic": "Banking",
+      "difficulty": "easy",
+      "question": "Which institution has the sole authority to issue currency notes in India?",
+      "options": [
+        "State Bank of India",
+        "Reserve Bank of India",
+        "Punjab National Bank",
+        "Central Bank of India"
+      ],
+      "correct_answer": "Reserve Bank of India",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "COM_ECO_009",
+      "stream": "Commerce",
+      "subject": "Economics",
+      "topic": "Utility",
+      "difficulty": "medium",
+      "question": "The Law of Diminishing Marginal Utility states that as consumption of a commodity increases, marginal utility:",
+      "options": [
+        "Increases",
+        "Decreases",
+        "Remains constant",
+        "First increases and then decreases"
+      ],
+      "correct_answer": "Decreases",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "COM_ECO_010",
+      "stream": "Commerce",
+      "subject": "Economics",
+      "topic": "National Income",
+      "difficulty": "hard",
+      "question": "Which of the following is deducted from the gross value of output to obtain Net Value Added?",
+      "options": [
+        "Value of intermediate consumption",
+        "Indirect taxes",
+        "Subsidies",
+        "Depreciation"
+      ],
+      "correct_answer": "Value of intermediate consumption",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "COM_BUS_001",
+      "stream": "Commerce",
+      "subject": "Business Studies",
+      "topic": "Management Theory",
+      "difficulty": "easy",
+      "question": "Who is regarded as the Father of Scientific Management?",
+      "options": [
+        "Henry Fayol",
+        "F.W. Taylor",
+        "Peter Drucker",
+        "Elton Mayo"
+      ],
+      "correct_answer": "F.W. Taylor",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "COM_BUS_002",
+      "stream": "Commerce",
+      "subject": "Business Studies",
+      "topic": "Marketing Mix",
+      "difficulty": "easy",
+      "question": "Which of the following is NOT one of the traditional 4 Ps of the marketing mix?",
+      "options": [
+        "Product",
+        "Price",
+        "People",
+        "Promotion"
+      ],
+      "correct_answer": "People",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "COM_BUS_003",
+      "stream": "Commerce",
+      "subject": "Business Studies",
+      "topic": "Financial Goal",
+      "difficulty": "medium",
+      "question": "What is the primary goal of financial management in a public corporation?",
+      "options": [
+        "Maximize sales",
+        "Maximize employee salary",
+        "Maximize shareholder wealth",
+        "Minimize tax payment"
+      ],
+      "correct_answer": "Maximize shareholder wealth",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "COM_BUS_004",
+      "stream": "Commerce",
+      "subject": "Business Studies",
+      "topic": "Management Functions",
+      "difficulty": "medium",
+      "question": "Which function of management involves setting objectives and deciding how to achieve them in advance?",
+      "options": [
+        "Organizing",
+        "Planning",
+        "Staffing",
+        "Controlling"
+      ],
+      "correct_answer": "Planning",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "COM_BUS_005",
+      "stream": "Commerce",
+      "subject": "Business Studies",
+      "topic": "Organizational Structure",
+      "difficulty": "medium",
+      "question": "An organizational structure that is grouped on the basis of different product lines is called a:",
+      "options": [
+        "Functional structure",
+        "Divisional structure",
+        "Matrix structure",
+        "Line structure"
+      ],
+      "correct_answer": "Divisional structure",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "COM_BUS_006",
+      "stream": "Commerce",
+      "subject": "Business Studies",
+      "topic": "Regulators",
+      "difficulty": "hard",
+      "question": "Which regulatory authority oversees and regulates the operations of stock exchanges in India?",
+      "options": [
+        "RBI",
+        "IRDAI",
+        "SEBI",
+        "PFRDA"
+      ],
+      "correct_answer": "SEBI",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "COM_BUS_007",
+      "stream": "Commerce",
+      "subject": "Business Studies",
+      "topic": "Consumer Protection",
+      "difficulty": "hard",
+      "question": "Which Indian legislative act protects consumers against unfair trade practices and defective goods?",
+      "options": [
+        "Contract Act 1872",
+        "Companies Act 2013",
+        "Consumer Protection Act 2019",
+        "Partnership Act 1932"
+      ],
+      "correct_answer": "Consumer Protection Act 2019",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "COM_BUS_008",
+      "stream": "Commerce",
+      "subject": "Business Studies",
+      "topic": "Management Principles",
+      "difficulty": "easy",
+      "question": "Which principle of management states that an employee should receive orders from one supervisor only?",
+      "options": [
+        "Unity of Direction",
+        "Unity of Command",
+        "Division of Work",
+        "Esprit de corps"
+      ],
+      "correct_answer": "Unity of Command",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "COM_BUS_009",
+      "stream": "Commerce",
+      "subject": "Business Studies",
+      "topic": "Staffing Recruitment",
+      "difficulty": "medium",
+      "question": "Which of the following represents an internal source of recruitment for an organization?",
+      "options": [
+        "Campus placement",
+        "Advertisement",
+        "Promotion",
+        "Employment exchange"
+      ],
+      "correct_answer": "Promotion",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "COM_BUS_010",
+      "stream": "Commerce",
+      "subject": "Business Studies",
+      "topic": "Controlling Step",
+      "difficulty": "hard",
+      "question": "In the controlling process, what is the next step immediately after comparing actual performance with standards?",
+      "options": [
+        "Analyzing deviations",
+        "Taking corrective action",
+        "Measuring performance",
+        "Setting standards"
+      ],
+      "correct_answer": "Analyzing deviations",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_HIS_001",
+      "stream": "Arts",
+      "subject": "History",
+      "topic": "Indian Independence",
+      "difficulty": "easy",
+      "question": "In which year did India gain independence from British colonial rule?",
+      "options": [
+        "1942",
+        "1945",
+        "1947",
+        "1950"
+      ],
+      "correct_answer": "1947",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_HIS_002",
+      "stream": "Arts",
+      "subject": "History",
+      "topic": "Nationalist Movement",
+      "difficulty": "easy",
+      "question": "Who was the primary leader who initiated the Non-Cooperation Movement in India?",
+      "options": [
+        "Subhas Chandra Bose",
+        "Mahatma Gandhi",
+        "Jawaharlal Nehru",
+        "Bal Gangadhar Tilak"
+      ],
+      "correct_answer": "Mahatma Gandhi",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_HIS_003",
+      "stream": "Arts",
+      "subject": "History",
+      "topic": "Ancient India",
+      "difficulty": "medium",
+      "question": "Which ancient Indian Emperor adopted Buddhism after witnessing the devastation of the Kalinga War?",
+      "options": [
+        "Chandragupta Maurya",
+        "Ashoka",
+        "Harsha",
+        "Samudragupta"
+      ],
+      "correct_answer": "Ashoka",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_HIS_004",
+      "stream": "Arts",
+      "subject": "History",
+      "topic": "Mughal Empire",
+      "difficulty": "medium",
+      "question": "Which Mughal Emperor commissioned the construction of the Taj Mahal in Agra?",
+      "options": [
+        "Akbar",
+        "Jahangir",
+        "Shah Jahan",
+        "Aurangzeb"
+      ],
+      "correct_answer": "Shah Jahan",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_HIS_005",
+      "stream": "Arts",
+      "subject": "History",
+      "topic": "French Revolution",
+      "difficulty": "medium",
+      "question": "The storming of which prison fortress in Paris marked the beginning of the French Revolution in 1789?",
+      "options": [
+        "Bastille",
+        "Versailles",
+        "Waterloo",
+        "Robespierre"
+      ],
+      "correct_answer": "Bastille",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_HIS_006",
+      "stream": "Arts",
+      "subject": "History",
+      "topic": "Modern World History",
+      "difficulty": "hard",
+      "question": "In which year did the Bolshevik-led Russian Revolution occur?",
+      "options": [
+        "1905",
+        "1914",
+        "1917",
+        "1921"
+      ],
+      "correct_answer": "1917",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_HIS_007",
+      "stream": "Arts",
+      "subject": "History",
+      "topic": "Indus Valley",
+      "difficulty": "hard",
+      "question": "Which of the following was a defining feature of the ancient Indus Valley Civilization?",
+      "options": [
+        "Systematic town planning",
+        "Use of iron weapons",
+        "Establishment of democracy",
+        "Large stone pyramids"
+      ],
+      "correct_answer": "Systematic town planning",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_HIS_008",
+      "stream": "Arts",
+      "subject": "History",
+      "topic": "Post-Independence India",
+      "difficulty": "easy",
+      "question": "Who served as the first Prime Minister of independent India?",
+      "options": [
+        "Sardar Vallabhbhai Patel",
+        "Dr. B.R. Ambedkar",
+        "Jawaharlal Nehru",
+        "Lal Bahadur Shastri"
+      ],
+      "correct_answer": "Jawaharlal Nehru",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_HIS_009",
+      "stream": "Arts",
+      "subject": "History",
+      "topic": "Harsha Era",
+      "difficulty": "medium",
+      "question": "Which famous Chinese Buddhist pilgrim visited India during the reign of King Harsha?",
+      "options": [
+        "Faxian",
+        "Xuanzang (Hieun Tsang)",
+        "Yijing",
+        "Megasthenes"
+      ],
+      "correct_answer": "Xuanzang (Hieun Tsang)",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_HIS_010",
+      "stream": "Arts",
+      "subject": "History",
+      "topic": "Non-Cooperation Movement",
+      "difficulty": "hard",
+      "question": "Which event in 1922 led Mahatma Gandhi to call off the nationwide Non-Cooperation Movement?",
+      "options": [
+        "Jallianwala Bagh Massacre",
+        "Chauri Chaura Incident",
+        "Dandi March",
+        "Partition of Bengal"
+      ],
+      "correct_answer": "Chauri Chaura Incident",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_POL_001",
+      "stream": "Arts",
+      "subject": "Political Science",
+      "topic": "Indian Constitution",
+      "difficulty": "easy",
+      "question": "Who is honored as the chief architect and Father of the Indian Constitution?",
+      "options": [
+        "Mahatma Gandhi",
+        "Dr. B.R. Ambedkar",
+        "Dr. Rajendra Prasad",
+        "Jawaharlal Nehru"
+      ],
+      "correct_answer": "Dr. B.R. Ambedkar",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_POL_002",
+      "stream": "Arts",
+      "subject": "Political Science",
+      "topic": "Fundamental Rights",
+      "difficulty": "easy",
+      "question": "Which Article of the Indian Constitution guarantees the Right to Equality?",
+      "options": [
+        "Article 14",
+        "Article 19",
+        "Article 21",
+        "Article 32"
+      ],
+      "correct_answer": "Article 14",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_POL_003",
+      "stream": "Arts",
+      "subject": "Political Science",
+      "topic": "Rajya Sabha",
+      "difficulty": "medium",
+      "question": "What is the tenure of a member elected to the Rajya Sabha (upper house of Parliament)?",
+      "options": [
+        "4 years",
+        "5 years",
+        "6 years",
+        "No fixed term"
+      ],
+      "correct_answer": "6 years",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_POL_004",
+      "stream": "Arts",
+      "subject": "Political Science",
+      "topic": "Judiciary",
+      "difficulty": "medium",
+      "question": "Who is constitutionally empowered to appoint the Chief Justice of India?",
+      "options": [
+        "Prime Minister",
+        "President of India",
+        "Parliament",
+        "Law Minister"
+      ],
+      "correct_answer": "President of India",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_POL_005",
+      "stream": "Arts",
+      "subject": "Political Science",
+      "topic": "Organs of State",
+      "difficulty": "medium",
+      "question": "Which of the following is NOT one of the three core organs of the Indian State?",
+      "options": [
+        "Legislature",
+        "Executive",
+        "Judiciary",
+        "Bureaucracy"
+      ],
+      "correct_answer": "Bureaucracy",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_POL_006",
+      "stream": "Arts",
+      "subject": "Political Science",
+      "topic": "Directive Principles",
+      "difficulty": "hard",
+      "question": "The Directive Principles of State Policy in the Indian Constitution were inspired by the constitution of which nation?",
+      "options": [
+        "USA",
+        "United Kingdom",
+        "Ireland",
+        "USSR"
+      ],
+      "correct_answer": "Ireland",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_POL_007",
+      "stream": "Arts",
+      "subject": "Political Science",
+      "topic": "Local Self-Government",
+      "difficulty": "hard",
+      "question": "Which Constitutional Amendment Act granted constitutional status to Panchayati Raj (rural local government)?",
+      "options": [
+        "42nd Amendment Act",
+        "44th Amendment Act",
+        "73rd Amendment Act",
+        "74th Amendment Act"
+      ],
+      "correct_answer": "73rd Amendment Act",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_POL_008",
+      "stream": "Arts",
+      "subject": "Political Science",
+      "topic": "Elections",
+      "difficulty": "easy",
+      "question": "What is the minimum voting age for a citizen to vote in general elections in India?",
+      "options": [
+        "16 years",
+        "18 years",
+        "21 years",
+        "25 years"
+      ],
+      "correct_answer": "18 years",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_POL_009",
+      "stream": "Arts",
+      "subject": "Political Science",
+      "topic": "Parliamentary Sittings",
+      "difficulty": "medium",
+      "question": "Who presides over the joint sitting of both Houses of Parliament in India?",
+      "options": [
+        "President of India",
+        "Vice President",
+        "Speaker of Lok Sabha",
+        "Prime Minister"
+      ],
+      "correct_answer": "Speaker of Lok Sabha",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_POL_010",
+      "stream": "Arts",
+      "subject": "Political Science",
+      "topic": "Emergency Provisions",
+      "difficulty": "hard",
+      "question": "Which Fundamental Right in the Indian Constitution cannot be suspended even during a national emergency?",
+      "options": [
+        "Right to Freedom of Speech",
+        "Right to Protection of Life and Personal Liberty",
+        "Right to Equality",
+        "Right to Freedom of Religion"
+      ],
+      "correct_answer": "Right to Protection of Life and Personal Liberty",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_GEO_001",
+      "stream": "Arts",
+      "subject": "Geography",
+      "topic": "Earth Structure",
+      "difficulty": "easy",
+      "question": "What is the outermost solid layer of the Earth called?",
+      "options": [
+        "Crust",
+        "Mantle",
+        "Outer Core",
+        "Inner Core"
+      ],
+      "correct_answer": "Crust",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_GEO_002",
+      "stream": "Arts",
+      "subject": "Geography",
+      "topic": "Indian Rivers",
+      "difficulty": "easy",
+      "question": "Which of the following is the longest river flowing entirely within India?",
+      "options": [
+        "Godavari",
+        "Ganga",
+        "Brahmaputra",
+        "Indus"
+      ],
+      "correct_answer": "Ganga",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_GEO_003",
+      "stream": "Arts",
+      "subject": "Geography",
+      "topic": "Atmosphere",
+      "difficulty": "medium",
+      "question": "Which layer of the atmosphere contains the highest concentration of ozone gas?",
+      "options": [
+        "Troposphere",
+        "Stratosphere",
+        "Mesosphere",
+        "Thermosphere"
+      ],
+      "correct_answer": "Stratosphere",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_GEO_004",
+      "stream": "Arts",
+      "subject": "Geography",
+      "topic": "Coastline",
+      "difficulty": "medium",
+      "question": "Which Indian state has the longest coastline?",
+      "options": [
+        "Maharashtra",
+        "Tamil Nadu",
+        "Gujarat",
+        "Andhra Pradesh"
+      ],
+      "correct_answer": "Gujarat",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_GEO_005",
+      "stream": "Arts",
+      "subject": "Geography",
+      "topic": "Soil Types",
+      "difficulty": "medium",
+      "question": "Which soil type is most widely spread in India, covering major river basins and plains?",
+      "options": [
+        "Black Soil",
+        "Red Soil",
+        "Alluvial Soil",
+        "Laterite Soil"
+      ],
+      "correct_answer": "Alluvial Soil",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_GEO_006",
+      "stream": "Arts",
+      "subject": "Geography",
+      "topic": "Monsoons",
+      "difficulty": "hard",
+      "question": "What is the primary driving cause of the Indian seasonal Monsoons?",
+      "options": [
+        "Differential heating of land and water",
+        "Jet Streams",
+        "El Nino effect",
+        "Trade winds convergence"
+      ],
+      "correct_answer": "Differential heating of land and water",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_GEO_007",
+      "stream": "Arts",
+      "subject": "Geography",
+      "topic": "Energy Resources",
+      "difficulty": "hard",
+      "question": "Which of the following resources is classified as a non-renewable energy source?",
+      "options": [
+        "Solar Energy",
+        "Wind Energy",
+        "Natural Gas",
+        "Geothermal Energy"
+      ],
+      "correct_answer": "Natural Gas",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_GEO_008",
+      "stream": "Arts",
+      "subject": "Geography",
+      "topic": "Oceans",
+      "difficulty": "easy",
+      "question": "Which is the largest and deepest ocean on Earth?",
+      "options": [
+        "Atlantic Ocean",
+        "Indian Ocean",
+        "Pacific Ocean",
+        "Arctic Ocean"
+      ],
+      "correct_answer": "Pacific Ocean",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_GEO_009",
+      "stream": "Arts",
+      "subject": "Geography",
+      "topic": "Indian Mountain Ranges",
+      "difficulty": "medium",
+      "question": "Which mountain range acts as the geographical barrier separating North India from South India?",
+      "options": [
+        "Himalayas",
+        "Vindhyas",
+        "Western Ghats",
+        "Aravalis"
+      ],
+      "correct_answer": "Vindhyas",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "ART_GEO_010",
+      "stream": "Arts",
+      "subject": "Geography",
+      "topic": "Standard Meridian",
+      "difficulty": "hard",
+      "question": "The Standard Meridian of India (82.5 degrees East longitude) passes through which of the following cities?",
+      "options": [
+        "Delhi",
+        "Mumbai",
+        "Mirzapur",
+        "Kolkata"
+      ],
+      "correct_answer": "Mirzapur",
+      "skill": "conceptual_understanding"
+    },
+    {
+      "question_id": "GEN_REAS_001",
+      "stream": "PCMCS",
+      "subject": "Logical Reasoning",
+      "topic": "Analogies",
+      "difficulty": "easy",
+      "question": "Complete the analogy: Book is to Author as Song is to:",
+      "options": [
+        "Singer",
+        "Lyricist",
+        "Composer",
+        "Listener"
+      ],
+      "correct_answer": "Composer",
+      "skill": "problem_solving_logic"
+    },
+    {
+      "question_id": "GEN_REAS_002",
+      "stream": "PCMCS",
+      "subject": "Logical Reasoning",
+      "topic": "Number Series",
+      "difficulty": "easy",
+      "question": "Complete the number series: 3, 6, 12, 24, __?",
+      "options": [
+        "30",
+        "48",
+        "36",
+        "60"
+      ],
+      "correct_answer": "48",
+      "skill": "numerical_reasoning"
+    },
+    {
+      "question_id": "GEN_REAS_003",
+      "stream": "PCMCS",
+      "subject": "Logical Reasoning",
+      "topic": "Coding Decoding",
+      "difficulty": "medium",
+      "question": "If in a code language, CAT is written as ECV, how is DOG written in that same language?",
+      "options": [
+        "FQI",
+        "FPI",
+        "EQI",
+        "FPH"
+      ],
+      "correct_answer": "FQI",
+      "skill": "problem_solving_logic"
+    },
+    {
+      "question_id": "GEN_REAS_004",
+      "stream": "PCMCS",
+      "subject": "Logical Reasoning",
+      "topic": "Blood Relations",
+      "difficulty": "medium",
+      "question": "Pointing to a portrait, a man says: 'Her mother is the only daughter of my mother.' Who is the portrait of?",
+      "options": [
+        "His daughter",
+        "His sister",
+        "His niece",
+        "His mother"
+      ],
+      "correct_answer": "His daughter",
+      "skill": "problem_solving_logic"
+    },
+    {
+      "question_id": "GEN_REAS_005",
+      "stream": "PCMCS",
+      "subject": "Logical Reasoning",
+      "topic": "Odd One Out",
+      "difficulty": "medium",
+      "question": "Find the odd one out from the following list of materials:",
+      "options": [
+        "Iron",
+        "Copper",
+        "Gold",
+        "Coal"
+      ],
+      "correct_answer": "Coal",
+      "skill": "analytical_thinking"
+    },
+    {
+      "question_id": "GEN_REAS_006",
+      "stream": "PCMCS",
+      "subject": "Logical Reasoning",
+      "topic": "Syllogisms",
+      "difficulty": "hard",
+      "question": "Statements: All cats are dogs. All dogs are birds. Which of the following conclusions follow?\nI. All cats are birds.\nII. Some birds are cats.",
+      "options": [
+        "Only I follows",
+        "Only II follows",
+        "Both I and II follow",
+        "Neither I nor II follows"
+      ],
+      "correct_answer": "Both I and II follow",
+      "skill": "problem_solving_logic"
+    },
+    {
+      "question_id": "GEN_REAS_007",
+      "stream": "PCMCS",
+      "subject": "Logical Reasoning",
+      "topic": "Directions",
+      "difficulty": "hard",
+      "question": "A person walks 10m North, then turns East and walks 5m, then turns South and walks 10m. How far is he from his starting point?",
+      "options": [
+        "5m East",
+        "5m West",
+        "10m East",
+        "10m South"
+      ],
+      "correct_answer": "5m East",
+      "skill": "problem_solving_logic"
+    },
+    {
+      "question_id": "GEN_REAS_008",
+      "stream": "PCMCS",
+      "subject": "Logical Reasoning",
+      "topic": "Analogies",
+      "difficulty": "easy",
+      "question": "Complete the analogy: Thermometer is to Temperature as Barometer is to:",
+      "options": [
+        "Humidity",
+        "Atmospheric Pressure",
+        "Wind Speed",
+        "Rainfall"
+      ],
+      "correct_answer": "Atmospheric Pressure",
+      "skill": "analytical_thinking"
+    },
+    {
+      "question_id": "GEN_REAS_009",
+      "stream": "PCMCS",
+      "subject": "Logical Reasoning",
+      "topic": "Number Series",
+      "difficulty": "medium",
+      "question": "Identify the next number in the cubic-based series: 2, 9, 28, 65, __?",
+      "options": [
+        "126",
+        "100",
+        "82",
+        "150"
+      ],
+      "correct_answer": "126",
+      "skill": "numerical_reasoning"
+    },
+    {
+      "question_id": "GEN_REAS_010",
+      "stream": "PCMCS",
+      "subject": "Logical Reasoning",
+      "topic": "Coding Decoding",
+      "difficulty": "hard",
+      "question": "If in a letter-number code 'BLUE' is coded as 40, what is 'RED' coded as in the same system?",
+      "options": [
+        "27",
+        "28",
+        "29",
+        "30"
+      ],
+      "correct_answer": "27",
+      "skill": "problem_solving_logic"
+    }
+  ]
+}
