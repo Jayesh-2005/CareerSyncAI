@@ -32,6 +32,7 @@ venv.bak/
 
 # Python cache
 __pycache__/
+*.pyc
 *.py[cod]
 *$py.class
 *.so
@@ -149,6 +150,13 @@ temp/
 *.swp
 *.swo
 *~
+
+# Debug and scratch files
+scratch/
+scratch_*.py
+scratch_*.json
+trace_output*.txt
+ml/models/*.png
 
 # ====================
 # Testing & Coverage

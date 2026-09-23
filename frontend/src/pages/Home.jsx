@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { FiBookOpen, FiCpu, FiMessageCircle, FiTarget, FiUsers } from 'react-icons/fi'
 import Hero from '../components/Hero/Hero'
@@ -13,13 +14,57 @@ const features = [
   { icon: FiUsers, title: 'Mentor-Like Guidance', description: 'Explore pathways suited to your strengths, industry trends, and personality traits.' },
 ]
 
-const domains = ['Software Engineering', 'Design & UX', 'Healthcare', 'Business Strategy', 'Media & Content', 'Research']
 const testimonials = [
   { name: 'Aarav', role: 'Class 12 Student', quote: 'The assessment felt like a real advisor helping me choose between engineering and design.' },
   { name: 'Meera', role: 'Parent', quote: 'The recommendations gave us confidence about career planning without overwhelming us.' },
 ]
 
 export default function Home() {
+  const [stats, setStats] = useState(null)
+  const [domains, setDomains] = useState([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const statsRes = await fetch('http://localhost:5000/api/public/stats')
+        const statsData = await statsRes.json()
+        
+        const careersRes = await fetch('http://localhost:5000/api/public/featured-careers?limit=6')
+        const careersData = await careersRes.json()
+        
+        if (statsData.success) {
+          setStats(statsData.data)
+        }
+        
+        if (careersData.success) {
+          setDomains(careersData.data.categories)
+        }
+      } catch (error) {
+        console.error('Error fetching data:', error)
+        // Set default values on error
+        setStats({
+          students: 12000,
+          careerPathways: 180,
+          accuracy: 94,
+          predictions: 45000,
+        })
+        setDomains(['Software Engineering', 'Design & UX', 'Healthcare', 'Business Strategy', 'Media & Content', 'Research'])
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchData()
+  }, [])
+
+  const formatNumber = (num) => {
+    if (num >= 1000) {
+      return (num / 1000).toFixed(1) + 'k+'
+    }
+    return num + '+'
+  }
+
   return (
     <div className="bg-slate-950">
       <Hero />
@@ -34,15 +79,31 @@ export default function Home() {
 
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="grid gap-6 md:grid-cols-4">
-          <StatCard label="Students guided" value="12k+" detail="Active learners" />
-          <StatCard label="Career pathways" value="180+" detail="Domains mapped" />
-          <StatCard label="Accuracy" value="94%" detail="Prediction confidence" />
-          <StatCard label="Average uplift" value="3.4x" detail="Skill momentum" />
+          <StatCard 
+            label="Students guided" 
+            value={loading ? '...' : formatNumber(stats?.students || 12000)} 
+            detail="Active learners" 
+          />
+          <StatCard 
+            label="Career pathways" 
+            value={loading ? '...' : (stats?.careerPathways || 180) + '+'} 
+            detail="Domains mapped" 
+          />
+          <StatCard 
+            label="Accuracy" 
+            value={loading ? '...' : (stats?.accuracy || 94) + '%'} 
+            detail="Prediction confidence" 
+          />
+          <StatCard 
+            label="Predictions made" 
+            value={loading ? '...' : formatNumber(stats?.predictions || 45000)} 
+            detail="Career analyses" 
+          />
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <SectionTitle eyebrow="Popular domains" title="Pathways spanning tomorrow’s industries" description="Explore guidance designed for a wide range of academic interests and ambitions." />
+        <SectionTitle eyebrow="Popular domains" title="Pathways spanning tomorrow's industries" description="Explore guidance designed for a wide range of academic interests and ambitions." />
         <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {domains.map((domain) => (
             <motion.div key={domain} whileHover={{ y: -3 }} className="rounded-3xl border border-white/10 bg-slate-900/70 p-5 text-slate-300">
@@ -58,7 +119,7 @@ export default function Home() {
           {testimonials.map((item) => (
             <Card key={item.name}>
               <div className="flex items-center gap-2 text-cyan-400"><FiMessageCircle /></div>
-              <p className="mt-4 text-slate-300">“{item.quote}”</p>
+              <p className="mt-4 text-slate-300">"{item.quote}"</p>
               <div className="mt-6">
                 <p className="font-semibold text-white">{item.name}</p>
                 <p className="text-sm text-slate-400">{item.role}</p>

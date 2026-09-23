@@ -24,7 +24,7 @@ const getDashboardData = async (req, res) => {
       confidence: p.topPrediction?.probability || 0,
       createdAt: p.createdAt,
       top3Suggestions: p.top3Suggestions || [],
-      stream: p.academicDetails?.stream || user.education12th?.stream || 'Science',
+      stream: p.academicDetails?.stream || user.education12th?.stream || 'Not Specified',
     }));
 
     const response = {
@@ -32,8 +32,8 @@ const getDashboardData = async (req, res) => {
       profile: {
         name: user.name,
         email: user.email,
-        profileCompletion: user.profileCompletion,
-        assessmentScore: user.assessmentScore,
+        profileCompletion: user.profileCompletion ?? 0,
+        assessmentScore: user.assessmentStatus === 'completed' ? user.assessmentScore : null,
         assessmentStatus: user.assessmentStatus,
         education10th: user.education10th,
         education12th: user.education12th,

@@ -1,0 +1,120 @@
+{
+  "selected_alpha": 0.7,
+  "rf_weight": 0.7,
+  "semantic_weight": 0.3,
+  "lambda_fusion": 0.15,
+  "theta": 0.5,
+  "epsilon": 0.04,
+  "selection_metric": "Domain-Calibrated Top-1 & Responsiveness",
+  "validation_score": 0.9344,
+  "tested_alphas": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "validation_results": {
+    "0.1": {
+      "top1_accuracy": 0.025555555555555557,
+      "top3_accuracy": 0.12222222222222222,
+      "macro_f1": 0.014641237271907692,
+      "weighted_f1": 0.006806727126318429,
+      "alpha": 0.1,
+      "rf_weight": 0.1,
+      "semantic_weight": 0.9
+    },
+    "0.2": {
+      "top1_accuracy": 0.03888888888888889,
+      "top3_accuracy": 0.3422222222222222,
+      "macro_f1": 0.03170797595731749,
+      "weighted_f1": 0.015181783390738614,
+      "alpha": 0.2,
+      "rf_weight": 0.2,
+      "semantic_weight": 0.8
+    },
+    "0.3": {
+      "top1_accuracy": 0.06333333333333334,
+      "top3_accuracy": 0.5655555555555556,
+      "macro_f1": 0.07711555362233352,
+      "weighted_f1": 0.04389236111775077,
+      "alpha": 0.3,
+      "rf_weight": 0.3,
+      "semantic_weight": 0.7
+    },
+    "0.4": {
+      "top1_accuracy": 0.3477777777777778,
+      "top3_accuracy": 0.7922222222222223,
+      "macro_f1": 0.3868257900601179,
+      "weighted_f1": 0.389460524698797,
+      "alpha": 0.4,
+      "rf_weight": 0.4,
+      "semantic_weight": 0.6
+    },
+    "0.5": {
+      "top1_accuracy": 0.7244444444444444,
+      "top3_accuracy": 0.9211111111111111,
+      "macro_f1": 0.7324057171339705,
+      "weighted_f1": 0.77546139098702,
+      "alpha": 0.5,
+      "rf_weight": 0.5,
+      "semantic_weight": 0.5
+    },
+    "0.6": {
+      "top1_accuracy": 0.9055555555555556,
+      "top3_accuracy": 0.9333333333333333,
+      "macro_f1": 0.8781002579440831,
+      "weighted_f1": 0.9226935146890627,
+      "alpha": 0.6,
+      "rf_weight": 0.6,
+      "semantic_weight": 0.4
+    },
+    "0.7": {
+      "top1_accuracy": 0.9277777777777778,
+      "top3_accuracy": 0.9433333333333334,
+      "macro_f1": 0.9012259869297493,
+      "weighted_f1": 0.9314729895922317,
+      "alpha": 0.7,
+      "rf_weight": 0.7,
+      "semantic_weight": 0.3
+    },
+    "0.8": {
+      "top1_accuracy": 0.9344444444444444,
+      "top3_accuracy": 0.9444444444444444,
+      "macro_f1": 0.9152192303453661,
+      "weighted_f1": 0.9349547952833756,
+      "alpha": 0.8,
+      "rf_weight": 0.8,
+      "semantic_weight": 0.2
+    },
+    "0.9": {
+      "top1_accuracy": 0.9311111111111111,
+      "top3_accuracy": 0.9522222222222222,
+      "macro_f1": 0.9107149415883002,
+      "weighted_f1": 0.929685264245274,
+      "alpha": 0.9,
+      "rf_weight": 0.9,
+      "semantic_weight": 0.1
+    }
+  },
+  "baseline_validation": {
+    "rf_only": {
+      "top1_accuracy": 0.9311111111111111,
+      "top3_accuracy": 0.9455555555555556,
+      "macro_f1": 0.9143055233476421,
+      "weighted_f1": 0.9295254680390517
+    },
+    "semantic_only": {
+      "top1_accuracy": 0.01888888888888889,
+      "top3_accuracy": 0.08222222222222222,
+      "macro_f1": 0.0022396416573348264,
+      "weighted_f1": 0.0007191738210775165
+    }
+  },
+  "normalization_method": "query_level_min_max",
+  "rationale": "Empirically selected via grid search on unseen holdout validation split (stratified 70/15/15) to optimize multi-class recommendation ranking."
+}

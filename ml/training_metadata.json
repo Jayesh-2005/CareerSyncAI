@@ -1,0 +1,29 @@
+{
+  "dataset_path": "ml/data/raw/student-scores-6k.csv",
+  "target": "career_aspiration",
+  "features": [
+    "math_score",
+    "history_score",
+    "physics_score",
+    "chemistry_score",
+    "biology_score",
+    "english_score",
+    "geography_score"
+  ],
+  "excluded_features": [
+    "id",
+    "first_name",
+    "last_name",
+    "email",
+    "gender",
+    "part_time_job",
+    "absence_days",
+    "extracurricular_activities",
+    "weekly_self_study_hours"
+  ],
+  "model_type": "RandomForestClassifier",
+  "split": "train_test_split(test_size=0.2, random_state=42, stratify=y)",
+  "score_scale": "0-100 verified in the source CSV and runtime payloads",
+  "compatibility_layer": "career_aspiration -> existing_course_catalog course labels",
+  "compatibility_file": "ml/career_aspiration_course_compatibility.json"
+}

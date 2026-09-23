@@ -1,0 +1,19 @@
+{
+  "Accountant": ["B.Com"],
+  "Artist": [],
+  "Banker": ["Banking / Finance"],
+  "Business Owner": ["BBA — Business Administration"],
+  "Construction Engineer": [],
+  "Designer": [],
+  "Scientist": [],
+  "Social Network Studies": [],
+  "Software Engineer": ["B.Tech / B.E. — Computer Science & IT"],
+  "Stock Investor": ["Banking / Finance"],
+  "Teacher": [],
+  "Writer": ["BA English"],
+  "Doctor": ["MBBS — Medicine"],
+  "Game Developer": ["B.Tech / B.E. — Computer Science & IT"],
+  "Government Officer": ["BA Political Science"],
+  "Lawyer": ["BA LLB — Integrated Law"],
+  "Real Estate Developer": ["BBA — Business Administration"]
+}

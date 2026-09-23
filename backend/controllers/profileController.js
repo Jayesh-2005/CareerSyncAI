@@ -30,6 +30,7 @@ const getProfile = async (req, res) => {
       name: user.name,
       email: user.email,
       role: user.role,
+      gender: user.gender || 'unspecified',
       education10th: user.education10th,
       education12th: user.education12th,
       skills: user.skills || [],
@@ -70,6 +71,7 @@ const createOrUpdateProfile = async (req, res) => {
   try {
     const {
       name,
+      gender,
       skills,
       areasOfInterest,
       education10th,
@@ -85,6 +87,7 @@ const createOrUpdateProfile = async (req, res) => {
     }
 
     if (name) user.name = name;
+    if (gender) user.gender = gender;
     if (skills && Array.isArray(skills)) user.skills = skills;
     if (areasOfInterest && Array.isArray(areasOfInterest)) {
       user.areasOfInterest = areasOfInterest;
@@ -131,6 +134,7 @@ const createOrUpdateProfile = async (req, res) => {
       name: user.name,
       email: user.email,
       role: user.role,
+      gender: user.gender || 'unspecified',
       skills: user.skills,
       areasOfInterest: user.areasOfInterest,
       education10th: user.education10th,
@@ -278,6 +282,10 @@ const getProfileSummary = async (req, res) => {
 const calculateProfileCompletion = (user) => {
   let completedFields = 0;
   let totalFields = 0;
+
+  // Check personal details
+  totalFields += 1;
+  if (user.gender && user.gender !== 'unspecified') completedFields++;
 
   // Check 10th grade education
   totalFields += 2;

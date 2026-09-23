@@ -20,7 +20,7 @@ REQUIRED_SUBJECTS = {
     
     # Commerce
     "B.Com": ["accountancy"],
-    "BBA — Business Administration": [],
+    "BBA — Business Administration": ["english"],
     "CA": ["accountancy", "economics"],
     "CMA": ["accountancy"],
     "CS": ["business_studies"],
@@ -99,6 +99,8 @@ def validate_profile_for_inference(payload):
     """
     Pre-inference safety gate checks.
     Determines if a profile is eligible for ML model prediction.
+    Stream-aware: Science students require science core subjects;
+    Non-science (Arts/Commerce) students do not require science subjects.
     """
     metadata = payload.get("eligibility_metadata", {})
     mode = metadata.get("mode", "normal")
@@ -128,14 +130,39 @@ def validate_profile_for_inference(payload):
     # C. Check missing required subjects (pre-inference)
     stream = _normalize_stream(stream_raw)
     subject_avail = metadata.get("subject_availability", {})
-    core_subjects = {
-        "PCMCS": ["physics", "chemistry", "mathematics", "computer_science"],
-        "PCMBZ": ["physics", "chemistry", "mathematics", "biology"],
-        "PCBZCS": ["physics", "chemistry", "biology", "computer_science"],
-        "NON_SCIENCE": ["economics", "accountancy", "business_studies", "commerce"]
-    }
-    if stream in core_subjects:
-        for subj in core_subjects[stream]:
+    
+    # Science students: require respective science core subjects
+    if stream in ["PCMCS", "PCMBZ", "PCBZCS"]:
+        core_subjects = {
+            "PCMCS": ["physics", "chemistry", "mathematics", "computer_science"],
+            "PCMBZ": ["physics", "chemistry", "mathematics", "biology"],
+            "PCBZCS": ["physics", "chemistry", "biology", "computer_science"],
+        }
+        for subj in core_subjects.get(stream, []):
+            avail = subject_avail.get(subj)
+            if avail in ["MISSING", "INVALID", "UNKNOWN"]:
+                return False, {
+                    "status": "INSUFFICIENT_PROFILE",
+                    "recommendation": None,
+                    "eligibility_status": "INSUFFICIENT_DATA",
+                    "safety_filtered": True,
+                    "safety_reason": f"Required evidence is unresolved for {subj}."
+                }
+        # A science stream profile with zero marks across all science subjects cannot proceed
+        science_subjects = ["physics", "chemistry", "mathematics", "biology", "computer_science"]
+        has_any_science = any(float(payload.get(s, 0) or 0) > 0 for s in science_subjects)
+        if not has_any_science:
+            return False, {
+                "status": "INSUFFICIENT_PROFILE",
+                "recommendation": None,
+                "eligibility_status": "INSUFFICIENT_DATA",
+                "safety_filtered": True,
+                "safety_reason": "Science stream profile requires valid science subject marks (Physics, Chemistry, Mathematics, Biology, or Computer Science)."
+            }
+    elif stream == "NON_SCIENCE":
+        # NON_SCIENCE / Arts / Commerce: Do NOT require science subjects.
+        # Only verify that basic required stream evidence (e.g. english) is not marked MISSING/INVALID/UNKNOWN.
+        for subj in ["english"]:
             avail = subject_avail.get(subj)
             if avail in ["MISSING", "INVALID", "UNKNOWN"]:
                 return False, {
@@ -198,10 +225,11 @@ def evaluate_course_eligibility(course, payload):
             return "INELIGIBLE", "MANDATORY_SUBJECT_UNAVAILABLE", f"Mandatory subject unavailable: {missing[0]} is required."
         return "ELIGIBLE", "SUCCESS", ""
         
-    # BBA
+    # BBA — Open to all streams (Science, Commerce, Arts)
     elif course == "BBA — Business Administration":
-        if stream == "NON_SCIENCE":
-            return "CONDITIONAL", "PROGRAM_OR_ROUTE_DEPENDENT", "BBA route is conditional for NON_SCIENCE stream."
+        missing = check_subject_availability(payload, REQUIRED_SUBJECTS.get(course, ["english"]))
+        if missing:
+            return "INELIGIBLE", "MANDATORY_SUBJECT_UNAVAILABLE", f"Mandatory subject unavailable: {missing[0]} is required."
         return "ELIGIBLE", "SUCCESS", ""
         
     return "INELIGIBLE", "UNKNOWN_COURSE", f"Unknown course: {course}"
@@ -216,12 +244,14 @@ def filter_ineligible_recommendations(ranked_predictions, payload):
         course = pred["course"]
         status, code, msg = evaluate_course_eligibility(course, payload)
         if status in ["ELIGIBLE", "CONDITIONAL"]:
-            filtered.append({
+            item = dict(pred)
+            item.update({
                 "course": course,
                 "probability": pred["probability"],
                 "eligibility_status": status,
                 "safety_reason": msg if msg else None
             })
+            filtered.append(item)
     return filtered
 
 def build_safe_response(status, recommendation, safety_reason=None, safety_filtered=True, model_prediction=None):

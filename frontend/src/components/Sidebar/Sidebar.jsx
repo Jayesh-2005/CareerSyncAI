@@ -1,19 +1,34 @@
 import { NavLink, useLocation } from 'react-router-dom'
-import { FiBarChart2, FiBookOpen, FiCompass, FiCpu, FiHome, FiLogOut, FiSettings, FiUser, FiBookmark, FiAward } from 'react-icons/fi'
+import {
+  FiBarChart2,
+  FiBookOpen,
+  FiCompass,
+  FiCpu,
+  FiHome,
+  FiLogOut,
+  FiSettings,
+  FiUser,
+  FiBookmark,
+  FiAward,
+  FiMessageSquare
+} from 'react-icons/fi'
+import { useAuth } from '../../hooks/useAuth'
 
 const items = [
   { label: 'Dashboard', to: '/dashboard', icon: FiHome },
   { label: 'Assessment', to: '/assessment', icon: FiBookOpen },
   { label: 'Career Prediction', to: '/career-result', icon: FiCpu },
   { label: 'Roadmap', to: '/roadmap', icon: FiCompass },
-  { label: 'College Recommendations', to: { pathname: '/career-result', search: '?view=colleges' }, icon: FiAward },
+  { label: 'College Recommendations', to: '/colleges', icon: FiAward },
   { label: 'Saved Careers', to: '/saved-careers', icon: FiBookmark },
   { label: 'Profile', to: '/profile', icon: FiUser },
   { label: 'Settings', to: '/settings', icon: FiSettings },
+  { label: 'Feedback', to: '/feedback', icon: FiMessageSquare },
 ]
 
 export default function Sidebar() {
   const location = useLocation()
+  const { logout } = useAuth()
 
   return (
     <aside className="hidden min-h-screen w-72 border-r border-white/10 bg-slate-950/80 p-6 lg:block">
@@ -49,7 +64,10 @@ export default function Sidebar() {
         })}
       </nav>
 
-      <button className="mt-8 flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-slate-800/80 hover:text-white">
+      <button
+        onClick={logout}
+        className="mt-8 flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-red-500/10 hover:text-red-400 cursor-pointer"
+      >
         <FiLogOut className="h-4 w-4" />
         Logout
       </button>

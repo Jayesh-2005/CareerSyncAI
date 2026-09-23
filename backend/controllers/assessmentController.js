@@ -203,6 +203,7 @@ const submitAssessment = async (req, res) => {
         percentage: scoreData.percentage,
         answers: assessment.answers,
         completedAt: assessment.completedAt,
+        subjectScores: scoreData.subjectScores || {},
       },
     });
   } catch (error) {

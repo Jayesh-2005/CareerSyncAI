@@ -1,11 +1,12 @@
-import { useEffect, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useEffect, useState, useMemo } from 'react'
+import { useLocation, Link } from 'react-router-dom'
 import { FiAward, FiBookOpen, FiBriefcase, FiDownload, FiStar, FiTrendingUp, FiCheckCircle, FiTarget, FiZap, FiHelpCircle, FiAlertTriangle, FiExternalLink } from 'react-icons/fi'
 import Card from '../components/UI/Card'
 import Button from '../components/UI/Button'
 import LoadingSpinner from '../components/UI/LoadingSpinner'
 import api from '../services/api'
 import { useAppContext } from '../context/AppContext'
+import { exportEvaluationReport } from '../utils/exportEvaluationReport'
 
 const getFallbackInsights = (courseName, stream, user) => {
   const course = (courseName || '').toLowerCase()
@@ -241,37 +242,57 @@ const generatePersonalizedJustification = (courseName, academicDetails = {}, kno
   return { justificationText, evidencePoints };
 }
 
-const statesList = ['All States', 'Tamil Nadu', 'Delhi', 'Rajasthan', 'Karnataka', 'Maharashtra']
-const stateCitiesMap = {
-  'All States': ['All Cities'],
-  'Tamil Nadu': ['All Cities', 'Chennai', 'Vellore', 'Tiruchirappalli'],
-  'Delhi': ['All Cities', 'New Delhi'],
-  'Rajasthan': ['All Cities', 'Pilani'],
-  'Karnataka': ['All Cities', 'Bengaluru'],
-  'Maharashtra': ['All Cities', 'Mumbai']
-}
-
 export default function CareerResult() {
   const location = useLocation()
   const { user } = useAppContext()
   const [predictionData, setPredictionData] = useState(location.state?.prediction || null)
+  const scoreData = location.state?.scoreData || null
   const [loading, setLoading] = useState(!location.state?.prediction)
   const [activeTab, setActiveTab] = useState(location.state?.activeTab !== undefined ? location.state.activeTab : 0)
   const [careerDetail, setCareerDetail] = useState(null)
   const [roadmap, setRoadmap] = useState(null)
   const [collegesList, setCollegesList] = useState([])
+  const [catalogColleges, setCatalogColleges] = useState([])
+  const [collegesEmptyReason, setCollegesEmptyReason] = useState(null)
+  const [collegesEmptyMessage, setCollegesEmptyMessage] = useState(null)
   const [fetchingDetails, setFetchingDetails] = useState(false)
   const [collegesError, setCollegesError] = useState(false)
+  const [isExporting, setIsExporting] = useState(false)
+  const [exportSuccessMessage, setExportSuccessMessage] = useState(null)
 
   const [selectedCountry, setSelectedCountry] = useState('India')
   const [selectedState, setSelectedState] = useState('All States')
-  const [selectedCity, setSelectedCity] = useState('All Cities')
+  const [selectedCity, setSelectedCity] = useState('All Cities / Districts')
+
+  // Load verified colleges metadata dynamically to derive states and districts/cities
+  useEffect(() => {
+    api.get('/api/careers/colleges/all')
+      .then(res => {
+        if (res.data?.colleges) {
+          setCatalogColleges(res.data.colleges)
+        }
+      })
+      .catch(err => console.error('Failed to load college catalog metadata:', err))
+  }, [])
+
+  const cityDistrictOptions = useMemo(() => {
+    const locs = new Set()
+    catalogColleges.forEach(c => {
+      if (c.city) locs.add(c.city)
+      if (c.district) locs.add(c.district)
+    })
+    if (selectedCity && selectedCity !== 'All Cities' && selectedCity !== 'All Cities / Districts') {
+      locs.add(selectedCity)
+    }
+    return ['All Cities / Districts', ...Array.from(locs).sort((a, b) => a.localeCompare(b))]
+  }, [catalogColleges, selectedCity])
 
   useEffect(() => {
     if (user?.preferredLocation) {
       setSelectedCountry(user.preferredLocation.country || 'India')
       setSelectedState(user.preferredLocation.state || 'All States')
-      setSelectedCity(user.preferredLocation.city || 'All Cities')
+      const loc = user.preferredLocation.city || user.preferredLocation.district
+      setSelectedCity(loc && loc !== 'All Cities' ? loc : 'All Cities / Districts')
     }
   }, [user])
 
@@ -284,11 +305,11 @@ export default function CareerResult() {
       country = val;
       if (val === 'All Countries') {
         state = 'All States';
-        city = 'All Cities';
+        city = 'All Cities / Districts';
       }
     } else if (field === 'state') {
       state = val;
-      city = 'All Cities';
+      city = 'All Cities / Districts';
     } else if (field === 'city') {
       city = val;
     }
@@ -297,7 +318,11 @@ export default function CareerResult() {
     setSelectedState(state);
     setSelectedCity(city);
 
-    api.put('/api/profile/preferredLocation', { country, state, city })
+    const cleanCity = (city === 'All Cities / Districts' || city === 'All Cities') ? '' : city;
+    const cleanState = (state === 'All States') ? '' : state;
+    const cleanCountry = (country === 'All Countries') ? '' : country;
+
+    api.put('/api/profile/preferredLocation', { country: cleanCountry || country, state: cleanState || state, city: cleanCity })
       .catch(err => console.error("Failed to persist location preference:", err));
   };
 
@@ -316,11 +341,30 @@ export default function CareerResult() {
   }, [predictionData])
 
   const allPredictions = predictionData?.allPredictions || (Array.isArray(predictionData?.prediction) ? predictionData.prediction : [])
-  const isSafetyBlocked = predictionData?.safety_filtered || 
-                          predictionData?.status === 'UNSUPPORTED_PROFILE' || 
-                          predictionData?.status === 'INELIGIBLE' ||
-                          predictionData?.status === 'INSUFFICIENT_PROFILE' ||
-                          (allPredictions[0] && (allPredictions[0].safety_filtered || allPredictions[0].status === 'UNSUPPORTED_PROFILE' || allPredictions[0].status === 'INELIGIBLE' || allPredictions[0].status === 'INSUFFICIENT_PROFILE'));
+  const hasValidSuggestions = Boolean(
+    (predictionData?.top3Suggestions && predictionData.top3Suggestions.length > 0) ||
+    (allPredictions.length > 0 && typeof allPredictions[0] === 'object' && allPredictions[0].course)
+  );
+
+  const isSafetyBlocked = !hasValidSuggestions && Boolean(
+    predictionData?.safety_filtered || 
+    predictionData?.status === 'UNSUPPORTED_PROFILE' || 
+    predictionData?.status === 'INELIGIBLE' ||
+    predictionData?.status === 'INSUFFICIENT_PROFILE' ||
+    (allPredictions[0] && (allPredictions[0].status === 'UNSUPPORTED_PROFILE' || allPredictions[0].status === 'INELIGIBLE' || allPredictions[0].status === 'INSUFFICIENT_PROFILE'))
+  );
+
+  const safetyStatus = predictionData?.status || 
+                       predictionData?.eligibility_status || 
+                       allPredictions[0]?.status || 
+                       allPredictions[0]?.eligibility_status || 
+                       'SAFETY_BLOCKED';
+
+  const safetyReason = predictionData?.safety_reason || 
+                       predictionData?.reason || 
+                       allPredictions[0]?.safety_reason || 
+                       allPredictions[0]?.reason || 
+                       'Model evaluation is restricted for this academic profile to maintain strict domain integrity.';
 
   let top3 = []
   if (!isSafetyBlocked) {
@@ -372,9 +416,11 @@ export default function CareerResult() {
       const encCourse = encodeURIComponent(selectedCareer.course)
 
       const queryParams = new URLSearchParams()
-      if (selectedCountry) queryParams.append('country', selectedCountry)
-      if (selectedState) queryParams.append('state', selectedState)
-      if (selectedCity) queryParams.append('city', selectedCity)
+      if (selectedCountry && selectedCountry !== 'All Countries') queryParams.append('country', selectedCountry)
+      if (selectedState && selectedState !== 'All States') queryParams.append('state', selectedState)
+      if (selectedCity && selectedCity !== 'All Cities' && selectedCity !== 'All Cities / Districts') {
+        queryParams.append('city', selectedCity)
+      }
       const queryStr = queryParams.toString() ? `?${queryParams.toString()}` : ''
 
       Promise.all([
@@ -397,8 +443,12 @@ export default function CareerResult() {
         }
         if (collegesRes && !collegesRes.error && collegesRes.data?.success) {
           setCollegesList(collegesRes.data.colleges)
+          setCollegesEmptyReason(collegesRes.data.emptyReason || null)
+          setCollegesEmptyMessage(collegesRes.data.message || null)
         } else {
           setCollegesList([])
+          setCollegesEmptyReason(null)
+          setCollegesEmptyMessage(null)
           if (collegesRes?.error || (collegesRes && !collegesRes.data?.success)) {
             setCollegesError(true)
           }
@@ -411,6 +461,37 @@ export default function CareerResult() {
       })
     }
   }, [selectedCareer?.course, selectedCountry, selectedState, selectedCity])
+
+  const handleExportReport = () => {
+    if (top3.length === 0 || isSafetyBlocked) return
+    setIsExporting(true)
+    try {
+      const res = exportEvaluationReport({
+        user,
+        top3,
+        selectedCareer,
+        academicDetails,
+        knowledgeScores,
+        scoreData,
+        personalizedJustification,
+        careerDetail,
+        roadmap,
+        collegesList,
+        collegesEmptyReason,
+        collegesEmptyMessage,
+        selectedState,
+        selectedCity
+      })
+      if (res?.method === 'download_fallback') {
+        setExportSuccessMessage('Evaluation report downloaded as HTML! (Allow popups to print or save directly as PDF.)')
+        setTimeout(() => setExportSuccessMessage(null), 6000)
+      }
+    } catch (err) {
+      console.error('Failed to export evaluation report:', err)
+    } finally {
+      setTimeout(() => setIsExporting(false), 500)
+    }
+  }
 
   useEffect(() => {
     if (location.search.includes('view=colleges')) {
@@ -465,10 +546,67 @@ export default function CareerResult() {
               : `AI-driven analysis based on your 12th stream (${user?.education12th?.stream || 'Science'}), subject marks, and skill assessment.`}
           </p>
         </div>
-        <Button className="flex items-center gap-2 shrink-0">
-          <FiDownload /> Export Evaluation Report
+        <Button
+          onClick={handleExportReport}
+          disabled={top3.length === 0 || isSafetyBlocked || isExporting}
+          className="flex items-center gap-2 shrink-0 cursor-pointer shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 transition-all"
+          title={
+            top3.length === 0 || isSafetyBlocked 
+              ? 'Report is only available once career recommendations are generated' 
+              : 'Download or Print Official Evaluation Report'
+          }
+        >
+          {isExporting ? (
+            <>
+              <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+              <span>Generating Report...</span>
+            </>
+          ) : (
+            <>
+              <FiDownload className="h-4 w-4" />
+              <span>Export Evaluation Report</span>
+            </>
+          )}
         </Button>
       </div>
+
+      {exportSuccessMessage && (
+        <div className="flex items-center justify-between gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-950/20 px-5 py-3 text-sm text-emerald-200">
+          <div className="flex items-center gap-2">
+            <FiCheckCircle className="h-4 w-4 text-emerald-400" />
+            <span>{exportSuccessMessage}</span>
+          </div>
+          <button 
+            type="button"
+            onClick={() => setExportSuccessMessage(null)}
+            className="text-emerald-400 hover:text-white text-xs underline cursor-pointer"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+
+      {/* Assessment Score Badge / Indicator */}
+      {(scoreData || user?.assessmentScore !== undefined) && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-cyan-500/30 bg-cyan-950/20 px-5 py-3.5 text-sm text-cyan-200">
+          <div className="flex items-center gap-3">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-500/20 text-cyan-300 font-bold text-xs border border-cyan-500/40">
+              {scoreData?.percentage !== undefined ? `${scoreData.percentage}%` : `${user?.assessmentScore}%`}
+            </span>
+            <div>
+              <span className="font-semibold text-white">Aptitude Assessment Evaluated: </span>
+              <span className="text-slate-300">
+                {scoreData?.score !== undefined 
+                  ? `${scoreData.score} / ${scoreData.totalQuestions} questions correct (${scoreData.percentage}%) incorporated into these predictions.` 
+                  : `${user?.assessmentScore}% score calibrated with your academic stream.`}
+              </span>
+            </div>
+          </div>
+          <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-xs font-semibold text-emerald-300 flex items-center gap-1.5">
+            <FiCheckCircle className="h-3.5 w-3.5" /> Aptitude Calibrated
+          </span>
+        </div>
+      )}
 
       {/* Section 1: 🎯 Career Matches */}
       {top3.length > 0 ? (
@@ -641,13 +779,13 @@ export default function CareerResult() {
                   </div>
                   {user?.preferredLocation && (
                     <div className="text-right text-[11px] text-slate-400">
-                      Saved Preference: <span className="text-cyan-400 font-semibold">{user.preferredLocation.city || 'All Cities'}, {user.preferredLocation.state || 'All States'}</span>
+                      Saved Preference: <span className="text-cyan-400 font-semibold">{user.preferredLocation.city || user.preferredLocation.district || 'All Locations'}, {user.preferredLocation.state || 'All States'}</span>
                     </div>
                   )}
                 </div>
 
                 {/* Location Filter Selectors */}
-                <div className="grid gap-4 sm:grid-cols-4 bg-slate-950/60 p-4 rounded-2xl border border-slate-800/80 mb-2">
+                <div className="grid gap-4 sm:grid-cols-3 bg-slate-950/60 p-4 rounded-2xl border border-slate-800/80 mb-2">
                   <div className="space-y-1">
                     <label className="text-[10px] font-bold text-cyan-400 uppercase tracking-wider">Country</label>
                     <select
@@ -660,27 +798,14 @@ export default function CareerResult() {
                     </select>
                   </div>
                   <div className="space-y-1">
-                    <label className="text-[10px] font-bold text-cyan-400 uppercase tracking-wider">State</label>
-                    <select
-                      value={selectedState}
-                      disabled={selectedCountry === 'All Countries'}
-                      onChange={(e) => handleLocationChange('state', e.target.value)}
-                      className="w-full bg-slate-900 border border-slate-800 text-xs rounded-xl px-3 py-2 text-white outline-none focus:border-cyan-500/50 disabled:opacity-50"
-                    >
-                      {statesList.map(st => (
-                        <option key={st} value={st}>{st}</option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className="space-y-1">
-                    <label className="text-[10px] font-bold text-cyan-400 uppercase tracking-wider">City</label>
+                    <label className="text-[10px] font-bold text-cyan-400 uppercase tracking-wider">City / District</label>
                     <select
                       value={selectedCity}
-                      disabled={selectedState === 'All States' || selectedCountry === 'All Countries'}
+                      disabled={selectedCountry === 'All Countries'}
                       onChange={(e) => handleLocationChange('city', e.target.value)}
                       className="w-full bg-slate-900 border border-slate-800 text-xs rounded-xl px-3 py-2 text-white outline-none focus:border-cyan-500/50 disabled:opacity-50"
                     >
-                      {(stateCitiesMap[selectedState] || ['All Cities']).map(ct => (
+                      {cityDistrictOptions.map(ct => (
                         <option key={ct} value={ct}>{ct}</option>
                       ))}
                     </select>
@@ -690,8 +815,8 @@ export default function CareerResult() {
                       onClick={() => {
                         setSelectedCountry('All Countries');
                         setSelectedState('All States');
-                        setSelectedCity('All Cities');
-                        api.put('/api/profile/preferredLocation', { country: 'All Countries', state: 'All States', city: 'All Cities' })
+                        setSelectedCity('All Cities / Districts');
+                        api.put('/api/profile/preferredLocation', { country: 'All Countries', state: 'All States', city: '' })
                           .catch(err => console.error(err));
                       }}
                       className="w-full text-center rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 py-2 px-3 text-xs font-semibold text-slate-300 transition"
@@ -711,61 +836,108 @@ export default function CareerResult() {
                     <p className="text-xs text-rose-400 font-medium">We couldn't load college recommendations right now. Please try again.</p>
                   </div>
                 ) : collegesList.length > 0 ? (
-                  <div className="grid gap-6 md:grid-cols-2 pt-2">
-                    {collegesList.map((college, cIdx) => (
-                      <div key={cIdx} className="rounded-2xl border border-slate-800/80 bg-slate-950/40 p-5 space-y-4 hover:border-cyan-500/30 transition flex flex-col justify-between">
-                        <div className="space-y-3">
-                          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
-                            <div>
-                              <h4 className="text-base font-bold text-white">{college.collegeName}</h4>
-                              <p className="text-xs text-slate-400">{college.city || college.location}, {college.state} • <span className="text-cyan-400 font-semibold">{college.collegeType}</span></p>
-                            </div>
-                            <div className="flex flex-col items-end gap-1.5 self-start">
-                              <span className="rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
-                                Eligible
-                              </span>
-                              {college.locationMatchLabel && (
-                                <span className={`rounded-full px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider whitespace-nowrap border ${
-                                  college.locationMatch === 'city' 
-                                    ? 'bg-amber-500/10 text-amber-400 border-amber-500/20' 
-                                    : college.locationMatch === 'state'
-                                      ? 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20'
-                                      : 'bg-slate-500/10 text-slate-400 border-slate-500/20'
-                                }`}>
-                                  {college.locationMatchLabel}
+                  <div className="space-y-4">
+                    <div className="grid gap-6 md:grid-cols-2 pt-2">
+                      {collegesList.map((college, cIdx) => (
+                        <div key={college.collegeId || college.college_id || cIdx} className="rounded-2xl border border-slate-800/80 bg-slate-950/40 p-5 space-y-4 hover:border-cyan-500/30 transition flex flex-col justify-between">
+                          <div className="space-y-3">
+                            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                              <div>
+                                <h4 className="text-base font-bold text-white">{college.collegeName || college.college_name}</h4>
+                                <p className="text-xs text-slate-400">
+                                  {college.city || college.location}
+                                  {college.district && college.district.toLowerCase() !== (college.city || '').toLowerCase() ? `, ${college.district}` : ''}
+                                  , {college.state} • <span className="text-cyan-400 font-semibold">{college.collegeType || college.college_type}</span>
+                                </p>
+                              </div>
+                              <div className="flex flex-col items-end gap-1.5 self-start">
+                                {college.matchScore !== undefined && college.matchScore !== null && (
+                                  <span className="rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
+                                    {college.matchScore}% Match
+                                  </span>
+                                )}
+                                <span className="rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
+                                  Eligible
                                 </span>
-                              )}
+                                {college.locationMatchLabel && (
+                                  <span className={`rounded-full px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider whitespace-nowrap border ${
+                                    college.locationMatch === 'city' 
+                                      ? 'bg-amber-500/10 text-amber-400 border-amber-500/20' 
+                                      : college.locationMatch === 'state'
+                                        ? 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20'
+                                        : 'bg-slate-500/10 text-slate-400 border-slate-500/20'
+                                  }`}>
+                                    {college.locationMatchLabel}
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                            <div className="space-y-1.5 text-xs text-slate-300 border-t border-slate-800/60 pt-3">
+                              <p><span className="text-slate-400 font-medium">Course:</span> {college.courses?.find(x => x.toLowerCase() === selectedCareer.course.toLowerCase()) || college.course || selectedCareer.course}</p>
+                              <p><span className="text-slate-400 font-medium">Degree:</span> {college.degree || 'N/A'}</p>
+                              <p><span className="text-slate-400 font-medium">Eligibility:</span> {college.eligibility_summary || college.eligibility || 'Eligible'}</p>
+                            </div>
+                            <div className="rounded-xl bg-slate-950 p-3.5 border border-cyan-500/10 text-xs text-slate-300 leading-relaxed">
+                              <span className="font-bold text-cyan-400 block mb-1 text-[10px] uppercase tracking-wider">Why this college</span>
+                              {college.whyRecommended || "Offers the recommended course and matches the student's selected career pathway."}
                             </div>
                           </div>
-                          <div className="space-y-1.5 text-xs text-slate-300 border-t border-slate-800/60 pt-3">
-                            <p><span className="text-slate-400 font-medium">Course:</span> {college.courses?.find(x => x.toLowerCase() === selectedCareer.course.toLowerCase()) || college.course || selectedCareer.course}</p>
-                            <p><span className="text-slate-400 font-medium">Degree:</span> {college.degree || 'N/A'}</p>
-                            <p><span className="text-slate-400 font-medium">Eligibility:</span> {college.eligibility_summary || college.eligibility || 'Eligible'}</p>
-                          </div>
-                          <div className="rounded-xl bg-slate-950 p-3.5 border border-cyan-500/10 text-xs text-slate-300 leading-relaxed">
-                            <span className="font-bold text-cyan-400 block mb-1 text-[10px] uppercase tracking-wider">Why this college</span>
-                            {college.whyRecommended || "Offers the recommended course and matches the student's selected career pathway."}
-                          </div>
+                          {(college.officialWebsite || college.official_website) && (
+                            <div className="pt-3 border-t border-slate-800/60 mt-2">
+                              <a 
+                                href={college.officialWebsite || college.official_website} 
+                                target="_blank" 
+                                rel="noopener noreferrer" 
+                                className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-cyan-900/20 transition-all duration-300"
+                              >
+                                Visit Official Website <FiExternalLink className="h-3.5 w-3.5" />
+                              </a>
+                            </div>
+                          )}
                         </div>
-                        {(college.officialWebsite || college.official_website) && (
-                          <div className="pt-3 border-t border-slate-800/60 mt-2">
-                            <a 
-                              href={college.officialWebsite || college.official_website} 
-                              target="_blank" 
-                              rel="noopener noreferrer" 
-                              className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-cyan-900/20 transition-all duration-300"
-                            >
-                              Visit Official Website <FiExternalLink className="h-3.5 w-3.5" />
-                            </a>
-                          </div>
-                        )}
-                      </div>
-                    ))}
+                      ))}
+                    </div>
+
+                    <div className="pt-2 flex justify-end">
+                      <Link
+                        to={`/colleges?course=${encodeURIComponent(selectedCareer.course)}`}
+                        state={{ course: selectedCareer.course, top3: top3, activeTab }}
+                        className="inline-flex items-center gap-1.5 text-xs text-cyan-400 hover:text-cyan-300 hover:underline font-semibold"
+                      >
+                        View All Recommended Colleges for {selectedCareer.course} →
+                      </Link>
+                    </div>
                   </div>
                 ) : (
-                  <div className="text-center py-10 space-y-3 bg-slate-950/30 rounded-2xl border border-dashed border-slate-800/80">
-                    <p className="text-xs text-slate-400 italic">No eligible colleges were found in {selectedCity !== 'All Cities' ? selectedCity : selectedState !== 'All States' ? selectedState : 'the selected location'} for this career.</p>
-                    <p className="text-xs text-slate-500">Try changing state/city filters or select All Locations to expand options.</p>
+                  <div className="text-center py-10 space-y-3 bg-slate-950/30 rounded-2xl border border-dashed border-slate-800/80 p-6">
+                    {collegesEmptyReason === 'CAREER_NOT_COLLEGE_BASED' ? (
+                      <>
+                        <p className="text-xs text-cyan-400 font-semibold uppercase tracking-wider">Professional Certification Pathway</p>
+                        <p className="text-xs text-slate-300 max-w-xl mx-auto leading-relaxed">
+                          {collegesEmptyMessage || 'This career path follows a professional certification and regulatory licensing pathway rather than traditional undergraduate college degrees.'}
+                        </p>
+                        <p className="text-xs text-slate-500">
+                          Preparation typically involves registering with the professional institute, completing specialized training, and passing credential examinations.
+                        </p>
+                      </>
+                    ) : collegesEmptyReason === 'ACADEMIC_INELIGIBLE' ? (
+                      <>
+                        <p className="text-xs text-amber-400 font-semibold uppercase tracking-wider">Academic Eligibility Notice</p>
+                        <p className="text-xs text-slate-300 max-w-xl mx-auto leading-relaxed">
+                          {collegesEmptyMessage || 'Your current academic marks or stream do not satisfy the minimum eligibility criteria or cutoffs required for institutions offering this course.'}
+                        </p>
+                        <p className="text-xs text-slate-500">
+                          Try reviewing your academic subject marks or explore alternative degree pathways aligned with your 12th stream.
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <p className="text-xs text-slate-400 italic">
+                          {collegesEmptyMessage || `No eligible colleges were found in ${selectedCity !== 'All Cities' && selectedCity !== 'All Cities / Districts' ? selectedCity : selectedState !== 'All States' ? selectedState : 'the selected location'} for this career.`}
+                        </p>
+                        <p className="text-xs text-slate-500">Try changing state/city filters or select All Locations to expand options.</p>
+                      </>
+                    )}
                   </div>
                 )}
               </Card>
@@ -937,8 +1109,24 @@ export default function CareerResult() {
                 {safetyReason}
               </div>
               <p className="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
-                CareerSyncAI maintains strict academic alignment guidelines. Your stream profile has no training coverage in the core model.
+                {['Science', 'PCMCS', 'PCMBZ', 'PCBZCS', 'Biology', 'Pure Science'].includes(user?.education12th?.stream || academicDetails?.stream || '')
+                  ? "CareerSyncAI maintains strict academic alignment guidelines. Your stream profile may have unconfigured or incomplete science subject marks."
+                  : "CareerSyncAI maintains strict academic alignment guidelines. Please ensure your profile has stream-appropriate subject marks and information."}
               </p>
+              <div className="pt-2 flex flex-wrap justify-center gap-3">
+                {['Science', 'PCMCS', 'PCMBZ', 'PCBZCS', 'Biology', 'Pure Science'].includes(user?.education12th?.stream || academicDetails?.stream || '') ? (
+                  <Link to="/profile">
+                    <Button variant="secondary">Update 12th Subject Marks</Button>
+                  </Link>
+                ) : (
+                  <Link to="/profile">
+                    <Button variant="secondary">Check Profile Details</Button>
+                  </Link>
+                )}
+                <Link to="/assessment">
+                  <Button>Retake Assessment</Button>
+                </Link>
+              </div>
             </Card>
           ) : (
             <Card className="border border-slate-800 p-8 text-center space-y-4">
@@ -949,6 +1137,14 @@ export default function CareerResult() {
               <p className="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
                 The assessment was unable to generate specific course suggestions matching your subject grades and behavioral inputs.
               </p>
+              <div className="pt-2 flex flex-wrap justify-center gap-3">
+                <Link to="/profile">
+                  <Button variant="secondary">Check Profile Details</Button>
+                </Link>
+                <Link to="/assessment">
+                  <Button>Retake Assessment</Button>
+                </Link>
+              </div>
             </Card>
           )}
         </>

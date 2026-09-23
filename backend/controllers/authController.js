@@ -19,6 +19,7 @@ const register = async (req, res) => {
       email,
       password,
       confirmPassword,
+      gender,
       role,
       education10th,
       education12th,
@@ -61,6 +62,7 @@ const register = async (req, res) => {
       name,
       email,
       password,
+      gender && gender !== 'unspecified',
       education10th?.board,
       education10th?.schoolName,
       education10th?.medium,
@@ -80,6 +82,7 @@ const register = async (req, res) => {
       name,
       email,
       password: hashedPassword,
+      gender: (gender || 'unspecified').toLowerCase().trim(),
       role: role || 'student',
       education10th,
       education12th,
@@ -100,6 +103,7 @@ const register = async (req, res) => {
         id: user._id,
         name: user.name,
         email: user.email,
+        gender: user.gender,
         role: user.role,
       },
     });
@@ -162,6 +166,7 @@ const login = async (req, res) => {
         id: user._id,
         name: user.name,
         email: user.email,
+        gender: user.gender,
         role: user.role,
         education10th: user.education10th,
         education12th: user.education12th,
@@ -275,6 +280,81 @@ const logout = async (req, res) => {
   }
 };
 
+// @desc    Change user password
+// @route   PUT /api/auth/change-password
+// @access  Private
+const changePassword = async (req, res) => {
+  try {
+    const { currentPassword, newPassword, confirmPassword } = req.body;
+
+    if (!currentPassword || !newPassword) {
+      return res.status(400).json({ message: 'Please provide both current password and new password.' });
+    }
+
+    if (confirmPassword && newPassword !== confirmPassword) {
+      return res.status(400).json({ message: 'New passwords do not match.' });
+    }
+
+    if (newPassword.length < 6) {
+      return res.status(400).json({ message: 'New password must be at least 6 characters long.' });
+    }
+
+    const user = await User.findById(req.user.id).select('+password');
+    if (!user) {
+      return res.status(404).json({ message: 'User not found.' });
+    }
+
+    const isMatch = await comparePassword(currentPassword, user.password);
+    if (!isMatch) {
+      return res.status(400).json({ message: 'Current password is incorrect.' });
+    }
+
+    user.password = await hashPassword(newPassword);
+    await user.save({ validateBeforeSave: false });
+
+    res.json({
+      success: true,
+      message: 'Password has been updated successfully.',
+    });
+  } catch (error) {
+    console.error('Change password error:', error);
+    res.status(500).json({ message: error.message || 'Failed to change password' });
+  }
+};
+
+// @desc    Delete user account and associated data
+// @route   DELETE /api/auth/delete-account
+// @access  Private
+const deleteAccount = async (req, res) => {
+  try {
+    const userId = req.user.id;
+    const user = await User.findById(userId);
+
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    const Prediction = require('../models/Prediction');
+    const Assessment = require('../models/Assessment');
+    const Feedback = require('../models/Feedback');
+
+    await Promise.all([
+      User.findByIdAndDelete(userId),
+      Prediction.deleteMany({ userId }),
+      Assessment.deleteMany({ userId }),
+      Feedback.deleteMany({ user: userId }),
+    ]);
+
+    res.json({
+      success: true,
+      message: 'Account deleted successfully',
+    });
+  } catch (error) {
+    console.error('Delete account error:', error);
+    res.status(500).json({ message: error.message || 'Failed to delete account' });
+  }
+};
+
 module.exports = {
   register,
   login,
@@ -282,4 +362,6 @@ module.exports = {
   updateProfile,
   getStudents,
   logout,
+  changePassword,
+  deleteAccount,
 };

@@ -15,6 +15,50 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'transformer'))
 app = Flask(__name__)
 CORS(app)
 
+
+def translate_payload_to_rf_schema(payload):
+    """Translate the existing CareerSyncAI 12th-mark payload into the 6K RF feature schema in ML only.
+
+    Existing payload fields from the frontend/backend contract:
+      english, physics, chemistry, mathematics, biology, history, geography
+    They are mapped to the explicit CSV training feature names:
+      english_score, physics_score, chemistry_score, math_score, biology_score, history_score, geography_score
+    """
+    translated = dict(payload or {})
+
+    # Normalize the old field names from the existing backend request.
+    if 'mathematics' in translated and 'math_score' not in translated:
+        translated['math_score'] = translated['mathematics']
+    elif 'math_score' not in translated:
+        translated['math_score'] = 0
+    if 'english' in translated and 'english_score' not in translated:
+        translated['english_score'] = translated['english']
+    elif 'english_score' not in translated:
+        translated['english_score'] = 0
+    if 'physics' in translated and 'physics_score' not in translated:
+        translated['physics_score'] = translated['physics']
+    elif 'physics_score' not in translated:
+        translated['physics_score'] = 0
+    if 'chemistry' in translated and 'chemistry_score' not in translated:
+        translated['chemistry_score'] = translated['chemistry']
+    elif 'chemistry_score' not in translated:
+        translated['chemistry_score'] = 0
+    if 'biology' in translated and 'biology_score' not in translated:
+        translated['biology_score'] = translated['biology']
+    elif 'biology_score' not in translated:
+        translated['biology_score'] = 0
+    if 'history' in translated and 'history_score' not in translated:
+        translated['history_score'] = translated['history']
+    elif 'history_score' not in translated:
+        translated['history_score'] = 0
+    if 'geography' in translated and 'geography_score' not in translated:
+        translated['geography_score'] = translated['geography']
+    elif 'geography_score' not in translated:
+        translated['geography_score'] = 0
+
+    # Preserve the incoming payload schema in the old contract as well as the training schema.
+    return translated
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_PATH = os.path.join(BASE_DIR, 'career_model.joblib')
 LABEL_ENCODER_PATH = os.path.join(BASE_DIR, 'label_encoder.joblib')
@@ -101,16 +145,28 @@ def predict():
     logger.info("Flask Predict Request Payload: %s", json.dumps(payload))
     from eligibility_safety import validate_profile_for_inference, filter_ineligible_recommendations, build_safe_response
 
+    # Translate the user-facing 12th-mark payload to the 6K RF score column schema inside ml/ only.
+    payload_for_model = translate_payload_to_rf_schema(payload)
+
     # 1. Pre-inference safety check
     is_safe, err_response = validate_profile_for_inference(payload)
     if not is_safe:
         return jsonify([err_response])
 
-    from hybrid_recommender import recommend
+    from hybrid_recommender import recommend, _feature_values
+
+    # Preserve the actual RF career aspiration as model_prediction, while the compatibility map
+    # feeds the existing course catalog downstream through eligibility and semantic ranking.
+    feature_names = list(getattr(model, 'feature_names_in_', []))
+    rf_matrix = np.asarray([
+        _feature_values(payload_for_model, feature_names, board_encoder, stream_encoder)
+    ], dtype=float)
+    predicted_encoded = model.predict(rf_matrix)[0]
+    model_prediction = str(label_encoder.inverse_transform([predicted_encoded])[0])
 
     diagnostics = {}
     raw_recommendations = recommend(
-        payload,
+        payload_for_model,
         model,
         label_encoder,
         board_encoder,
@@ -129,20 +185,28 @@ def predict():
             recommendation=None,
             safety_reason="No eligible career recommendations remain after post-prediction safety filtering.",
             safety_filtered=True,
-            model_prediction=raw_recommendations[0]["course"] if raw_recommendations else None
+            model_prediction=model_prediction
         )])
 
     response = []
     for item in filtered_recommendations:
         response.append({
             "course": item["course"],
+            "career": item.get("career", item["course"]),
             "probability": item["probability"],
+            "rf_probability": item.get("rf_probability"),
+            "calibrated_rf": item.get("calibrated_rf"),
+            "semantic_similarity": item.get("semantic_similarity"),
+            "domain_accuracy": item.get("domain_accuracy"),
+            "domain_delta": item.get("domain_delta"),
+            "hybrid_score": item.get("hybrid_score"),
+            "eligible": item.get("eligible", item["eligibility_status"] in ["ELIGIBLE", "CONDITIONAL"]),
             "status": "ELIGIBLE" if item["eligibility_status"] == "ELIGIBLE" else "UNSUPPORTED_PROFILE" if item["eligibility_status"] == "CONDITIONAL" else "INELIGIBLE",
             "recommendation": item["course"],
             "eligibility_status": item["eligibility_status"],
-            "safety_filtered": len(raw_recommendations) != len(filtered_recommendations) or raw_recommendations[0]["course"] != item["course"],
+            "safety_filtered": False if item.get("eligibility_status") == "ELIGIBLE" else (len(raw_recommendations) != len(filtered_recommendations) or raw_recommendations[0]["course"] != item["course"]),
             "safety_reason": item.get("safety_reason"),
-            "model_prediction": raw_recommendations[0]["course"] if raw_recommendations else None
+            "model_prediction": model_prediction
         })
 
     return jsonify(response)
@@ -264,7 +328,7 @@ def predict_candidate():
             "status": "ELIGIBLE" if item["eligibility_status"] == "ELIGIBLE" else "UNSUPPORTED_PROFILE" if item["eligibility_status"] == "CONDITIONAL" else "INELIGIBLE",
             "recommendation": item["course"],
             "eligibility_status": item["eligibility_status"],
-            "safety_filtered": len(raw_recommendations) != len(filtered_recommendations) or raw_recommendations[0]["course"] != item["course"],
+            "safety_filtered": False if item.get("eligibility_status") == "ELIGIBLE" else (len(raw_recommendations) != len(filtered_recommendations) or raw_recommendations[0]["course"] != item["course"]),
             "safety_reason": item.get("safety_reason"),
             "model_prediction": raw_recommendations[0]["course"] if raw_recommendations else None
         }

@@ -7,6 +7,20 @@ export function useAssessment() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
+  const getPrediction = async (payload) => {
+    setLoading(true)
+    setError('')
+    try {
+      const response = await api.post('/api/ml/predict', payload)
+      return response.data
+    } catch (err) {
+      setError(err.response?.data?.message || 'Prediction failed')
+      return null
+    } finally {
+      setLoading(false)
+    }
+  }
+
   const submitAssessment = async (payload) => {
     setLoading(true)
     setError('')
@@ -22,5 +36,5 @@ export function useAssessment() {
     }
   }
 
-  return { submitAssessment, loading, error }
+  return { submitAssessment, getPrediction, loading, error }
 }

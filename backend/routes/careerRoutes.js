@@ -8,6 +8,7 @@ const {
   searchCareers,
   getCareerRoadmap,
   getCareerColleges,
+  getAllColleges,
   getCareerSkills,
   getCareerByNameOrId,
 } = require('../controllers/careerController');
@@ -21,7 +22,8 @@ router.get('/category/:category', getCareersByCategory);
 
 const { protect } = require('../middleware/auth');
 
-// Specific career sub-routes (must come BEFORE /:career)
+// Specific career and college sub-routes (must come BEFORE /:career)
+router.get('/colleges/all', protect, getAllColleges);
 router.get('/:career/roadmap', getCareerRoadmap);
 router.get('/:career/colleges', protect, getCareerColleges);
 router.get('/:career/skills', getCareerSkills);

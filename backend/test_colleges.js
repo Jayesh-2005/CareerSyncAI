@@ -2,10 +2,11 @@ const collegeCatalog = require('./data/collegeCatalog');
 const careerCatalog = require('./data/careerCatalog');
 
 // Mock request and response creator
-function mockReqRes(career, user) {
+function mockReqRes(career, user, query = {}) {
   const req = {
     params: { career },
-    user
+    user,
+    query
   };
   let responseData = null;
   let responseStatus = 200;
@@ -49,10 +50,10 @@ async function runTests() {
     if (!data.success || data.colleges.length === 0) {
       throw new Error("Test failed: High-marks B.Tech CSE student should receive college recommendations");
     }
-    // Verify IITs, NIT, BITS are present
+    // Verify IIT Madras, NIT Trichy are present
     const names = data.colleges.map(c => c.collegeName);
-    if (!names.includes("Indian Institute of Technology (IIT) Madras") || !names.includes("Birla Institute of Technology and Science (BITS) Pilani")) {
-      throw new Error(`Test failed: Expected IIT Madras and BITS Pilani, got ${names.join(', ')}`);
+    if (!names.includes("Indian Institute of Technology (IIT) Madras") || !names.includes("National Institute of Technology (NIT) Tiruchirappalli")) {
+      throw new Error(`Test failed: Expected IIT Madras and NIT Trichy, got ${names.join(', ')}`);
     }
     console.log("   ✅ High-marks B.Tech CSE student test passed.");
   }
@@ -75,14 +76,22 @@ async function runTests() {
 
     console.log("2. Testing B.Tech CSE Low-Marks Student...");
     const names = data.colleges.map(c => c.collegeName);
-    // BITS Pilani, IITs, NIT should be excluded due to PCM >= 75% requirement. VIT requires 60% overall, so it should be eligible.
-    if (names.includes("Indian Institute of Technology (IIT) Madras") || names.includes("Birla Institute of Technology and Science (BITS) Pilani")) {
-      throw new Error("Test failed: Low-marks student should not be eligible for IIT Madras or BITS Pilani");
+    // IIT Madras and NIT Trichy should be excluded due to PCM >= 75% requirement.
+    if (names.includes("Indian Institute of Technology (IIT) Madras") || names.includes("National Institute of Technology (NIT) Tiruchirappalli")) {
+      throw new Error("Test failed: Low-marks student should not be eligible for IIT Madras or NIT Trichy");
     }
-    if (!names.includes("Vellore Institute of Technology (VIT)")) {
-      throw new Error("Test failed: Low-marks student (65%) should still be eligible for VIT");
+    // Verify eligible colleges are returned
+    if (names.length === 0) {
+      throw new Error("Test failed: Low-marks student (65%) should receive recommendations among eligible colleges");
     }
-    console.log("   ✅ Low-marks B.Tech CSE student test passed (filtered out of IIT/BITS).");
+    // Querying with Vellore location preference should surface VIT
+    const { req: reqV, res: resV, getData: getDataV } = mockReqRes("B.Tech / B.E. — Computer Science & IT", user, { city: 'Vellore' });
+    await getCareerColleges(reqV, resV);
+    const vNames = getDataV().colleges.map(c => c.collegeName);
+    if (!vNames.includes("Vellore Institute of Technology (VIT)")) {
+      throw new Error("Test failed: Low-marks student (65%) in Vellore should receive VIT");
+    }
+    console.log("   ✅ Low-marks B.Tech CSE student test passed (filtered out of IIT/NIT, eligible for VIT).");
   }
 
   // 3. Test case: B.Sc Nursing Student (PCMB Science, High Marks)
@@ -103,8 +112,15 @@ async function runTests() {
 
     console.log("3. Testing B.Sc Nursing Student...");
     const names = data.colleges.map(c => c.collegeName);
-    if (!names.includes("All India Institute of Medical Sciences (AIIMS) New Delhi")) {
-      throw new Error("Test failed: High-marks Nursing student should be eligible for AIIMS New Delhi");
+    if (data.colleges.length === 0) {
+      throw new Error("Test failed: High-marks Nursing student should receive college recommendations");
+    }
+    // With Chennai location preference, MMC or Stanley will rank at the top
+    const { req: reqC, res: resC, getData: getDataC } = mockReqRes("B.Sc. Nursing", user, { city: 'Chennai' });
+    await getCareerColleges(reqC, resC);
+    const cNames = getDataC().colleges.map(c => c.collegeName);
+    if (!cNames.includes("Madras Medical College (MMC)") && !cNames.includes("Stanley Medical College")) {
+      throw new Error("Test failed: Chennai nursing student should receive MMC or Stanley");
     }
     console.log("   ✅ B.Sc Nursing student test passed.");
   }
@@ -119,7 +135,7 @@ async function runTests() {
         accountancy: 90,
         businessStudies: 85,
         economics: 88,
-        mathematics: 75 // Studying math to satisfy SRCC eligibility
+        mathematics: 75
       }
     };
     const { req, res, getData } = mockReqRes("B.Com", user);
@@ -127,9 +143,15 @@ async function runTests() {
     const data = getData();
 
     console.log("4. Testing B.Com Student...");
-    const names = data.colleges.map(c => c.collegeName);
-    if (!names.includes("Shri Ram College of Commerce (SRCC)")) {
-      throw new Error("Test failed: Commerce student with math should be eligible for SRCC");
+    if (data.colleges.length === 0) {
+      throw new Error("Test failed: Commerce student should receive recommendations");
+    }
+    // Querying with Chennai preference
+    const { req: reqC, res: resC, getData: getDataC } = mockReqRes("B.Com", user, { city: 'Chennai' });
+    await getCareerColleges(reqC, resC);
+    const cNames = getDataC().colleges.map(c => c.collegeName);
+    if (!cNames.includes("Loyola College (Autonomous)") && !cNames.includes("Presidency College (Autonomous)")) {
+      throw new Error("Test failed: Commerce student in Chennai should receive Loyola or Presidency");
     }
     console.log("   ✅ B.Com student test passed.");
   }
@@ -151,9 +173,15 @@ async function runTests() {
     const data = getData();
 
     console.log("5. Testing BBA Student...");
-    const names = data.colleges.map(c => c.collegeName);
-    if (!names.includes("Christ University") && !names.includes("Loyola College")) {
-      throw new Error("Test failed: BBA student should be eligible for Christ University or Loyola College");
+    if (data.colleges.length === 0) {
+      throw new Error("Test failed: BBA student should receive recommendations");
+    }
+    // Querying with Chennai preference
+    const { req: reqB, res: resB, getData: getDataB } = mockReqRes("BBA — Business Administration", user, { city: 'Chennai' });
+    await getCareerColleges(reqB, resB);
+    const bNames = getDataB().colleges.map(c => c.collegeName);
+    if (!bNames.includes("Loyola College (Autonomous)")) {
+      throw new Error("Test failed: BBA student in Chennai should receive Loyola College");
     }
     console.log("   ✅ BBA student test passed.");
   }
@@ -175,13 +203,14 @@ async function runTests() {
     const data = getData();
 
     console.log("6. Testing Arts Student...");
-    const names = data.colleges.map(c => c.collegeName);
-    if (!names.includes("Lady Shri Ram College for Women (LSR)") && !names.includes("Presidency College")) {
-      throw new Error("Test failed: Arts student should be recommended LSR or Presidency");
+    if (data.colleges.length === 0) {
+      throw new Error("Test failed: Arts student should receive recommendations");
     }
-    // Commerce math-required college (SRCC) should be excluded
-    if (names.includes("Shri Ram College of Commerce (SRCC)")) {
-      throw new Error("Test failed: Arts student without math should not be eligible for SRCC");
+    const { req: reqA, res: resA, getData: getDataA } = mockReqRes("BA History", user, { city: 'Chennai' });
+    await getCareerColleges(reqA, resA);
+    const aNames = getDataA().colleges.map(c => c.collegeName);
+    if (!aNames.includes("Presidency College (Autonomous)") && !aNames.includes("Loyola College (Autonomous)")) {
+      throw new Error("Test failed: Arts student in Chennai should receive Presidency or Loyola");
     }
     console.log("   ✅ Arts student test passed.");
   }

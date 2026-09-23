@@ -7,6 +7,8 @@ const {
   updateProfile,
   getStudents,
   logout,
+  changePassword,
+  deleteAccount,
 } = require('../controllers/authController');
 const { protect, adminProtect } = require('../middleware/auth');
 
@@ -18,6 +20,9 @@ router.post('/login', login);
 // Protected routes
 router.get('/profile', protect, getProfile);
 router.put('/profile', protect, updateProfile);
+router.put('/change-password', protect, changePassword);
+router.delete('/delete-account', protect, deleteAccount);
+router.delete('/account', protect, deleteAccount);
 router.post('/logout', protect, logout);
 
 // Admin only routes

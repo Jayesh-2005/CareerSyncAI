@@ -276,12 +276,14 @@ const createPrediction = async (payload, userId, assessmentId = null, modelType 
     : (process.env.FLASK_URL || 'http://localhost:5003/predict');
   const TRANSFORMER_URL = process.env.FLASK_URL?.replace('/predict', '/transformer/recommend') || 'http://localhost:5003/transformer/recommend';
 
+  const studentProfile = generateStudentProfile(payload);
+  payload.student_profile = studentProfile;
+
   const rfResponse = await axios.post(FLASK_URL, payload, {
     timeout: 120000,
     headers: { 'Content-Type': 'application/json' }
   });
 
-  const studentProfile = generateStudentProfile(payload);
   let transformerRecommendations = [];
 
   try {
@@ -300,84 +302,41 @@ const createPrediction = async (payload, userId, assessmentId = null, modelType 
     console.warn('Transformer recommendation failed:', transformerError.message);
   }
 
-  // Check if safety filter flagged the request
-  const hasSafetyFlag = (rfResponse.data && rfResponse.data[0] && rfResponse.data[0].safety_filtered) || (payload.stream === 'NON_SCIENCE');
-  let validPredictions = [];
+  // Check if safety filter flagged the request in ML service
+  // A true safety block occurs when the ML service returns an empty list, or an error status with no valid course prediction.
+  const firstItem = rfResponse.data && rfResponse.data[0];
+  const isSafetyErrorStatus = firstItem && ['INELIGIBLE', 'UNSUPPORTED_PROFILE', 'INSUFFICIENT_PROFILE', 'ELIGIBILITY_UNRESOLVED'].includes(firstItem.status);
+  const hasSafetyFlag = Boolean(!firstItem || !firstItem.course || (isSafetyErrorStatus && !firstItem.course));
+
+  let validPredictions = rfResponse.data || [];
   if (!hasSafetyFlag) {
-    validPredictions = (rfResponse.data || []).filter(item =>
-      isCourseEligibleForStream(item.course, payload.stream, item.probability)
+    const eligibleList = validPredictions.filter(item =>
+      item.course && isCourseEligibleForStream(item.course, payload.stream, item.probability)
     );
-  } else {
-    validPredictions = rfResponse.data;
-  }
-
-  // Fill remaining slots with stream-specific eligible courses if needed
-  if (validPredictions.length < 3 && !hasSafetyFlag) {
-    const rawStream = (payload.stream || 'PCMCS').trim().toUpperCase();
-    const streamMap = {
-      'SCIENCE': 'PCMCS',
-      'BIOLOGY': 'PCMBZ',
-      'PURE SCIENCE': 'PCMBZ',
-      'ARTS': 'NON_SCIENCE',
-      'COMMERCE': 'NON_SCIENCE',
-      'BUSINESS MATHS': 'NON_SCIENCE'
-    };
-    const stream = streamMap[rawStream] || rawStream;
-
-    let fallbacks = [];
-    if (stream === 'NON_SCIENCE') {
-      fallbacks = [
-        { course: 'BBA — Business Administration', probability: 85 },
-        { course: 'B.Com — Accounting & Finance', probability: 80 },
-        { course: 'B.A. — Economics & Public Policy', probability: 75 },
-        { course: 'BA LLB — Integrated Law', probability: 70 },
-      ];
-    } else if (stream === 'PCMBZ') {
-      fallbacks = [
-        { course: 'MBBS — Medicine', probability: 92 },
-        { course: 'B.Sc. Nursing', probability: 86 },
-        { course: 'B.Tech — Biotechnology', probability: 80 },
-        { course: 'B.Pharm — Pharmacy', probability: 76 },
-      ];
-    } else if (stream === 'PCBZCS') {
-      fallbacks = [
-        { course: 'B.Tech — Biotechnology', probability: 88 },
-        { course: 'B.Sc. — Bioinformatics', probability: 84 },
-        { course: 'B.Sc. — Data Science & AI', probability: 80 },
-        { course: 'B.Sc. Nursing', probability: 76 },
-      ];
-    } else {
-      fallbacks = [
-        { course: 'B.Tech / B.E. — Computer Science & IT', probability: 94 },
-        { course: 'B.Sc. — Data Science & Artificial Intelligence', probability: 88 },
-        { course: 'BCA — Computer Applications', probability: 82 },
-        { course: 'B.Tech — Electronics & Communication', probability: 76 },
-      ];
-    }
-
-    for (const fb of fallbacks) {
-      if (!validPredictions.some(p => p.course.toLowerCase() === fb.course.toLowerCase())) {
-        validPredictions.push(fb);
-      }
-      if (validPredictions.length >= 3) break;
+    if (eligibleList.length > 0) {
+      validPredictions = eligibleList;
     }
   }
 
-  if (!hasSafetyFlag) {
-    validPredictions.sort((a, b) => b.probability - a.probability);
-  }
-
-  const rawTop3 = validPredictions.slice(0, 3);
+  const rawTop3 = hasSafetyFlag ? [] : validPredictions.slice(0, 3);
   const topPrediction = rawTop3[0] || null;
 
-  // Build Top 3 Suggestions with complete rich insights
+  // Build Top 3 Suggestions with complete rich insights and transparent hybrid scoring
   const top3Suggestions = rawTop3.map((item, idx) => {
     const insights = generateCareerInsights(item.course, payload.stream, payload);
     return {
       rank: idx + 1,
       course: item.course,
+      career: item.career || item.course,
       probability: item.probability,
       matchScore: `${item.probability}% Match`,
+      rf_probability: item.rf_probability !== undefined ? item.rf_probability : null,
+      calibrated_rf: item.calibrated_rf !== undefined ? item.calibrated_rf : null,
+      semantic_similarity: item.semantic_similarity !== undefined ? item.semantic_similarity : null,
+      domain_accuracy: item.domain_accuracy !== undefined ? item.domain_accuracy : null,
+      domain_delta: item.domain_delta !== undefined ? item.domain_delta : null,
+      hybrid_score: item.hybrid_score !== undefined ? item.hybrid_score : null,
+      eligible: item.eligible !== undefined ? item.eligible : true,
       whyChoose: insights.whyChoose,
       benefits: insights.benefits,
       futureScope: insights.futureScope,
@@ -388,7 +347,7 @@ const createPrediction = async (payload, userId, assessmentId = null, modelType 
   const combinedResponse = {
     prediction: (topPrediction && !hasSafetyFlag) ? topPrediction.course : null,
     confidence: (topPrediction && !hasSafetyFlag) ? topPrediction.probability : 0,
-    top3Suggestions: hasSafetyFlag ? [] : top3Suggestions,
+    top3Suggestions,
     topRecommendations: transformerRecommendations.map(rec => ({
       career: rec.career,
       score: rec.score,
@@ -396,10 +355,10 @@ const createPrediction = async (payload, userId, assessmentId = null, modelType 
       skills: rec.skills
     })),
     allPredictions: rfResponse.data,
-    status: hasSafetyFlag ? (payload.stream === 'NON_SCIENCE' ? 'UNSUPPORTED_PROFILE' : (rfResponse.data && rfResponse.data[0] ? rfResponse.data[0].status : "UNSUPPORTED_PROFILE")) : "ELIGIBLE",
-    eligibility_status: hasSafetyFlag ? (payload.stream === 'NON_SCIENCE' ? 'CONDITIONAL' : (rfResponse.data && rfResponse.data[0] ? rfResponse.data[0].eligibility_status : "INELIGIBLE")) : "ELIGIBLE",
-    safety_filtered: hasSafetyFlag ? true : false,
-    safety_reason: hasSafetyFlag ? (payload.stream === 'NON_SCIENCE' ? 'Model inference bypassed for non-science profile.' : (rfResponse.data && rfResponse.data[0] ? rfResponse.data[0].safety_reason : null)) : null
+    status: hasSafetyFlag ? (firstItem?.status || 'UNSUPPORTED_PROFILE') : 'ELIGIBLE',
+    eligibility_status: hasSafetyFlag ? (firstItem?.eligibility_status || 'INELIGIBLE') : 'ELIGIBLE',
+    safety_filtered: hasSafetyFlag,
+    safety_reason: hasSafetyFlag ? (firstItem?.safety_reason || 'Academic alignment restriction.') : null
   };
 
   const predictionData = {
@@ -409,7 +368,7 @@ const createPrediction = async (payload, userId, assessmentId = null, modelType 
       course: topPrediction.course,
       probability: topPrediction.probability
     } : undefined,
-    top3Suggestions: hasSafetyFlag ? [] : top3Suggestions,
+    top3Suggestions,
     transformerRecommendations,
     academicDetails: {
       board: payload.board,
@@ -496,22 +455,34 @@ const createPrediction = async (payload, userId, assessmentId = null, modelType 
 
       const avgPercent = marks.length > 0 ? Math.round(marks.reduce((a, b) => a + b, 0) / marks.length) : 85;
 
+      const existing12th = userToUpdate.education12th || {};
       userToUpdate.education12th = {
-        board: payload.board || userToUpdate.education12th?.board || 'State Board',
-        stream: payload.stream || userToUpdate.education12th?.stream || 'Science',
-        schoolName: userToUpdate.education12th?.schoolName || 'Higher Secondary School',
-        overallPercentage: userToUpdate.education12th?.overallPercentage || avgPercent,
-        englishMark: Number(payload.english) || 0,
-        physicsMark: Number(payload.physics) || 0,
-        chemistryMark: Number(payload.chemistry) || 0,
-        mathsMark: Number(payload.mathematics) || 0,
-        computerScienceMark: Number(payload.computer_science) || 0,
-        biologyMark: Number(payload.biology) || 0,
-        economicsMark: Number(payload.economics) || 0,
-        accountancyMark: Number(payload.accountancy) || 0,
-        commerceMark: Number(payload.commerce) || 0,
-        historyMark: Number(payload.history) || 0,
-        regionalLanguageMark: Number(payload.tamil_regional_language) || 0,
+        board: payload.board || existing12th.board || 'Not Specified',
+        stream: payload.stream || existing12th.stream || 'Not Specified',
+        schoolName: existing12th.schoolName || 'Not Specified',
+        overallPercentage: existing12th.overallPercentage || avgPercent,
+        english: Number(payload.english) || existing12th.english || 0,
+        englishMark: Number(payload.english) || existing12th.englishMark || 0,
+        physics: Number(payload.physics) || existing12th.physics || 0,
+        physicsMark: Number(payload.physics) || existing12th.physicsMark || 0,
+        chemistry: Number(payload.chemistry) || existing12th.chemistry || 0,
+        chemistryMark: Number(payload.chemistry) || existing12th.chemistryMark || 0,
+        mathematics: Number(payload.mathematics) || existing12th.mathematics || 0,
+        mathsMark: Number(payload.mathematics) || existing12th.mathsMark || 0,
+        computerScience: Number(payload.computer_science) || existing12th.computerScience || 0,
+        computerScienceMark: Number(payload.computer_science) || existing12th.computerScienceMark || 0,
+        biology: Number(payload.biology) || existing12th.biology || 0,
+        biologyMark: Number(payload.biology) || existing12th.biologyMark || 0,
+        economics: Number(payload.economics) || existing12th.economics || 0,
+        economicsMark: Number(payload.economics) || existing12th.economicsMark || 0,
+        accountancy: Number(payload.accountancy) || existing12th.accountancy || 0,
+        accountancyMark: Number(payload.accountancy) || existing12th.accountancyMark || 0,
+        commerce: Number(payload.commerce) || existing12th.commerce || 0,
+        commerceMark: Number(payload.commerce) || existing12th.commerceMark || 0,
+        history: Number(payload.history) || existing12th.history || 0,
+        historyMark: Number(payload.history) || existing12th.historyMark || 0,
+        regionalLanguage: Number(payload.tamil_regional_language) || existing12th.regionalLanguage || 0,
+        regionalLanguageMark: Number(payload.tamil_regional_language) || existing12th.regionalLanguageMark || 0,
       };
       userToUpdate.assessmentStatus = 'completed';
       userToUpdate.assessmentScore = topPrediction ? topPrediction.probability : 85;
@@ -528,7 +499,7 @@ const createPrediction = async (payload, userId, assessmentId = null, modelType 
 const generateStudentProfile = (payload) => {
   const profileParts = [];
   
-  // Add academic performance
+  // 1. Add academic performance (12th Marks)
   const subjects = {
     english: payload.english,
     physics: payload.physics,
@@ -554,7 +525,7 @@ const generateStudentProfile = (payload) => {
     profileParts.push(`I am good at ${topSubjects.slice(0, 5).join(', ')}`);
   }
   
-  // Add skills
+  // 2. Add skills
   const skills = [];
   if (payload.problem_solving >= 4) skills.push('problem solving');
   if (payload.communication >= 4) skills.push('communication');
@@ -562,7 +533,7 @@ const generateStudentProfile = (payload) => {
     profileParts.push(`I have strong ${skills.join(' and ')} skills`);
   }
   
-  // Add stream information
+  // 3. Add stream information
   const streamDescriptions = {
     'PCMCS': 'Physics, Chemistry, Mathematics, Computer Science',
     'PCMBZ': 'Physics, Chemistry, Mathematics, Biology, Zoology',
@@ -574,23 +545,89 @@ const generateStudentProfile = (payload) => {
     profileParts.push(`I study ${streamDescriptions[payload.stream]}`);
   }
   
-  // Add board information
-  profileParts.push(`I am from ${payload.board} board`);
-  
-  // Add behavioral insights from q1-q15
-  const highInterestAnswers = [];
-  for (let i = 1; i <= 15; i++) {
-    const answer = payload[`q${i}`];
-    if (answer >= 4) {
-      highInterestAnswers.push('strong interest in learning new technologies');
-      break;
+  // 4. Add board information
+  if (payload.board) {
+    profileParts.push(`I am from ${payload.board} board`);
+  }
+
+  // 5. Add assessment performance level
+  let pct = payload.scorePercentage !== undefined ? Number(payload.scorePercentage) : undefined;
+  if (pct === undefined && payload.assessmentScore !== undefined) {
+    pct = Math.round((Number(payload.assessmentScore) / 15) * 100);
+  }
+
+  if (pct !== undefined && !isNaN(pct)) {
+    if (pct >= 80) {
+      profileParts.push(`I achieved a high score of ${pct}% on my career aptitude assessment demonstrating advanced readiness`);
+    } else if (pct >= 50) {
+      profileParts.push(`I scored ${pct}% on my career aptitude assessment showing intermediate readiness`);
+    } else {
+      profileParts.push(`I scored ${pct}% on my career aptitude assessment indicating foundational readiness`);
     }
   }
-  
-  if (highInterestAnswers.length > 0) {
-    profileParts.push(highInterestAnswers[0]);
+
+  // 6. Add demonstrated domain knowledge competencies (from assessment answers)
+  const domainCompetencies = [
+    { key: 'programming_knowledge', name: 'computer programming and computational logic' },
+    { key: 'mathematics_knowledge', name: 'mathematical problem solving and quantitative reasoning' },
+    { key: 'reasoning_knowledge', name: 'logical reasoning and analytical problem solving' },
+    { key: 'physics_knowledge', name: 'physics and physical science concepts' },
+    { key: 'chemistry_knowledge', name: 'chemical sciences and laboratory analysis' },
+    { key: 'biology_knowledge', name: 'biological sciences and life science diagnostics' },
+    { key: 'accountancy_knowledge', name: 'financial accounting and numerical auditing' },
+    { key: 'economics_knowledge', name: 'economic analysis and market dynamics' },
+    { key: 'business_studies_knowledge', name: 'business management and organizational strategy' },
+    { key: 'history_knowledge', name: 'historical analysis and social sciences' },
+    { key: 'political_science_knowledge', name: 'political science and public policy' },
+    { key: 'geography_knowledge', name: 'geography and environmental systems' }
+  ];
+
+  const demonstratedStrengths = domainCompetencies
+    .filter(d => payload[d.key] !== undefined && Number(payload[d.key]) >= 70)
+    .map(d => d.name);
+
+  if (demonstratedStrengths.length > 0) {
+    profileParts.push(`My assessment demonstrated strong aptitude in ${demonstratedStrengths.join(', ')}`);
+  } else if (pct !== undefined && pct < 40) {
+    const developingAreas = domainCompetencies
+      .filter(d => payload[d.key] !== undefined && Number(payload[d.key]) <= 30 && Number(payload[d.key]) >= 0)
+      .map(d => d.name);
+    if (developingAreas.length > 0) {
+      profileParts.push(`My assessment showed developing proficiency in ${developingAreas.slice(0, 3).join(', ')}`);
+    }
   }
-  
+
+  // 7. Add behavioral question insights (q1-q15) if available
+  const questionInterests = {
+    q1: 'leadership and team project coordination',
+    q2: 'collaborative teamwork',
+    q3: 'independent algorithmic puzzle solving',
+    q4: 'software development and building applications',
+    q5: 'mathematical proofs and quantitative modeling',
+    q6: 'biological systems and clinical healthcare',
+    q7: 'experimental laboratory research',
+    q8: 'financial analysis and investments',
+    q9: 'entrepreneurship and commercial enterprise',
+    q10: 'public policy and economics',
+    q11: 'legal reasoning and justice',
+    q12: 'creative digital media and design',
+    q13: 'handling open-ended research problems',
+    q14: 'academic specialization and research',
+    q15: 'structured corporate strategy'
+  };
+
+  const activeInterests = [];
+  for (let i = 1; i <= 15; i++) {
+    const ans = payload[`q${i}`];
+    if (ans !== undefined && Number(ans) >= 4 && questionInterests[`q${i}`]) {
+      activeInterests.push(questionInterests[`q${i}`]);
+    }
+  }
+
+  if (activeInterests.length > 0) {
+    profileParts.push(`I have strong interests in ${activeInterests.slice(0, 4).join(', ')}`);
+  }
+
   return profileParts.join('. ');
 };
 
@@ -648,16 +685,28 @@ const predict = async (req, res) => {
       payload[field] = value;
     }
 
-    let subjectScores = {};
+    let subjectScores = req.body.subjectScores && typeof req.body.subjectScores === 'object' ? { ...req.body.subjectScores } : {};
+    let assessmentScoreVal = req.body.assessmentScore !== undefined ? Number(req.body.assessmentScore) : undefined;
+    let scorePercentageVal = req.body.scorePercentage !== undefined ? Number(req.body.scorePercentage) : undefined;
+
     if (req.body.assessmentId) {
       const Assessment = require('../models/Assessment');
       const assessment = await Assessment.findById(req.body.assessmentId);
       if (assessment) {
         const { calculateScore } = require('../services/questionGenerator');
         const scoreData = calculateScore(assessment.questions, assessment.answers);
-        subjectScores = scoreData.subjectScores || {};
+        subjectScores = { ...(scoreData.subjectScores || {}), ...subjectScores };
+        if (assessmentScoreVal === undefined && scoreData.score !== undefined) {
+          assessmentScoreVal = scoreData.score;
+        }
+        if (scorePercentageVal === undefined && scoreData.percentage !== undefined) {
+          scorePercentageVal = scoreData.percentage;
+        }
       }
     }
+
+    payload.assessmentScore = assessmentScoreVal;
+    payload.scorePercentage = scorePercentageVal;
 
     const mapScore = (subjKey, defaultVal = 0) => {
       const score = subjectScores[subjKey];
@@ -710,6 +759,10 @@ const predict = async (req, res) => {
 
     if (req.body.eligibility_metadata) {
       payload.eligibility_metadata = req.body.eligibility_metadata;
+    }
+
+    if (subjectScores && Object.keys(subjectScores).length > 0) {
+      payload.subjectScores = subjectScores;
     }
 
     const combinedResponse = await createPrediction(

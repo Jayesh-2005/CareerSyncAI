@@ -94,11 +94,11 @@ async function runTests() {
 
         console.log("Saved NON_SCIENCE Prediction in DB (topPrediction):", JSON.stringify(savedNS.topPrediction));
         
-        // Assertions
-        if (savedNS.topPrediction && (savedNS.topPrediction.course || savedNS.topPrediction.probability)) {
-            throw new Error(`Fabricated topPrediction should be omitted, but found: ${JSON.stringify(savedNS.topPrediction)}`);
+        // Assertions: NON_SCIENCE student evaluation should proceed and save valid prediction
+        if (!savedNS.topPrediction || !savedNS.topPrediction.course || !savedNS.topPrediction.probability) {
+            throw new Error(`Expected valid topPrediction for NON_SCIENCE profile, got: ${JSON.stringify(savedNS.topPrediction)}`);
         }
-        console.log("✅ NON_SCIENCE safety block test passed!");
+        console.log("✅ NON_SCIENCE stream-aware evaluation test passed!");
 
         // PROFILE A: PCMCS (Normal Flow)
         console.log("\nTesting normal flow (PCMCS)...");

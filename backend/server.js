@@ -10,6 +10,8 @@ const careerRoutes = require('./routes/careerRoutes');
 const mlRoutes = require('./routes/mlRoutes');
 const studentRoutes = require('./routes/studentRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
+const publicRoutes = require('./routes/publicRoutes');
+const feedbackRoutes = require('./routes/feedbackRoutes');
 const errorHandler = require('./middleware/errorHandler');
 
 const seedAdmin = require('./seeds/seedAdmin');
@@ -47,6 +49,8 @@ app.use('/api/careers', careerRoutes);
 app.use('/api/ml', mlRoutes);
 app.use('/api/student', studentRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/public', publicRoutes);
+app.use('/api/feedback', feedbackRoutes);
 
 // Error handling middleware
 app.use(errorHandler);

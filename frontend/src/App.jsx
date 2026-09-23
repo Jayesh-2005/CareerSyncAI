@@ -14,6 +14,8 @@ import Roadmap from './pages/Roadmap'
 import Profile from './pages/Profile'
 import Contact from './pages/Contact'
 import Settings from './pages/Settings'
+import Feedback from './pages/Feedback'
+import Colleges from './pages/Colleges'
 import NotFound from './pages/NotFound'
 import ProtectedRoute from './components/Common/ProtectedRoute'
 import { AppProvider } from './context/AppContext'
@@ -40,8 +42,10 @@ function App() {
             <Route path="/assessment" element={<Assessment />} />
             <Route path="/career-result" element={<CareerResult />} />
             <Route path="/roadmap" element={<Roadmap />} />
+            <Route path="/colleges" element={<Colleges />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/settings" element={<Settings />} />
+            <Route path="/feedback" element={<Feedback />} />
             <Route path="/saved-careers" element={<Dashboard />} />
           </Route>
 
