@@ -7,13 +7,9 @@ import {
   FiClock,
   FiRotateCcw,
   FiAward,
-  FiZap,
   FiHeart,
   FiEdit3,
-  FiCheckCircle,
-  FiExternalLink,
-  FiUser,
-  FiBarChart2
+  FiExternalLink
 } from 'react-icons/fi'
 import { useDashboard } from '../hooks/useDashboard'
 import LoadingSpinner from '../components/UI/LoadingSpinner'

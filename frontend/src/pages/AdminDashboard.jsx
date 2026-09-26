@@ -7,11 +7,9 @@ import {
   FiSearch,
   FiRefreshCw,
   FiShield,
-  FiTrendingUp,
   FiMessageSquare,
   FiStar,
-  FiCheck,
-  FiFilter
+  FiCheck
 } from 'react-icons/fi'
 import Card from '../components/UI/Card'
 import Toast from '../components/UI/Toast'

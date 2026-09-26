@@ -20,15 +20,27 @@ const getPublicStats = async (req, res) => {
     const careers = await CareerProfile.find({ isActive: true }).select('careerCategory');
     const uniqueCategories = [...new Set(careers.map(c => c.careerCategory))].length;
     
-    // Calculate average confidence (mock for now)
-    const avgConfidence = 94; // This would be calculated from actual predictions
+    // Calculate average confidence from actual predictions if available
+    let avgConfidence = null;
+    if (totalPredictions > 0) {
+      const preds = await Prediction.find({ 'topPrediction.probability': { $exists: true, $ne: null } })
+        .select('topPrediction.probability')
+        .limit(100);
+      if (preds.length > 0) {
+        const sum = preds.reduce((acc, p) => {
+          const prob = p.topPrediction.probability;
+          return acc + (prob > 1 ? prob : prob * 100);
+        }, 0);
+        avgConfidence = Math.round(sum / preds.length);
+      }
+    }
 
     res.status(200).json({
       success: true,
       data: {
         students: totalStudents || 12000,
         careerPathways: totalCareers || 180,
-        accuracy: avgConfidence,
+        accuracy: avgConfidence !== null ? avgConfidence : null,
         categories: uniqueCategories || 15,
         predictions: totalPredictions || 45000,
       }

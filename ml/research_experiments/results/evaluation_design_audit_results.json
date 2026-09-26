@@ -1,0 +1,440 @@
+{
+  "experiment_name": "stage_6_research_evaluation_design_audit",
+  "dataset_capabilities": {
+    "total_raw_rows": 6000,
+    "total_clean_unique_profiles": 2000,
+    "columns_present": [
+      "id",
+      "first_name",
+      "last_name",
+      "email",
+      "gender",
+      "part_time_job",
+      "absence_days",
+      "extracurricular_activities",
+      "weekly_self_study_hours",
+      "career_aspiration",
+      "math_score",
+      "history_score",
+      "physics_score",
+      "chemistry_score",
+      "biology_score",
+      "english_score",
+      "geography_score"
+    ],
+    "academic_features_present": [
+      "math_score",
+      "history_score",
+      "physics_score",
+      "chemistry_score",
+      "biology_score",
+      "english_score",
+      "geography_score"
+    ],
+    "non_academic_attributes_present": [
+      "gender",
+      "part_time_job",
+      "absence_days",
+      "extracurricular_activities",
+      "weekly_self_study_hours"
+    ],
+    "vocational_attributes_absent": {
+      "explicit_interests": false,
+      "career_preferences": false,
+      "hobbies": false,
+      "qualitative_goals": false,
+      "secondary_aspirations": false,
+      "psychometric_responses": false,
+      "personality_traits": false,
+      "free_text_statements": false,
+      "preferred_subjects": false,
+      "career_choice_rationale": false,
+      "human_relevance_judgments": false,
+      "multiple_acceptable_careers": false,
+      "curriculum_stream_annotation": false,
+      "commercial_arts_subjects": false
+    }
+  },
+  "evaluation_targets": {
+    "target_A_career_aspiration_prediction": {
+      "description": "Supervised multiclass classification of the single categorical label 'career_aspiration' using 7 academic subject marks.",
+      "dataset_support": "Fully Supported",
+      "empirical_evidence": {
+        "clean_rf_top_1_accuracy": 0.365,
+        "clean_rf_top_3_accuracy": 0.6175,
+        "clean_rf_top_5_accuracy": 0.7375,
+        "clean_rf_mrr": 0.5306,
+        "random_chance_baseline": 0.0588
+      },
+      "evaluation_validity": "Scientifically valid as an empirical classification benchmark on unseen unique student profiles.",
+      "limitation": "Measures pattern recognition between marks and a static label; does not evaluate career satisfaction, vocational fit, or real-world outcome."
+    },
+    "target_B_career_recommendation": {
+      "description": "Generating a ranked recommendation list of careers reflecting a student's aptitude, interests, and potential.",
+      "dataset_support": "Insufficiently Supported by Dataset",
+      "audit_findings": "The dataset contains strictly 0 qualitative interest fields, 0 personality indicators, 0 preference rankings, and only 1 target string per student. Evaluating a recommendation list against a single ground-truth label unfairly treats any alternative recommendation as a 0-score failure, even when closely aligned (e.g. recommending Game Developer to an aspiring Software Engineer).",
+      "evaluation_validity": "Cannot be rigorously evaluated as a personalized recommendation system without multi-label or relevance-graded preference data.",
+      "limitation": "Claims of 'optimal career recommendation' or 'best career fit' cannot be substantiated from this dataset alone."
+    },
+    "target_C_eligibility_aware_recommendation": {
+      "description": "Applying deterministic curriculum and regulatory admission constraints to filter recommendations.",
+      "dataset_support": "Partially Supported through Synthetic Simulation",
+      "audit_findings": "The dataset contains no 'stream' column. In Stage 5, all 400 holdout students were assigned stream='PCMBZ' because all science scores are non-zero. Under this simulated stream, only 5 of 17 careers can ever pass. Commerce and Arts careers are rejected due to stream mismatch or missing subjects (Accountancy). 7 occupations have no degree definition in the policy.",
+      "evaluation_validity": "Evaluates the behavior of the safety filter on simulated profiles, but cannot evaluate actual student admission eligibility.",
+      "limitation": "Observed 44.75% eligibility rate is a product of cross-stream simulation assumptions, not true student ineligibility."
+    }
+  },
+  "career_label_mapping": {
+    "total_careers": 17,
+    "status_summary": {
+      "SUPPORTED": 0,
+      "PARTIALLY_SUPPORTED": 5,
+      "NOT_SUPPORTED_FOR_EVALUATION": 12
+    },
+    "mapping_details": [
+      {
+        "career_label": "Software Engineer",
+        "mapped_course": "B.Tech / B.E. \u2014 Computer Science & IT",
+        "exact_policy_definition": true,
+        "is_approximate_mapping": true,
+        "is_occupation_rather_than_degree": true,
+        "requires_inferred_stream": true,
+        "can_be_evaluated_fairly": true,
+        "evaluation_support_status": "PARTIALLY_SUPPORTED",
+        "rationale": "Mapped to B.Tech CS in policy. Requires assuming PCMCS/PCMBZ stream. Occupation represents a role, degree is an academic credential."
+      },
+      {
+        "career_label": "Game Developer",
+        "mapped_course": "B.Tech / B.E. \u2014 Computer Science & IT",
+        "exact_policy_definition": true,
+        "is_approximate_mapping": true,
+        "is_occupation_rather_than_degree": true,
+        "requires_inferred_stream": true,
+        "can_be_evaluated_fairly": true,
+        "evaluation_support_status": "PARTIALLY_SUPPORTED",
+        "rationale": "Shares B.Tech CS mapping. Requires inferred science stream. Distinct occupation mapped to generic degree."
+      },
+      {
+        "career_label": "Doctor",
+        "mapped_course": "MBBS \u2014 Medicine",
+        "exact_policy_definition": true,
+        "is_approximate_mapping": false,
+        "is_occupation_rather_than_degree": true,
+        "requires_inferred_stream": true,
+        "can_be_evaluated_fairly": true,
+        "evaluation_support_status": "PARTIALLY_SUPPORTED",
+        "rationale": "Direct prerequisite degree (MBBS). Requires PCMBZ/PCBZCS stream. Rigorous policy definition exists."
+      },
+      {
+        "career_label": "Business Owner",
+        "mapped_course": "BBA \u2014 Business Administration",
+        "exact_policy_definition": true,
+        "is_approximate_mapping": true,
+        "is_occupation_rather_than_degree": true,
+        "requires_inferred_stream": false,
+        "can_be_evaluated_fairly": true,
+        "evaluation_support_status": "PARTIALLY_SUPPORTED",
+        "rationale": "BBA is open to all streams. However, entrepreneurship does not strictly require a BBA degree; heuristic mapping."
+      },
+      {
+        "career_label": "Real Estate Developer",
+        "mapped_course": "BBA \u2014 Business Administration",
+        "exact_policy_definition": true,
+        "is_approximate_mapping": true,
+        "is_occupation_rather_than_degree": true,
+        "requires_inferred_stream": false,
+        "can_be_evaluated_fairly": true,
+        "evaluation_support_status": "PARTIALLY_SUPPORTED",
+        "rationale": "Shares BBA mapping (open to all streams). Real estate development involves civil engineering, finance, or business."
+      },
+      {
+        "career_label": "Accountant",
+        "mapped_course": "B.Com",
+        "exact_policy_definition": true,
+        "is_approximate_mapping": true,
+        "is_occupation_rather_than_degree": true,
+        "requires_inferred_stream": true,
+        "can_be_evaluated_fairly": false,
+        "evaluation_support_status": "NOT_SUPPORTED_FOR_EVALUATION",
+        "rationale": "Requires NON_SCIENCE stream and Accountancy mark. Dataset has no Accountancy mark and simulation sets PCMBZ, causing systematic failure."
+      },
+      {
+        "career_label": "Banker",
+        "mapped_course": "Banking / Finance",
+        "exact_policy_definition": true,
+        "is_approximate_mapping": true,
+        "is_occupation_rather_than_degree": true,
+        "requires_inferred_stream": true,
+        "can_be_evaluated_fairly": false,
+        "evaluation_support_status": "NOT_SUPPORTED_FOR_EVALUATION",
+        "rationale": "Requires NON_SCIENCE stream and Economics mark. Systematically rejected under simulated PCMBZ science stream."
+      },
+      {
+        "career_label": "Stock Investor",
+        "mapped_course": "Banking / Finance",
+        "exact_policy_definition": true,
+        "is_approximate_mapping": true,
+        "is_occupation_rather_than_degree": true,
+        "requires_inferred_stream": true,
+        "can_be_evaluated_fairly": false,
+        "evaluation_support_status": "NOT_SUPPORTED_FOR_EVALUATION",
+        "rationale": "Shares Banking/Finance mapping. Investor is a market role, not a formal degree pathway; rejected under simulated science stream."
+      },
+      {
+        "career_label": "Government Officer",
+        "mapped_course": "BA Political Science",
+        "exact_policy_definition": true,
+        "is_approximate_mapping": true,
+        "is_occupation_rather_than_degree": true,
+        "requires_inferred_stream": true,
+        "can_be_evaluated_fairly": false,
+        "evaluation_support_status": "NOT_SUPPORTED_FOR_EVALUATION",
+        "rationale": "Requires NON_SCIENCE stream. In reality, civil service exams accept any bachelor degree (B.Tech, MBBS, B.Com, BA). Rejected under PCMBZ."
+      },
+      {
+        "career_label": "Writer",
+        "mapped_course": "BA English",
+        "exact_policy_definition": true,
+        "is_approximate_mapping": true,
+        "is_occupation_rather_than_degree": true,
+        "requires_inferred_stream": true,
+        "can_be_evaluated_fairly": false,
+        "evaluation_support_status": "NOT_SUPPORTED_FOR_EVALUATION",
+        "rationale": "Requires NON_SCIENCE stream. Professional writing does not require a formal BA English degree; rejected under PCMBZ."
+      },
+      {
+        "career_label": "Lawyer",
+        "mapped_course": "BA LLB \u2014 Integrated Law",
+        "exact_policy_definition": false,
+        "is_approximate_mapping": false,
+        "is_occupation_rather_than_degree": true,
+        "requires_inferred_stream": false,
+        "can_be_evaluated_fairly": false,
+        "evaluation_support_status": "NOT_SUPPORTED_FOR_EVALUATION",
+        "rationale": "Mapped course BA LLB is absent from eligibility_safety.py; always rejected as UNKNOWN_COURSE."
+      },
+      {
+        "career_label": "Artist",
+        "mapped_course": "None (Resolves to Artist)",
+        "exact_policy_definition": false,
+        "is_approximate_mapping": false,
+        "is_occupation_rather_than_degree": true,
+        "requires_inferred_stream": false,
+        "can_be_evaluated_fairly": false,
+        "evaluation_support_status": "NOT_SUPPORTED_FOR_EVALUATION",
+        "rationale": "Empty compatibility mapping; resolves to career name; absent from policy (UNKNOWN_COURSE)."
+      },
+      {
+        "career_label": "Construction Engineer",
+        "mapped_course": "None (Resolves to Construction Engineer)",
+        "exact_policy_definition": false,
+        "is_approximate_mapping": false,
+        "is_occupation_rather_than_degree": true,
+        "requires_inferred_stream": false,
+        "can_be_evaluated_fairly": false,
+        "evaluation_support_status": "NOT_SUPPORTED_FOR_EVALUATION",
+        "rationale": "Empty compatibility mapping; absent from policy (UNKNOWN_COURSE)."
+      },
+      {
+        "career_label": "Designer",
+        "mapped_course": "None (Resolves to Designer)",
+        "exact_policy_definition": false,
+        "is_approximate_mapping": false,
+        "is_occupation_rather_than_degree": true,
+        "requires_inferred_stream": false,
+        "can_be_evaluated_fairly": false,
+        "evaluation_support_status": "NOT_SUPPORTED_FOR_EVALUATION",
+        "rationale": "Empty compatibility mapping; absent from policy (UNKNOWN_COURSE)."
+      },
+      {
+        "career_label": "Scientist",
+        "mapped_course": "None (Resolves to Scientist)",
+        "exact_policy_definition": false,
+        "is_approximate_mapping": false,
+        "is_occupation_rather_than_degree": true,
+        "requires_inferred_stream": false,
+        "can_be_evaluated_fairly": false,
+        "evaluation_support_status": "NOT_SUPPORTED_FOR_EVALUATION",
+        "rationale": "Empty compatibility mapping; absent from policy (UNKNOWN_COURSE)."
+      },
+      {
+        "career_label": "Social Network Studies",
+        "mapped_course": "None (Resolves to Social Network Studies)",
+        "exact_policy_definition": false,
+        "is_approximate_mapping": false,
+        "is_occupation_rather_than_degree": true,
+        "requires_inferred_stream": false,
+        "can_be_evaluated_fairly": false,
+        "evaluation_support_status": "NOT_SUPPORTED_FOR_EVALUATION",
+        "rationale": "Empty compatibility mapping; absent from policy (UNKNOWN_COURSE)."
+      },
+      {
+        "career_label": "Teacher",
+        "mapped_course": "None (Resolves to Teacher)",
+        "exact_policy_definition": false,
+        "is_approximate_mapping": false,
+        "is_occupation_rather_than_degree": true,
+        "requires_inferred_stream": false,
+        "can_be_evaluated_fairly": false,
+        "evaluation_support_status": "NOT_SUPPORTED_FOR_EVALUATION",
+        "rationale": "Empty compatibility mapping; absent from policy (UNKNOWN_COURSE)."
+      }
+    ]
+  },
+  "stream_audit": {
+    "raw_dataset_contains_stream_column": false,
+    "explicit_curriculum_information_present": false,
+    "proof_of_pcmbz_from_positive_scores": false,
+    "status_of_pcmbz_stream_variable": "UNOBSERVED_RESEARCH_SIMULATION_ASSUMPTION",
+    "production_application_stream_source": "User-selected at registration/runtime via profile modal (PCMCS, PCMBZ, PCBZCS, NON_SCIENCE).",
+    "research_simulation_divergence": "The research simulation classified all 400 holdout profiles as 'PCMBZ' based solely on non-zero marks in Physics, Chemistry, Math, and Biology. This introduced an unobserved simulated variable that does not exist in the raw CSV, forcing non-science aspirants into a science stream.",
+    "scientific_implication": "The stream variable used in research evaluation must be explicitly documented as a synthetic simulation assumption, not an observed student characteristic."
+  },
+  "ground_truth_audit": {
+    "label_name": "career_aspiration",
+    "cardinality": 17,
+    "documented_nature": "Self-reported occupational aspiration string or synthetic benchmark label.",
+    "semantic_type": "Occupational Title (Broad Career Role)",
+    "is_academic_course": false,
+    "is_multi_label_preference": false,
+    "is_validated_decision": false,
+    "justified_claims": [
+      "Predictive classification accuracy of a student's stated career aspiration string from secondary school academic marks.",
+      "Evaluating tree-based vs embedding-based representations for classifying stated occupational labels."
+    ],
+    "unjustified_claims": [
+      "Proving the system recommends the 'best' or 'optimal' career for the student.",
+      "Proving that unpredicted careers are unsuitable for the student.",
+      "Equating top-1 match with recommendation success in a vocational advisory sense."
+    ]
+  },
+  "metric_audit": {
+    "Top-1 Accuracy": {
+      "single_label_aspiration_classification": "Appropriate (standard multiclass metric)",
+      "career_recommendation": "Limited (ignores viable alternative careers; treats ranking 2nd as 0% success)",
+      "eligibility_aware_recommendation": "Severely distorted when ground truth aspiration is ineligible"
+    },
+    "Top-3 / Top-5 Accuracy": {
+      "single_label_aspiration_classification": "Appropriate (standard top-k retrieval evaluation)",
+      "career_recommendation": "Appropriate proxy for list retrieval, but constrained by single-label target",
+      "eligibility_aware_recommendation": "Misleading (collapses to eligible count when candidate pool size <= 5)"
+    },
+    "MRR (Mean Reciprocal Rank)": {
+      "single_label_aspiration_classification": "Appropriate (evaluates rank placement of stated target)",
+      "career_recommendation": "Moderately appropriate (penalizes good alternative suggestions ahead of stated target)",
+      "eligibility_aware_recommendation": "Distorted by deterministic candidate filtering"
+    },
+    "Macro Precision / Recall / F1": {
+      "single_label_aspiration_classification": "Highly Appropriate (balances performance across imbalanced classes)",
+      "career_recommendation": "Not standard for recommendation lists",
+      "eligibility_aware_recommendation": "Heavily biased by systematic 0% eligibility on unrepresented tracks"
+    },
+    "Weighted Precision / Recall / F1": {
+      "single_label_aspiration_classification": "Appropriate (frequency-weighted classification summary)",
+      "career_recommendation": "Not standard for recommendation lists",
+      "eligibility_aware_recommendation": "Distorted"
+    }
+  },
+  "misleading_metrics": [
+    {
+      "metric_name": "Pre-Stage 2 Leaked Top-1 Accuracy (~97\u201398%)",
+      "reported_value": "97.80% (RF) / 93.44% (Hybrid)",
+      "validity_status": "INVALID (Data Leakage)",
+      "cause": "Dataset record duplication (2,000 profiles repeated 3 times across naive random split). Identical profiles appeared in train and test sets.",
+      "scientific_standing": "Must not be cited as generalization accuracy."
+    },
+    {
+      "metric_name": "Post-Filter Top-5 Accuracy (44.75%)",
+      "reported_value": "0.4475 (identical across RF, Semantic, and Hybrid)",
+      "validity_status": "MISLEADING IF PRESENTED AS MODEL QUALITY",
+      "cause": "Mathematical artifact of the eligibility filter under simulated PCMBZ stream. Exactly 5 careers pass filter. For any profile, eligible_ranked has length <= 5. Eligible aspirants (179 students = 44.75%) always hit top-5; ineligible aspirants (221 students) never hit top-5. The metric reflects the 44.75% eligible cohort size, not the predictive skill of the models.",
+      "scientific_standing": "Must be reported as a structural ceiling of the filter setup, not model accuracy."
+    },
+    {
+      "metric_name": "Existing Hybrid Top-1 (21.00%) vs Pure RF (36.50%)",
+      "reported_value": "21.00% vs 36.50%",
+      "validity_status": "VALID EMPIRICAL CLASSIFICATION METRIC",
+      "cause": "Demonstrates that blending diffuse semantic similarity (2.0% accuracy) at 30% weight acts as noise injection into the supervised tree classifier.",
+      "scientific_standing": "Legitimate negative empirical finding; must be framed as classification degradation."
+    },
+    {
+      "metric_name": "Complementary Hybrid Top-1 (16.00%)",
+      "reported_value": "16.00%",
+      "validity_status": "VALID EMPIRICAL CLASSIFICATION METRIC",
+      "cause": "Confirms that general operational study habits are insufficient to provide discriminative career signals.",
+      "scientific_standing": "Legitimate negative empirical finding."
+    }
+  ],
+  "defensible_research_questions": [
+    {
+      "id": "RQ1",
+      "title": "Predictive Modeling & Generalization under Strict Data Independence",
+      "question": "To what extent can secondary school academic subject marks predict a student's stated career aspiration on unseen unique student profiles, and how does train-test profile leakage affect reported evaluation validity?",
+      "required_evidence": "Deduplicated unique student dataset, stratified train/test split with zero profile overlap, comparison of leaked vs clean baselines.",
+      "available_evidence": "Stage 1 audit and Stage 2 clean baseline (1,600 train / 400 test, 36.50% clean vs 97.80% leaked).",
+      "remaining_limitations": "Evaluates classification of a static single label; does not measure holistic career satisfaction or multi-career aptitude."
+    },
+    {
+      "id": "RQ2",
+      "title": "Hybrid Architecture & Multimodal Signal Integration in Educational Domain",
+      "question": "How does linear evidence fusion between an unsupervised sentence-embedding representation and a supervised tree classifier affect stated career aspiration prediction under feature collinearity and non-academic structured inputs?",
+      "required_evidence": "Ablation study across alpha weights, semantic-only baseline, controlled comparison between mark-derived and habit-derived text.",
+      "available_evidence": "Stage 3 hybrid evaluation (alpha=0.70 yielding 21.00%) and Stage 4 complementary experiment (alpha=0.70 yielding 16.00%).",
+      "remaining_limitations": "Student text representations are generated from structured tabular fields rather than genuine free-text personal statements."
+    },
+    {
+      "id": "RQ3",
+      "title": "Decoupled Policy-Constrained Recommendation Framework",
+      "question": "How does a decoupled deterministic eligibility filtering layer interact with probabilistic career model predictions, and what structural constraints does it impose on holdout evaluation when curriculum streams are simulated?",
+      "required_evidence": "Formal inventory of eligibility rules, mapping between occupational targets and academic degree catalogs, audit of candidate pruning.",
+      "available_evidence": "Stage 5 eligibility audit (identifying 179 eligible / 221 ineligible breakdown and post-filter Top-5 convergence mechanism).",
+      "remaining_limitations": "Dataset lacks explicit stream and commercial/arts coursework, requiring synthetic simulation assumptions."
+    }
+  ],
+  "additional_data_requirements": [
+    {
+      "data_dimension": "Explicit Student Interests & Preferences",
+      "description": "Student-declared areas of interest (e.g. creative arts, engineering, clinical healthcare, finance).",
+      "rationale": "Essential for evaluating semantic recommendation without relying purely on academic marks."
+    },
+    {
+      "data_dimension": "Multi-Label / Graded Career Choices",
+      "description": "Ranked list of acceptable or attractive careers per student (Top-3 preferences).",
+      "rationale": "Allows evaluation of career recommendations without penalizing legitimate alternative suggestions as 0-score errors."
+    },
+    {
+      "data_dimension": "Psychometric / Personality Assessments",
+      "description": "Standardized vocational psychometric indicators (e.g. RIASEC Holland codes, Big Five traits).",
+      "rationale": "Provides proven psychological foundations for vocational guidance."
+    },
+    {
+      "data_dimension": "Human Counselor / Expert Relevance Judgments",
+      "description": "Independent career counselor evaluations of recommendation quality for sample profiles.",
+      "rationale": "Establishes external ground-truth validity beyond student self-reports."
+    },
+    {
+      "data_dimension": "Official Curriculum Stream Enrollment",
+      "description": "Explicit secondary school track designation (e.g. Science-PCM, Science-PCB, Commerce, Humanities).",
+      "rationale": "Eliminates the need for synthetic stream simulation and avoids cross-stream eligibility distortion."
+    },
+    {
+      "data_dimension": "Comprehensive Transcript Subject Scores",
+      "description": "Complete subject marks including Accountancy, Business Studies, Computer Science, Economics.",
+      "rationale": "Allows fair evaluation of Commerce and Arts degree eligibility."
+    },
+    {
+      "data_dimension": "Longitudinal Academic & Career Outcomes",
+      "description": "Follow-up data on actual university admission, degree completion, and career entry.",
+      "rationale": "Enables empirical evaluation of real-world recommendation efficacy."
+    }
+  ],
+  "final_research_scope": {
+    "scientifically_defensible_scope": "CareerSyncAI's empirical research contribution can be scientifically defended as: (1) establishing a leakage-free benchmark for career aspiration classification on unique student profiles, (2) empirically quantifying the impact of linear hybrid evidence fusion under feature overlap, and (3) formalizing a decoupled, stream-aware deterministic eligibility architecture.",
+    "explicitly_unsupported_claims": [
+      "Proving the system recommends the 'best' or 'optimal' career for any student.",
+      "Claiming 97%+ generalization accuracy (leaked metric).",
+      "Claiming that 44.75% post-filter Top-5 accuracy represents superior recommendation capability.",
+      "Claiming true interest-aware recommendation without student preference data."
+    ]
+  }
+}

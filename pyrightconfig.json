@@ -1,6 +1,8 @@
 {
   "extraPaths": [
     "ml",
-    "ml/transformer"
-  ]
+    "ml/transformer",
+    "ml/research_experiments"
+  ],
+  "reportUnnecessaryCast": "none"
 }

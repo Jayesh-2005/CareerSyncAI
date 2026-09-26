@@ -153,24 +153,37 @@ def predict():
     if not is_safe:
         return jsonify([err_response])
 
+    active_model = model
+    active_le = label_encoder
+    active_board_enc = board_encoder
+    active_stream_enc = stream_encoder
+
+    if active_model is None or active_le is None or active_board_enc is None or active_stream_enc is None:
+        return jsonify([build_safe_response(
+            status="ELIGIBILITY_UNRESOLVED",
+            recommendation=None,
+            safety_reason="Production ML model artifacts not loaded.",
+            safety_filtered=True
+        )]), 503
+
     from hybrid_recommender import recommend, _feature_values
 
     # Preserve the actual RF career aspiration as model_prediction, while the compatibility map
     # feeds the existing course catalog downstream through eligibility and semantic ranking.
-    feature_names = list(getattr(model, 'feature_names_in_', []))
+    feature_names = list(getattr(active_model, 'feature_names_in_', []))
     rf_matrix = np.asarray([
-        _feature_values(payload_for_model, feature_names, board_encoder, stream_encoder)
+        _feature_values(payload_for_model, feature_names, active_board_enc, active_stream_enc)
     ], dtype=float)
-    predicted_encoded = model.predict(rf_matrix)[0]
-    model_prediction = str(label_encoder.inverse_transform([predicted_encoded])[0])
+    predicted_encoded = active_model.predict(rf_matrix)[0]
+    model_prediction = str(active_le.inverse_transform([predicted_encoded])[0])
 
     diagnostics = {}
     raw_recommendations = recommend(
         payload_for_model,
-        model,
-        label_encoder,
-        board_encoder,
-        stream_encoder,
+        active_model,
+        active_le,
+        active_board_enc,
+        active_stream_enc,
         is_course_eligible,
         diagnostics=diagnostics,
     )

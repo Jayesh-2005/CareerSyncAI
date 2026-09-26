@@ -1,0 +1,7 @@
+method,evaluation_status,top_1,top_3,top_5,mrr,macro_f1,weighted_f1,n_samples
+Original Leaked RF Baseline (Pre-Stage 2),INVALID FOR GENERALIZATION (96.75% train-test leakage),0.9780 (97.80%),N/A,N/A,N/A,N/A,0.9780,1200
+Clean Random Forest Baseline (Stage 2),PRIMARY CLEAN BENCHMARK,0.3650 (36.50%),0.6175 (61.75%),0.7375 (73.75%),0.5306,0.1939,0.3333,400
+Semantic-Only (Academic Marks Text),ABLATION COMPONENT,0.0200 (2.00%),0.0850 (8.50%),0.2325 (23.25%),0.1518,0.0024,0.0008,400
+Existing Hybrid Recommender (alpha=0.70),PRODUCTION ARCHITECTURE REPRODUCTION,0.2100 (21.00%),0.3950 (39.50%),0.5950 (59.50%),0.3719,0.1332,0.2381,400
+Semantic-Only (Non-Academic Habit Text),ABLATION COMPONENT,0.0300 (3.00%),0.0650 (6.50%),0.1825 (18.25%),0.1455,0.0034,0.0017,400
+Complementary-Signal Hybrid (alpha=0.70),CONTROLLED RESEARCH EXPERIMENT,0.1600 (16.00%),0.3100 (31.00%),0.4475 (44.75%),0.3171,0.0889,0.1698,400

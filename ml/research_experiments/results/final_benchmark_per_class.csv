@@ -1,0 +1,18 @@
+career_class,holdout_support,precision,recall,f1_score,correct_top_1_predictions
+Accountant,25,0.5,0.4,0.4444,10
+Artist,13,0.0,0.0,0.0,0
+Banker,34,0.1707,0.2059,0.1867,7
+Business Owner,62,0.9273,0.8226,0.8718,51
+Construction Engineer,14,0.0,0.0,0.0,0
+Designer,11,0.0,0.0,0.0,0
+Doctor,24,0.4688,0.625,0.5357,15
+Game Developer,13,1.0,0.0769,0.1429,1
+Government Officer,12,0.0,0.0,0.0,0
+Lawyer,27,0.2581,0.2963,0.2759,8
+Real Estate Developer,17,0.6667,0.1176,0.2,2
+Scientist,8,0.0,0.0,0.0,0
+Social Network Studies,44,0.2615,0.3864,0.3119,17
+Software Engineer,63,0.2782,0.5873,0.3776,37
+Stock Investor,15,0.0,0.0,0.0,0
+Teacher,12,0.0,0.0,0.0,0
+Writer,6,0.0,0.0,0.0,0

@@ -37,7 +37,7 @@ export default function Feedback() {
 
     setLoading(true)
     try {
-      const res = await api.post('/api/feedback', {
+      await api.post('/api/feedback', {
         rating,
         category,
         message: message.trim(),

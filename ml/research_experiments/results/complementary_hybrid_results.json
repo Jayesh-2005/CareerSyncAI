@@ -1,0 +1,143 @@
+{
+  "experiment_name": "controlled_complementary_signal_hybrid_experiment",
+  "dataset_source": "ml/research_experiments/data/clean_student_scores_2k.csv",
+  "total_unique_records": 2000,
+  "train_samples": 1600,
+  "test_samples": 400,
+  "random_state": 42,
+  "target_column": "career_aspiration",
+  "target_wording": "prediction of stated career aspiration",
+  "parameters": {
+    "alpha": 0.7,
+    "rf_weight": 0.7,
+    "semantic_weight": 0.3,
+    "epsilon_calibration": 0.04,
+    "calibrated_denominator": 1.6800000000000002,
+    "semantic_model": "all-MiniLM-L6-v2 (frozen)",
+    "embedding_dimension": 384,
+    "normalization": "query_level_min_max",
+    "tuning_status": "alpha=0.70 was held fixed from production specification; strictly un-tuned on test set."
+  },
+  "input_groups": {
+    "academic_features": [
+      "math_score",
+      "history_score",
+      "physics_score",
+      "chemistry_score",
+      "biology_score",
+      "english_score",
+      "geography_score"
+    ],
+    "non_academic_structured_features": [
+      "extracurricular_activities",
+      "weekly_self_study_hours",
+      "part_time_job",
+      "absence_days"
+    ],
+    "excluded_features": [
+      "gender"
+    ],
+    "exclusion_rationale": "Demographic gender was excluded to prevent algorithmic gender bias in career recommendation."
+  },
+  "semantic_templates": {
+    "academic_derived_template": "Student profile with strongest academic abilities in {top_subjects}. Subject marks: {all_scores}. Extracurricular activities: {extra}. Weekly self-study hours: {study_hrs}. Part-time employment: {job}.",
+    "complementary_habit_template": "Student lifestyle and behavioral profile: The student {extra}, commits {study_hrs} hours per week to independent self-study, {job}, and has recorded {absences} absences during the academic period."
+  },
+  "independence_validation": {
+    "academic_terms_in_complementary_text": 0,
+    "target_labels_in_complementary_text": 0,
+    "status": "PASSED_STRICT_INDEPENDENCE"
+  },
+  "comparison_metrics": {
+    "condition_1_academic_rf_baseline": {
+      "top_1_accuracy": 0.365,
+      "top_1_ci_95": [
+        0.32,
+        0.415
+      ],
+      "top_3_accuracy": 0.6175,
+      "top_5_accuracy": 0.7375,
+      "mrr": 0.5305571983163895,
+      "macro_precision": 0.26564503872991646,
+      "weighted_precision": 0.3683194747118961,
+      "macro_recall": 0.2023112323592288,
+      "weighted_recall": 0.365,
+      "macro_f1": 0.19385754689370796,
+      "weighted_f1": 0.3333199842661159,
+      "n_samples": 400
+    },
+    "condition_2_existing_hybrid_academic_text": {
+      "top_1_accuracy": 0.21,
+      "top_1_ci_95": [
+        0.17,
+        0.25006249999999997
+      ],
+      "top_3_accuracy": 0.395,
+      "top_5_accuracy": 0.595,
+      "mrr": 0.37189992095322977,
+      "macro_precision": 0.17840420626798337,
+      "weighted_precision": 0.31659908607277026,
+      "macro_recall": 0.15486581729465979,
+      "weighted_recall": 0.21,
+      "macro_f1": 0.1332275558868766,
+      "weighted_f1": 0.2380971712309519,
+      "n_samples": 400
+    },
+    "condition_3_complementary_hybrid_habit_text": {
+      "top_1_accuracy": 0.16,
+      "top_1_ci_95": [
+        0.1225,
+        0.1975
+      ],
+      "top_3_accuracy": 0.31,
+      "top_5_accuracy": 0.4475,
+      "mrr": 0.31706690613308264,
+      "macro_precision": 0.1391864208369915,
+      "weighted_precision": 0.25515174129353235,
+      "macro_recall": 0.11902420792363866,
+      "weighted_recall": 0.16,
+      "macro_f1": 0.08887915603834214,
+      "weighted_f1": 0.16981436125777918,
+      "n_samples": 400
+    },
+    "supplementary_semantic_only_academic_text": {
+      "top_1_accuracy": 0.02,
+      "top_1_ci_95": [
+        0.0075,
+        0.035
+      ],
+      "top_3_accuracy": 0.085,
+      "top_5_accuracy": 0.2325,
+      "mrr": 0.15180881965256965,
+      "macro_precision": 0.0012097383940722819,
+      "weighted_precision": 0.0004113110539845758,
+      "macro_recall": 0.058823529411764705,
+      "weighted_recall": 0.02,
+      "macro_f1": 0.002370721588383464,
+      "weighted_f1": 0.0008060453400503779,
+      "n_samples": 400
+    },
+    "supplementary_semantic_only_complementary_text": {
+      "top_1_accuracy": 0.03,
+      "top_1_ci_95": [
+        0.015,
+        0.0475
+      ],
+      "top_3_accuracy": 0.065,
+      "top_5_accuracy": 0.1825,
+      "mrr": 0.14554937362474127,
+      "macro_precision": 0.001764705882352941,
+      "weighted_precision": 0.0009,
+      "macro_recall": 0.058823529411764705,
+      "weighted_recall": 0.03,
+      "macro_f1": 0.003426613363792119,
+      "weighted_f1": 0.0017475728155339806,
+      "n_samples": 400
+    }
+  },
+  "statistical_testing": {
+    "bootstrap_iterations": 1000,
+    "confidence_level": 0.95,
+    "seed": 42
+  }
+}

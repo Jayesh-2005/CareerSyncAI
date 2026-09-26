@@ -1,6 +1,5 @@
 import { NavLink, useLocation } from 'react-router-dom'
 import {
-  FiBarChart2,
   FiBookOpen,
   FiCompass,
   FiCpu,

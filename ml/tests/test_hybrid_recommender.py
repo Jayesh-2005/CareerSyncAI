@@ -195,7 +195,7 @@ class HybridRecommenderTests(unittest.TestCase):
         self.assertIn('selected_alpha', cfg)
         self.assertIn('rf_weight', cfg)
         self.assertIn('semantic_weight', cfg)
-        self.assertAlmostEqual(cfg['rf_weight'] + cfg['semantic_weight'], 1.0)
+        self.assertAlmostEqual(float(cfg['rf_weight']) + float(cfg['semantic_weight']), 1.0)
 
     def test_16_eligibility_separated_from_hybrid_score(self):
         """Verifies eligibility does not modify hybrid scores, only filters output."""

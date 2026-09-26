@@ -3,13 +3,10 @@ import { Link } from 'react-router-dom'
 import Card from '../components/UI/Card'
 import Button from '../components/UI/Button'
 import LoadingSpinner from '../components/UI/LoadingSpinner'
-import { FiCompass, FiClock, FiZap, FiArrowRight, FiCheckCircle } from 'react-icons/fi'
+import { FiCompass, FiClock, FiZap, FiArrowRight } from 'react-icons/fi'
 import api from '../services/api'
-import { useAppContext } from '../context/AppContext'
-
 
 export default function Roadmap() {
-  const { user } = useAppContext()
   const [prediction, setPrediction] = useState(null)
   const [selectedCourseIndex, setSelectedCourseIndex] = useState(0)
   const [loading, setLoading] = useState(true)

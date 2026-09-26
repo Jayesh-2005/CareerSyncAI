@@ -6,8 +6,12 @@ const protect = async (req, res, next) => {
 
   if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
     try {
+      if (!process.env.JWT_SECRET) {
+        console.error('Auth middleware error: JWT_SECRET environment variable is not configured');
+        return res.status(500).json({ message: 'Authentication configuration error' });
+      }
       token = req.headers.authorization.split(' ')[1];
-      const decoded = jwt.verify(token, process.env.JWT_SECRET || 'careersyncai_secret');
+      const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
       const user = await User.findById(decoded.id).select('-password');
       if (!user) {

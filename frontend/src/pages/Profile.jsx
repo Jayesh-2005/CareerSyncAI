@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { FiUser, FiMail, FiBookOpen, FiAward, FiEdit3, FiSave, FiCheckCircle, FiStar, FiClock, FiZap, FiArrowRight } from 'react-icons/fi'
+import { FiMail, FiBookOpen, FiAward, FiEdit3, FiSave, FiCheckCircle, FiStar, FiClock, FiZap, FiArrowRight } from 'react-icons/fi'
 import Card from '../components/UI/Card'
 import Button from '../components/UI/Button'
 import Toast from '../components/UI/Toast'
@@ -29,7 +29,7 @@ export default function Profile() {
     areasOfInterest: '',
   })
 
-  const fetchProfile = async () => {
+  const fetchProfile = useCallback(async () => {
     setLoading(true)
     try {
       const response = await api.get('/api/profile')
@@ -58,11 +58,11 @@ export default function Profile() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [setUser])
 
   useEffect(() => {
     fetchProfile()
-  }, [])
+  }, [fetchProfile])
 
   const handleSave = async (e) => {
     e.preventDefault()

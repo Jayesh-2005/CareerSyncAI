@@ -1,0 +1,696 @@
+{
+  "benchmark_title": "CareerSyncAI Consolidated Final Research Benchmark",
+  "protocol_version": "Stage 7 Publication Protocol",
+  "dataset_protocol": {
+    "raw_dataset_source": "ml/data/raw/student-scores-6k.csv",
+    "raw_dataset_rows": 6000,
+    "raw_dataset_columns": 17,
+    "number_of_unique_profiles": 2000,
+    "number_of_repeated_profiles": 4000,
+    "duplication_factor": "Each unique profile is repeated exactly 3 times in the raw CSV",
+    "deduplication_method": "Deduplication across 16 demographic and academic attributes (excluding surrogate id)",
+    "clean_dataset_source": "ml/research_experiments/data/clean_student_scores_2k.csv",
+    "clean_dataset_rows": 2000,
+    "train_samples": 1600,
+    "holdout_samples": 400,
+    "split_ratio": "80% Train / 20% Holdout",
+    "train_test_profile_overlap": 0,
+    "random_seed": 42,
+    "stratification_target": "career_aspiration (stratified split preserves class ratios)",
+    "feature_set": [
+      "math_score",
+      "history_score",
+      "physics_score",
+      "chemistry_score",
+      "biology_score",
+      "english_score",
+      "geography_score"
+    ],
+    "target_variable": "career_aspiration (17 distinct career classes)",
+    "label_encoder_procedure": "Fit strictly on training set; applied to holdout test set",
+    "cross_validation_procedure": "Stratified 5-Fold Cross-Validation on the 1,600 training profiles"
+  },
+  "leakage_analysis": {
+    "original_naive_split": {
+      "description": "Naive 80/20 train_test_split on duplicated raw 6,000-row CSV",
+      "raw_total_rows": 6000,
+      "train_rows": 4800,
+      "test_rows": 1200,
+      "unique_profiles_in_test": 1002,
+      "test_rows_overlapping_train": 1161,
+      "percentage_of_test_rows_overlapping_train": 96.75,
+      "unique_profiles_overlapping_train": 989,
+      "percentage_of_unique_test_profiles_overlapping_train": 98.7,
+      "reported_leaked_top_1_accuracy": 0.978,
+      "scientific_standing": "INVALID FOR GENERALIZATION (Memorization of training records)"
+    },
+    "clean_isolated_split": {
+      "description": "Stratified 80/20 train_test_split on deduplicated 2,000 unique student profiles",
+      "clean_unique_profiles": 2000,
+      "train_rows": 1600,
+      "holdout_rows": 400,
+      "test_rows_overlapping_train": 0,
+      "percentage_of_test_overlapping_train": 0.0,
+      "clean_holdout_top_1_accuracy": 0.365,
+      "scientific_standing": "LEGITIMATE BENCHMARK (True generalization to unseen unique student profiles)"
+    },
+    "critical_distinctions": {
+      "duplicate_rows": "Identical records with identical surrogate IDs (none existed in raw CSV).",
+      "duplicate_profiles": "Identical student attribute vectors assigned distinct surrogate IDs (4,000 exist in raw CSV).",
+      "data_leakage": "Partitioning duplicate profiles into both train and test splits, causing test instances to be memorized during training."
+    }
+  },
+  "class_distribution": [
+    {
+      "career_class": "Accountant",
+      "clean_dataset_total": 126,
+      "train_count": 101,
+      "holdout_count": 25,
+      "percentage_of_dataset": 6.3
+    },
+    {
+      "career_class": "Artist",
+      "clean_dataset_total": 67,
+      "train_count": 54,
+      "holdout_count": 13,
+      "percentage_of_dataset": 3.35
+    },
+    {
+      "career_class": "Banker",
+      "clean_dataset_total": 169,
+      "train_count": 135,
+      "holdout_count": 34,
+      "percentage_of_dataset": 8.45
+    },
+    {
+      "career_class": "Business Owner",
+      "clean_dataset_total": 309,
+      "train_count": 247,
+      "holdout_count": 62,
+      "percentage_of_dataset": 15.45
+    },
+    {
+      "career_class": "Construction Engineer",
+      "clean_dataset_total": 68,
+      "train_count": 54,
+      "holdout_count": 14,
+      "percentage_of_dataset": 3.4
+    },
+    {
+      "career_class": "Designer",
+      "clean_dataset_total": 56,
+      "train_count": 45,
+      "holdout_count": 11,
+      "percentage_of_dataset": 2.8
+    },
+    {
+      "career_class": "Doctor",
+      "clean_dataset_total": 119,
+      "train_count": 95,
+      "holdout_count": 24,
+      "percentage_of_dataset": 5.95
+    },
+    {
+      "career_class": "Game Developer",
+      "clean_dataset_total": 63,
+      "train_count": 50,
+      "holdout_count": 13,
+      "percentage_of_dataset": 3.15
+    },
+    {
+      "career_class": "Government Officer",
+      "clean_dataset_total": 61,
+      "train_count": 49,
+      "holdout_count": 12,
+      "percentage_of_dataset": 3.05
+    },
+    {
+      "career_class": "Lawyer",
+      "clean_dataset_total": 138,
+      "train_count": 111,
+      "holdout_count": 27,
+      "percentage_of_dataset": 6.9
+    },
+    {
+      "career_class": "Real Estate Developer",
+      "clean_dataset_total": 83,
+      "train_count": 66,
+      "holdout_count": 17,
+      "percentage_of_dataset": 4.15
+    },
+    {
+      "career_class": "Scientist",
+      "clean_dataset_total": 39,
+      "train_count": 31,
+      "holdout_count": 8,
+      "percentage_of_dataset": 1.95
+    },
+    {
+      "career_class": "Social Network Studies",
+      "clean_dataset_total": 223,
+      "train_count": 179,
+      "holdout_count": 44,
+      "percentage_of_dataset": 11.15
+    },
+    {
+      "career_class": "Software Engineer",
+      "clean_dataset_total": 315,
+      "train_count": 252,
+      "holdout_count": 63,
+      "percentage_of_dataset": 15.75
+    },
+    {
+      "career_class": "Stock Investor",
+      "clean_dataset_total": 73,
+      "train_count": 58,
+      "holdout_count": 15,
+      "percentage_of_dataset": 3.65
+    },
+    {
+      "career_class": "Teacher",
+      "clean_dataset_total": 59,
+      "train_count": 47,
+      "holdout_count": 12,
+      "percentage_of_dataset": 2.95
+    },
+    {
+      "career_class": "Writer",
+      "clean_dataset_total": 32,
+      "train_count": 26,
+      "holdout_count": 6,
+      "percentage_of_dataset": 1.6
+    }
+  ],
+  "primary_baseline": {
+    "model_architecture": "RandomForestClassifier(n_estimators=200, random_state=42, n_jobs=-1)",
+    "evaluation_cohort": "Unseen Holdout Test Set (N=400 unique profiles)",
+    "holdout_sample_size": 400,
+    "training_sample_size": 1600,
+    "training_accuracy": 1.0,
+    "cross_validation_5fold_mean": 0.3656,
+    "cross_validation_5fold_std": 0.0193,
+    "cross_validation_scores": [
+      0.3531,
+      0.3625,
+      0.3594,
+      0.35,
+      0.4031
+    ],
+    "holdout_top_1_accuracy": 0.365,
+    "holdout_top_1_discrete_accuracy": 0.37,
+    "holdout_top_3_accuracy": 0.6175,
+    "holdout_top_5_accuracy": 0.7375,
+    "holdout_mrr": 0.5306,
+    "holdout_macro_precision": 0.2656,
+    "holdout_weighted_precision": 0.3683,
+    "holdout_macro_recall": 0.2023,
+    "holdout_weighted_recall": 0.365,
+    "holdout_macro_f1": 0.1939,
+    "holdout_weighted_f1": 0.3333,
+    "top_1_ci_95": [
+      0.32,
+      0.415
+    ],
+    "note": "Top-1 is 0.3650 via probabilistic ranking and 0.3700 via discrete argmax prediction."
+  },
+  "model_comparison": [
+    {
+      "method": "Original Leaked RF Baseline (Pre-Stage 2)",
+      "evaluation_status": "INVALID FOR GENERALIZATION (96.75% train-test leakage)",
+      "top_1": "0.9780 (97.80%)",
+      "top_3": "N/A",
+      "top_5": "N/A",
+      "mrr": "N/A",
+      "macro_f1": "N/A",
+      "weighted_f1": "0.9780",
+      "n_samples": 1200
+    },
+    {
+      "method": "Clean Random Forest Baseline (Stage 2)",
+      "evaluation_status": "PRIMARY CLEAN BENCHMARK",
+      "top_1": "0.3650 (36.50%)",
+      "top_3": "0.6175 (61.75%)",
+      "top_5": "0.7375 (73.75%)",
+      "mrr": "0.5306",
+      "macro_f1": "0.1939",
+      "weighted_f1": "0.3333",
+      "n_samples": 400
+    },
+    {
+      "method": "Semantic-Only (Academic Marks Text)",
+      "evaluation_status": "ABLATION COMPONENT",
+      "top_1": "0.0200 (2.00%)",
+      "top_3": "0.0850 (8.50%)",
+      "top_5": "0.2325 (23.25%)",
+      "mrr": "0.1518",
+      "macro_f1": "0.0024",
+      "weighted_f1": "0.0008",
+      "n_samples": 400
+    },
+    {
+      "method": "Existing Hybrid Recommender (alpha=0.70)",
+      "evaluation_status": "PRODUCTION ARCHITECTURE REPRODUCTION",
+      "top_1": "0.2100 (21.00%)",
+      "top_3": "0.3950 (39.50%)",
+      "top_5": "0.5950 (59.50%)",
+      "mrr": "0.3719",
+      "macro_f1": "0.1332",
+      "weighted_f1": "0.2381",
+      "n_samples": 400
+    },
+    {
+      "method": "Semantic-Only (Non-Academic Habit Text)",
+      "evaluation_status": "ABLATION COMPONENT",
+      "top_1": "0.0300 (3.00%)",
+      "top_3": "0.0650 (6.50%)",
+      "top_5": "0.1825 (18.25%)",
+      "mrr": "0.1455",
+      "macro_f1": "0.0034",
+      "weighted_f1": "0.0017",
+      "n_samples": 400
+    },
+    {
+      "method": "Complementary-Signal Hybrid (alpha=0.70)",
+      "evaluation_status": "CONTROLLED RESEARCH EXPERIMENT",
+      "top_1": "0.1600 (16.00%)",
+      "top_3": "0.3100 (31.00%)",
+      "top_5": "0.4475 (44.75%)",
+      "mrr": "0.3171",
+      "macro_f1": "0.0889",
+      "weighted_f1": "0.1698",
+      "n_samples": 400
+    }
+  ],
+  "hybrid_ablation": {
+    "0.1": {
+      "top_1_accuracy": 0.02,
+      "top_3_accuracy": 0.0875,
+      "top_5_accuracy": 0.255,
+      "mrr": 0.1566118534243534,
+      "macro_precision": 0.0012159902720778235,
+      "weighted_precision": 0.00041343669250646,
+      "macro_recall": 0.058823529411764705,
+      "weighted_recall": 0.02,
+      "macro_f1": 0.0023827252419955326,
+      "weighted_f1": 0.0008101265822784811,
+      "alpha": 0.1,
+      "rf_weight": 0.1,
+      "semantic_weight": 0.9
+    },
+    "0.2": {
+      "top_1_accuracy": 0.02,
+      "top_3_accuracy": 0.0925,
+      "top_5_accuracy": 0.295,
+      "mrr": 0.1628631427804222,
+      "macro_precision": 0.00121914050594331,
+      "weighted_precision": 0.0004145077720207254,
+      "macro_recall": 0.058823529411764705,
+      "weighted_recall": 0.02,
+      "macro_f1": 0.0023887727679904446,
+      "weighted_f1": 0.0008121827411167512,
+      "alpha": 0.2,
+      "rf_weight": 0.2,
+      "semantic_weight": 0.8
+    },
+    "0.3": {
+      "top_1_accuracy": 0.02,
+      "top_3_accuracy": 0.105,
+      "top_5_accuracy": 0.3325,
+      "mrr": 0.16981491425241424,
+      "macro_precision": 0.0012223071046600458,
+      "weighted_precision": 0.0004155844155844156,
+      "macro_recall": 0.058823529411764705,
+      "weighted_recall": 0.02,
+      "macro_f1": 0.002394851070199072,
+      "weighted_f1": 0.0008142493638676845,
+      "alpha": 0.3,
+      "rf_weight": 0.3,
+      "semantic_weight": 0.7
+    },
+    "0.4": {
+      "top_1_accuracy": 0.02,
+      "top_3_accuracy": 0.1275,
+      "top_5_accuracy": 0.3875,
+      "mrr": 0.18201374911852852,
+      "macro_precision": 0.0012351397251814111,
+      "weighted_precision": 0.0004199475065616798,
+      "macro_recall": 0.058823529411764705,
+      "weighted_recall": 0.02,
+      "macro_f1": 0.0024194767881445638,
+      "weighted_f1": 0.0008226221079691516,
+      "alpha": 0.4,
+      "rf_weight": 0.4,
+      "semantic_weight": 0.6
+    },
+    "0.5": {
+      "top_1_accuracy": 0.02,
+      "top_3_accuracy": 0.23,
+      "top_5_accuracy": 0.4925,
+      "mrr": 0.20967412591493478,
+      "macro_precision": 0.0012482446559525667,
+      "weighted_precision": 0.00042440318302387265,
+      "macro_recall": 0.058823529411764705,
+      "weighted_recall": 0.02,
+      "macro_f1": 0.0024446142093200915,
+      "weighted_f1": 0.0008311688311688312,
+      "alpha": 0.5,
+      "rf_weight": 0.5,
+      "semantic_weight": 0.5
+    },
+    "0.6": {
+      "top_1_accuracy": 0.0675,
+      "top_3_accuracy": 0.3325,
+      "top_5_accuracy": 0.555,
+      "mrr": 0.26822168150476977,
+      "macro_precision": 0.13356046230809038,
+      "weighted_precision": 0.2329105571847507,
+      "macro_recall": 0.08177735610373182,
+      "weighted_recall": 0.0675,
+      "macro_f1": 0.051374559349024206,
+      "weighted_f1": 0.08270202681959488,
+      "alpha": 0.6,
+      "rf_weight": 0.6,
+      "semantic_weight": 0.4
+    },
+    "0.7": {
+      "top_1_accuracy": 0.21,
+      "top_3_accuracy": 0.395,
+      "top_5_accuracy": 0.595,
+      "mrr": 0.37189992095322977,
+      "macro_precision": 0.17840420626798337,
+      "weighted_precision": 0.31659908607277026,
+      "macro_recall": 0.15486581729465979,
+      "weighted_recall": 0.21,
+      "macro_f1": 0.1332275558868766,
+      "weighted_f1": 0.2380971712309519,
+      "alpha": 0.7,
+      "rf_weight": 0.7,
+      "semantic_weight": 0.3
+    },
+    "0.8": {
+      "top_1_accuracy": 0.3075,
+      "top_3_accuracy": 0.475,
+      "top_5_accuracy": 0.625,
+      "mrr": 0.4480750087330969,
+      "macro_precision": 0.34727482574249346,
+      "weighted_precision": 0.44287813262919845,
+      "macro_recall": 0.20809589264773995,
+      "weighted_recall": 0.3075,
+      "macro_f1": 0.19416086495759896,
+      "weighted_f1": 0.30958901420903345,
+      "alpha": 0.8,
+      "rf_weight": 0.8,
+      "semantic_weight": 0.2
+    },
+    "0.9": {
+      "top_1_accuracy": 0.3675,
+      "top_3_accuracy": 0.575,
+      "top_5_accuracy": 0.6825,
+      "mrr": 0.5168284966667319,
+      "macro_precision": 0.24180741111687407,
+      "weighted_precision": 0.3628557650079389,
+      "macro_recall": 0.21141874614081335,
+      "weighted_recall": 0.3675,
+      "macro_f1": 0.2046180583360596,
+      "weighted_f1": 0.3425000637305817,
+      "alpha": 0.9,
+      "rf_weight": 0.9,
+      "semantic_weight": 0.1
+    }
+  },
+  "confidence_intervals": [
+    {
+      "method": "Clean Random Forest Baseline",
+      "observed_top_1": 0.365,
+      "ci_95_lower": 0.32,
+      "ci_95_upper": 0.415,
+      "bootstrap_iterations": 1000,
+      "random_seed": 42
+    },
+    {
+      "method": "Existing Hybrid (alpha=0.70)",
+      "observed_top_1": 0.21,
+      "ci_95_lower": 0.17,
+      "ci_95_upper": 0.25,
+      "bootstrap_iterations": 1000,
+      "random_seed": 42
+    },
+    {
+      "method": "Complementary Hybrid (alpha=0.70)",
+      "observed_top_1": 0.16,
+      "ci_95_lower": 0.1225,
+      "ci_95_upper": 0.1975,
+      "bootstrap_iterations": 1000,
+      "random_seed": 42
+    },
+    {
+      "method": "Semantic-Only (Academic Text)",
+      "observed_top_1": 0.02,
+      "ci_95_lower": 0.0075,
+      "ci_95_upper": 0.035,
+      "bootstrap_iterations": 1000,
+      "random_seed": 42
+    },
+    {
+      "method": "Semantic-Only (Complementary Text)",
+      "observed_top_1": 0.03,
+      "ci_95_lower": 0.015,
+      "ci_95_upper": 0.0475,
+      "bootstrap_iterations": 1000,
+      "random_seed": 42
+    }
+  ],
+  "per_class_results": {
+    "per_class_table": [
+      {
+        "career_class": "Accountant",
+        "holdout_support": 25,
+        "precision": 0.5,
+        "recall": 0.4,
+        "f1_score": 0.4444,
+        "correct_top_1_predictions": 10
+      },
+      {
+        "career_class": "Artist",
+        "holdout_support": 13,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "correct_top_1_predictions": 0
+      },
+      {
+        "career_class": "Banker",
+        "holdout_support": 34,
+        "precision": 0.1707,
+        "recall": 0.2059,
+        "f1_score": 0.1867,
+        "correct_top_1_predictions": 7
+      },
+      {
+        "career_class": "Business Owner",
+        "holdout_support": 62,
+        "precision": 0.9273,
+        "recall": 0.8226,
+        "f1_score": 0.8718,
+        "correct_top_1_predictions": 51
+      },
+      {
+        "career_class": "Construction Engineer",
+        "holdout_support": 14,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "correct_top_1_predictions": 0
+      },
+      {
+        "career_class": "Designer",
+        "holdout_support": 11,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "correct_top_1_predictions": 0
+      },
+      {
+        "career_class": "Doctor",
+        "holdout_support": 24,
+        "precision": 0.4688,
+        "recall": 0.625,
+        "f1_score": 0.5357,
+        "correct_top_1_predictions": 15
+      },
+      {
+        "career_class": "Game Developer",
+        "holdout_support": 13,
+        "precision": 1.0,
+        "recall": 0.0769,
+        "f1_score": 0.1429,
+        "correct_top_1_predictions": 1
+      },
+      {
+        "career_class": "Government Officer",
+        "holdout_support": 12,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "correct_top_1_predictions": 0
+      },
+      {
+        "career_class": "Lawyer",
+        "holdout_support": 27,
+        "precision": 0.2581,
+        "recall": 0.2963,
+        "f1_score": 0.2759,
+        "correct_top_1_predictions": 8
+      },
+      {
+        "career_class": "Real Estate Developer",
+        "holdout_support": 17,
+        "precision": 0.6667,
+        "recall": 0.1176,
+        "f1_score": 0.2,
+        "correct_top_1_predictions": 2
+      },
+      {
+        "career_class": "Scientist",
+        "holdout_support": 8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "correct_top_1_predictions": 0
+      },
+      {
+        "career_class": "Social Network Studies",
+        "holdout_support": 44,
+        "precision": 0.2615,
+        "recall": 0.3864,
+        "f1_score": 0.3119,
+        "correct_top_1_predictions": 17
+      },
+      {
+        "career_class": "Software Engineer",
+        "holdout_support": 63,
+        "precision": 0.2782,
+        "recall": 0.5873,
+        "f1_score": 0.3776,
+        "correct_top_1_predictions": 37
+      },
+      {
+        "career_class": "Stock Investor",
+        "holdout_support": 15,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "correct_top_1_predictions": 0
+      },
+      {
+        "career_class": "Teacher",
+        "holdout_support": 12,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "correct_top_1_predictions": 0
+      },
+      {
+        "career_class": "Writer",
+        "holdout_support": 6,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "correct_top_1_predictions": 0
+      }
+    ],
+    "zero_recall_classes": [
+      "Artist",
+      "Construction Engineer",
+      "Designer",
+      "Government Officer",
+      "Scientist",
+      "Stock Investor",
+      "Teacher",
+      "Writer"
+    ],
+    "positive_recall_classes": [
+      "Accountant",
+      "Banker",
+      "Business Owner",
+      "Doctor",
+      "Game Developer",
+      "Lawyer",
+      "Real Estate Developer",
+      "Social Network Studies",
+      "Software Engineer"
+    ],
+    "zero_recall_count": 8,
+    "positive_recall_count": 9
+  },
+  "eligibility_analysis": {
+    "holdout_sample_size": 400,
+    "stated_aspiration_eligible_count": 179,
+    "stated_aspiration_ineligible_count": 221,
+    "stated_aspiration_eligibility_rate": 44.75,
+    "rejection_breakdown": {
+      "UNKNOWN_COURSE (7 careers undefined in eligibility policy)": 129,
+      "STREAM_ROUTE_UNKNOWN (5 careers rejected under simulated PCMBZ science stream)": 92,
+      "MANDATORY_SUBJECT_UNAVAILABLE (low or missing subject marks)": 0
+    },
+    "post_filter_top_5_warning": {
+      "reported_value": 0.4475,
+      "is_model_accuracy": false,
+      "is_recommendation_quality": false,
+      "structural_explanation": "Under the simulated PCMBZ curriculum stream, exactly 5 career classes can pass the filter ('Software Engineer', 'Game Developer', 'Doctor', 'Business Owner', 'Real Estate Developer'). The filtered candidate pool for every student contains at most 5 items. The 179 students whose ground truth aspiration belongs to these 5 classes are guaranteed to hit the top-5 regardless of model ranking. The remaining 221 students can never hit the top-5. Hence, post-filter Top-5 accuracy converges to exactly 179 / 400 = 44.75% for every model (RF, Semantic, Hybrid, or Random Guessing). This number must NOT be cited as evidence of recommendation effectiveness."
+    }
+  },
+  "statistical_differences": {
+    "existing_hybrid_vs_rf_baseline": {
+      "top_1_diff_percentage_points": -15.5,
+      "top_1_relative_change_pct": -42.47,
+      "top_3_diff_percentage_points": -22.25,
+      "top_5_diff_percentage_points": -14.25,
+      "mrr_diff": -0.1587,
+      "observation": "The existing hybrid recorded lower performance across all ranking metrics compared to the academic RF baseline."
+    },
+    "complementary_hybrid_vs_rf_baseline": {
+      "top_1_diff_percentage_points": -20.5,
+      "top_1_relative_change_pct": -56.16,
+      "top_3_diff_percentage_points": -30.75,
+      "top_5_diff_percentage_points": -29.0,
+      "mrr_diff": -0.2135,
+      "observation": "Introducing non-academic study habits to the semantic branch recorded a further drop in classification metrics."
+    },
+    "complementary_hybrid_vs_existing_hybrid": {
+      "top_1_diff_percentage_points": -5.0,
+      "top_3_diff_percentage_points": -8.5,
+      "top_5_diff_percentage_points": -14.75,
+      "mrr_diff": -0.0548,
+      "observation": "Complementary non-academic habit text recorded lower accuracy than academic-derived profile text."
+    }
+  },
+  "primary_metrics": {
+    "primary_classification_metrics": [
+      "Top-1 Accuracy",
+      "Top-3 Accuracy",
+      "Top-5 Accuracy",
+      "Mean Reciprocal Rank (MRR)",
+      "Macro F1-Score",
+      "Weighted F1-Score"
+    ],
+    "cross_validation_metric": "5-Fold CV Mean Accuracy \u00b1 Standard Deviation",
+    "metric_scope": "All primary metrics evaluate prediction of the static dataset label career_aspiration."
+  },
+  "supported_conclusions": [
+    "1. Duplicate-profile data leakage in the raw 6,000-row dataset substantially inflated original evaluation metrics from ~36.5% to ~97.8%.",
+    "2. The clean, leakage-free benchmark on 2,000 unique student profiles establishes an empirical baseline of 36.50% Top-1 accuracy (61.75% Top-3, 73.75% Top-5, 0.5306 MRR).",
+    "3. An isolated SentenceTransformer semantic branch achieves only 2.00% to 3.00% Top-1 accuracy, indicating that general-purpose sentence embeddings cannot deduce occupational aspiration from tabular mark patterns.",
+    "4. Blending this uninformative semantic representation with the Random Forest model at alpha=0.70 degrades Top-1 accuracy from 36.50% to 21.00% (-15.50 percentage points).",
+    "5. Incorporating non-academic study habits into the semantic branch further reduces Top-1 accuracy to 16.00% (-20.50 percentage points compared to RF).",
+    "6. The deterministic eligibility safety layer operates correctly as software logic, but actual student admission eligibility cannot be empirically evaluated because the dataset lacks curriculum stream annotations.",
+    "7. The post-filter Top-5 accuracy of 44.75% is mathematically forced by the candidate pool constraint and must not be presented as model recommendation quality.",
+    "8. The dataset supports an empirical study of stated-career-aspiration classification much more directly than a study of real-world career recommendation quality."
+  ],
+  "limitations": [
+    "Dataset lacks explicit vocational interests, career preferences, personal goals, and psychometric responses.",
+    "Single-label ground truth penalizes valid alternative career recommendations as total errors.",
+    "Curriculum stream was synthetically simulated as PCMBZ, causing cross-stream rejection of Commerce and Arts tracks.",
+    "Seven dataset career classes have no defined degree rules in the eligibility policy, triggering systematic fallback rejections."
+  ]
+}

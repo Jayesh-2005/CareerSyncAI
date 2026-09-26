@@ -6,10 +6,7 @@ import {
   FiArrowRight,
   FiCheckCircle,
   FiAward,
-  FiTarget,
-  FiZap,
-  FiBarChart2,
-  FiRefreshCw
+  FiTarget
 } from 'react-icons/fi'
 import Button from '../components/UI/Button'
 import Card from '../components/UI/Card'

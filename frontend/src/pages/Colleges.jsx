@@ -6,11 +6,7 @@ import {
   FiSearch,
   FiMapPin,
   FiExternalLink,
-  FiBookOpen,
-  FiCheckCircle,
-  FiFilter,
   FiX,
-  FiCheck,
   FiAlertCircle
 } from 'react-icons/fi'
 import Card from '../components/UI/Card'

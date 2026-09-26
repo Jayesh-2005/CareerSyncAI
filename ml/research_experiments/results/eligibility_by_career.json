@@ -1,0 +1,1049 @@
+{
+  "Accountant": {
+    "career_aspiration": "Accountant",
+    "holdout_students_count": 25,
+    "eligible_count": 0,
+    "ineligible_count": 25,
+    "eligibility_rate_percentage": 0.0,
+    "mapped_course": "B.Com",
+    "mapping_category": "Mapped and Defined",
+    "required_allowed_streams": [
+      "NON_SCIENCE"
+    ],
+    "required_subjects": [
+      "accountancy"
+    ],
+    "score_threshold": "score > 0 (subject availability check)",
+    "rejection_reasons": {
+      "STREAM_ROUTE_UNKNOWN: Commerce route is unavailable for this stream.": 25
+    },
+    "score_distribution": {
+      "math_score": {
+        "mean": 86.16,
+        "std": 8.15,
+        "min": 75.0,
+        "max": 100.0
+      },
+      "history_score": {
+        "mean": 82.04,
+        "std": 11.21,
+        "min": 62.0,
+        "max": 100.0
+      },
+      "physics_score": {
+        "mean": 75.72,
+        "std": 11.49,
+        "min": 61.0,
+        "max": 99.0
+      },
+      "chemistry_score": {
+        "mean": 81.0,
+        "std": 10.55,
+        "min": 64.0,
+        "max": 98.0
+      },
+      "biology_score": {
+        "mean": 64.64,
+        "std": 19.93,
+        "min": 30.0,
+        "max": 96.0
+      },
+      "english_score": {
+        "mean": 76.52,
+        "std": 10.57,
+        "min": 60.0,
+        "max": 98.0
+      },
+      "geography_score": {
+        "mean": 77.36,
+        "std": 10.88,
+        "min": 61.0,
+        "max": 98.0
+      }
+    }
+  },
+  "Artist": {
+    "career_aspiration": "Artist",
+    "holdout_students_count": 13,
+    "eligible_count": 0,
+    "ineligible_count": 13,
+    "eligibility_rate_percentage": 0.0,
+    "mapped_course": "Artist",
+    "mapping_category": "Unmapped (Resolves to Career Name; Absent from Eligibility Policy)",
+    "required_allowed_streams": "N/A (Course not defined in eligibility rules)",
+    "required_subjects": [],
+    "score_threshold": "N/A",
+    "rejection_reasons": {
+      "UNKNOWN_COURSE: Unknown course: Artist": 13
+    },
+    "score_distribution": {
+      "math_score": {
+        "mean": 84.31,
+        "std": 11.68,
+        "min": 65.0,
+        "max": 99.0
+      },
+      "history_score": {
+        "mean": 77.62,
+        "std": 10.26,
+        "min": 66.0,
+        "max": 100.0
+      },
+      "physics_score": {
+        "mean": 80.23,
+        "std": 11.81,
+        "min": 60.0,
+        "max": 98.0
+      },
+      "chemistry_score": {
+        "mean": 77.0,
+        "std": 9.21,
+        "min": 64.0,
+        "max": 97.0
+      },
+      "biology_score": {
+        "mean": 80.77,
+        "std": 9.78,
+        "min": 63.0,
+        "max": 97.0
+      },
+      "english_score": {
+        "mean": 77.69,
+        "std": 13.11,
+        "min": 60.0,
+        "max": 99.0
+      },
+      "geography_score": {
+        "mean": 81.0,
+        "std": 9.18,
+        "min": 63.0,
+        "max": 100.0
+      }
+    }
+  },
+  "Banker": {
+    "career_aspiration": "Banker",
+    "holdout_students_count": 34,
+    "eligible_count": 0,
+    "ineligible_count": 34,
+    "eligibility_rate_percentage": 0.0,
+    "mapped_course": "Banking / Finance",
+    "mapping_category": "Mapped and Defined",
+    "required_allowed_streams": [
+      "NON_SCIENCE"
+    ],
+    "required_subjects": [
+      "economics"
+    ],
+    "score_threshold": "score > 0 (subject availability check)",
+    "rejection_reasons": {
+      "STREAM_ROUTE_UNKNOWN: Commerce route is unavailable for this stream.": 34
+    },
+    "score_distribution": {
+      "math_score": {
+        "mean": 85.24,
+        "std": 7.58,
+        "min": 75.0,
+        "max": 100.0
+      },
+      "history_score": {
+        "mean": 79.79,
+        "std": 12.05,
+        "min": 62.0,
+        "max": 100.0
+      },
+      "physics_score": {
+        "mean": 79.21,
+        "std": 11.54,
+        "min": 61.0,
+        "max": 99.0
+      },
+      "chemistry_score": {
+        "mean": 78.03,
+        "std": 12.48,
+        "min": 60.0,
+        "max": 98.0
+      },
+      "biology_score": {
+        "mean": 82.94,
+        "std": 11.63,
+        "min": 63.0,
+        "max": 100.0
+      },
+      "english_score": {
+        "mean": 86.79,
+        "std": 7.14,
+        "min": 75.0,
+        "max": 98.0
+      },
+      "geography_score": {
+        "mean": 82.97,
+        "std": 11.45,
+        "min": 61.0,
+        "max": 99.0
+      }
+    }
+  },
+  "Business Owner": {
+    "career_aspiration": "Business Owner",
+    "holdout_students_count": 62,
+    "eligible_count": 62,
+    "ineligible_count": 0,
+    "eligibility_rate_percentage": 100.0,
+    "mapped_course": "BBA \u2014 Business Administration",
+    "mapping_category": "Mapped and Defined",
+    "required_allowed_streams": [
+      "PCMCS",
+      "PCMBZ",
+      "PCBZCS",
+      "NON_SCIENCE"
+    ],
+    "required_subjects": [
+      "english"
+    ],
+    "score_threshold": "score > 0 (subject availability check)",
+    "rejection_reasons": {},
+    "score_distribution": {
+      "math_score": {
+        "mean": 67.52,
+        "std": 18.61,
+        "min": 40.0,
+        "max": 100.0
+      },
+      "history_score": {
+        "mean": 70.06,
+        "std": 13.94,
+        "min": 50.0,
+        "max": 100.0
+      },
+      "physics_score": {
+        "mean": 74.39,
+        "std": 15.17,
+        "min": 50.0,
+        "max": 100.0
+      },
+      "chemistry_score": {
+        "mean": 72.66,
+        "std": 13.5,
+        "min": 50.0,
+        "max": 100.0
+      },
+      "biology_score": {
+        "mean": 72.6,
+        "std": 13.34,
+        "min": 50.0,
+        "max": 99.0
+      },
+      "english_score": {
+        "mean": 76.24,
+        "std": 14.95,
+        "min": 50.0,
+        "max": 99.0
+      },
+      "geography_score": {
+        "mean": 81.16,
+        "std": 12.34,
+        "min": 60.0,
+        "max": 100.0
+      }
+    }
+  },
+  "Construction Engineer": {
+    "career_aspiration": "Construction Engineer",
+    "holdout_students_count": 14,
+    "eligible_count": 0,
+    "ineligible_count": 14,
+    "eligibility_rate_percentage": 0.0,
+    "mapped_course": "Construction Engineer",
+    "mapping_category": "Unmapped (Resolves to Career Name; Absent from Eligibility Policy)",
+    "required_allowed_streams": "N/A (Course not defined in eligibility rules)",
+    "required_subjects": [],
+    "score_threshold": "N/A",
+    "rejection_reasons": {
+      "UNKNOWN_COURSE: Unknown course: Construction Engineer": 14
+    },
+    "score_distribution": {
+      "math_score": {
+        "mean": 87.5,
+        "std": 4.67,
+        "min": 80.0,
+        "max": 96.0
+      },
+      "history_score": {
+        "mean": 83.29,
+        "std": 13.02,
+        "min": 61.0,
+        "max": 100.0
+      },
+      "physics_score": {
+        "mean": 88.93,
+        "std": 6.26,
+        "min": 81.0,
+        "max": 99.0
+      },
+      "chemistry_score": {
+        "mean": 76.0,
+        "std": 14.46,
+        "min": 60.0,
+        "max": 99.0
+      },
+      "biology_score": {
+        "mean": 84.86,
+        "std": 9.66,
+        "min": 64.0,
+        "max": 99.0
+      },
+      "english_score": {
+        "mean": 75.57,
+        "std": 11.0,
+        "min": 60.0,
+        "max": 95.0
+      },
+      "geography_score": {
+        "mean": 71.21,
+        "std": 8.07,
+        "min": 61.0,
+        "max": 83.0
+      }
+    }
+  },
+  "Designer": {
+    "career_aspiration": "Designer",
+    "holdout_students_count": 11,
+    "eligible_count": 0,
+    "ineligible_count": 11,
+    "eligibility_rate_percentage": 0.0,
+    "mapped_course": "Designer",
+    "mapping_category": "Unmapped (Resolves to Career Name; Absent from Eligibility Policy)",
+    "required_allowed_streams": "N/A (Course not defined in eligibility rules)",
+    "required_subjects": [],
+    "score_threshold": "N/A",
+    "rejection_reasons": {
+      "UNKNOWN_COURSE: Unknown course: Designer": 11
+    },
+    "score_distribution": {
+      "math_score": {
+        "mean": 81.27,
+        "std": 12.03,
+        "min": 65.0,
+        "max": 99.0
+      },
+      "history_score": {
+        "mean": 79.45,
+        "std": 12.48,
+        "min": 62.0,
+        "max": 98.0
+      },
+      "physics_score": {
+        "mean": 84.91,
+        "std": 11.9,
+        "min": 60.0,
+        "max": 97.0
+      },
+      "chemistry_score": {
+        "mean": 74.73,
+        "std": 11.83,
+        "min": 60.0,
+        "max": 96.0
+      },
+      "biology_score": {
+        "mean": 89.18,
+        "std": 6.16,
+        "min": 78.0,
+        "max": 99.0
+      },
+      "english_score": {
+        "mean": 85.0,
+        "std": 5.78,
+        "min": 74.0,
+        "max": 93.0
+      },
+      "geography_score": {
+        "mean": 84.55,
+        "std": 10.63,
+        "min": 72.0,
+        "max": 100.0
+      }
+    }
+  },
+  "Doctor": {
+    "career_aspiration": "Doctor",
+    "holdout_students_count": 24,
+    "eligible_count": 24,
+    "ineligible_count": 0,
+    "eligibility_rate_percentage": 100.0,
+    "mapped_course": "MBBS \u2014 Medicine",
+    "mapping_category": "Mapped and Defined",
+    "required_allowed_streams": [
+      "PCMBZ",
+      "PCBZCS"
+    ],
+    "required_subjects": [
+      "english",
+      "physics",
+      "chemistry",
+      "biology"
+    ],
+    "score_threshold": "score > 0 (subject availability check)",
+    "rejection_reasons": {},
+    "score_distribution": {
+      "math_score": {
+        "mean": 92.75,
+        "std": 5.09,
+        "min": 82.0,
+        "max": 100.0
+      },
+      "history_score": {
+        "mean": 88.08,
+        "std": 7.92,
+        "min": 71.0,
+        "max": 100.0
+      },
+      "physics_score": {
+        "mean": 90.83,
+        "std": 6.44,
+        "min": 80.0,
+        "max": 100.0
+      },
+      "chemistry_score": {
+        "mean": 92.92,
+        "std": 5.53,
+        "min": 80.0,
+        "max": 100.0
+      },
+      "biology_score": {
+        "mean": 92.29,
+        "std": 5.18,
+        "min": 85.0,
+        "max": 100.0
+      },
+      "english_score": {
+        "mean": 83.33,
+        "std": 11.32,
+        "min": 61.0,
+        "max": 97.0
+      },
+      "geography_score": {
+        "mean": 90.04,
+        "std": 6.88,
+        "min": 74.0,
+        "max": 100.0
+      }
+    }
+  },
+  "Game Developer": {
+    "career_aspiration": "Game Developer",
+    "holdout_students_count": 13,
+    "eligible_count": 13,
+    "ineligible_count": 0,
+    "eligibility_rate_percentage": 100.0,
+    "mapped_course": "B.Tech / B.E. \u2014 Computer Science & IT",
+    "mapping_category": "Mapped and Defined",
+    "required_allowed_streams": [
+      "PCMCS",
+      "PCMBZ"
+    ],
+    "required_subjects": [
+      "physics",
+      "mathematics"
+    ],
+    "score_threshold": "score > 0 (subject availability check)",
+    "rejection_reasons": {},
+    "score_distribution": {
+      "math_score": {
+        "mean": 89.38,
+        "std": 6.02,
+        "min": 80.0,
+        "max": 99.0
+      },
+      "history_score": {
+        "mean": 72.69,
+        "std": 11.12,
+        "min": 60.0,
+        "max": 97.0
+      },
+      "physics_score": {
+        "mean": 92.15,
+        "std": 6.2,
+        "min": 81.0,
+        "max": 100.0
+      },
+      "chemistry_score": {
+        "mean": 75.08,
+        "std": 9.06,
+        "min": 61.0,
+        "max": 94.0
+      },
+      "biology_score": {
+        "mean": 80.85,
+        "std": 10.32,
+        "min": 67.0,
+        "max": 100.0
+      },
+      "english_score": {
+        "mean": 80.77,
+        "std": 10.61,
+        "min": 65.0,
+        "max": 98.0
+      },
+      "geography_score": {
+        "mean": 76.62,
+        "std": 13.02,
+        "min": 61.0,
+        "max": 99.0
+      }
+    }
+  },
+  "Government Officer": {
+    "career_aspiration": "Government Officer",
+    "holdout_students_count": 12,
+    "eligible_count": 0,
+    "ineligible_count": 12,
+    "eligibility_rate_percentage": 0.0,
+    "mapped_course": "BA Political Science",
+    "mapping_category": "Mapped and Defined",
+    "required_allowed_streams": [
+      "NON_SCIENCE"
+    ],
+    "required_subjects": [
+      "history"
+    ],
+    "score_threshold": "score > 0 (subject availability check)",
+    "rejection_reasons": {
+      "STREAM_ROUTE_UNKNOWN: Arts/humanities route is unavailable for this stream.": 12
+    },
+    "score_distribution": {
+      "math_score": {
+        "mean": 81.58,
+        "std": 12.42,
+        "min": 61.0,
+        "max": 98.0
+      },
+      "history_score": {
+        "mean": 87.92,
+        "std": 7.01,
+        "min": 74.0,
+        "max": 95.0
+      },
+      "physics_score": {
+        "mean": 83.42,
+        "std": 8.99,
+        "min": 70.0,
+        "max": 97.0
+      },
+      "chemistry_score": {
+        "mean": 77.83,
+        "std": 12.47,
+        "min": 61.0,
+        "max": 97.0
+      },
+      "biology_score": {
+        "mean": 83.5,
+        "std": 8.13,
+        "min": 69.0,
+        "max": 97.0
+      },
+      "english_score": {
+        "mean": 79.25,
+        "std": 9.81,
+        "min": 67.0,
+        "max": 99.0
+      },
+      "geography_score": {
+        "mean": 80.42,
+        "std": 11.03,
+        "min": 62.0,
+        "max": 97.0
+      }
+    }
+  },
+  "Lawyer": {
+    "career_aspiration": "Lawyer",
+    "holdout_students_count": 27,
+    "eligible_count": 0,
+    "ineligible_count": 27,
+    "eligibility_rate_percentage": 0.0,
+    "mapped_course": "BA LLB \u2014 Integrated Law",
+    "mapping_category": "Mapped but Missing in Eligibility Policy",
+    "required_allowed_streams": "N/A (Course not defined in eligibility rules)",
+    "required_subjects": [],
+    "score_threshold": "N/A",
+    "rejection_reasons": {
+      "UNKNOWN_COURSE: Unknown course: BA LLB \u2014 Integrated Law": 27
+    },
+    "score_distribution": {
+      "math_score": {
+        "mean": 85.44,
+        "std": 8.24,
+        "min": 71.0,
+        "max": 100.0
+      },
+      "history_score": {
+        "mean": 89.04,
+        "std": 5.61,
+        "min": 81.0,
+        "max": 100.0
+      },
+      "physics_score": {
+        "mean": 79.04,
+        "std": 11.33,
+        "min": 62.0,
+        "max": 99.0
+      },
+      "chemistry_score": {
+        "mean": 77.04,
+        "std": 8.45,
+        "min": 61.0,
+        "max": 95.0
+      },
+      "biology_score": {
+        "mean": 78.22,
+        "std": 12.45,
+        "min": 60.0,
+        "max": 100.0
+      },
+      "english_score": {
+        "mean": 90.26,
+        "std": 6.08,
+        "min": 80.0,
+        "max": 99.0
+      },
+      "geography_score": {
+        "mean": 81.56,
+        "std": 12.02,
+        "min": 60.0,
+        "max": 100.0
+      }
+    }
+  },
+  "Real Estate Developer": {
+    "career_aspiration": "Real Estate Developer",
+    "holdout_students_count": 17,
+    "eligible_count": 17,
+    "ineligible_count": 0,
+    "eligibility_rate_percentage": 100.0,
+    "mapped_course": "BBA \u2014 Business Administration",
+    "mapping_category": "Mapped and Defined",
+    "required_allowed_streams": [
+      "PCMCS",
+      "PCMBZ",
+      "PCBZCS",
+      "NON_SCIENCE"
+    ],
+    "required_subjects": [
+      "english"
+    ],
+    "score_threshold": "score > 0 (subject availability check)",
+    "rejection_reasons": {},
+    "score_distribution": {
+      "math_score": {
+        "mean": 76.71,
+        "std": 13.05,
+        "min": 57.0,
+        "max": 99.0
+      },
+      "history_score": {
+        "mean": 78.18,
+        "std": 10.6,
+        "min": 63.0,
+        "max": 96.0
+      },
+      "physics_score": {
+        "mean": 84.65,
+        "std": 12.1,
+        "min": 60.0,
+        "max": 100.0
+      },
+      "chemistry_score": {
+        "mean": 79.18,
+        "std": 12.11,
+        "min": 60.0,
+        "max": 98.0
+      },
+      "biology_score": {
+        "mean": 76.82,
+        "std": 10.75,
+        "min": 60.0,
+        "max": 94.0
+      },
+      "english_score": {
+        "mean": 78.76,
+        "std": 10.41,
+        "min": 60.0,
+        "max": 96.0
+      },
+      "geography_score": {
+        "mean": 81.82,
+        "std": 9.1,
+        "min": 66.0,
+        "max": 99.0
+      }
+    }
+  },
+  "Scientist": {
+    "career_aspiration": "Scientist",
+    "holdout_students_count": 8,
+    "eligible_count": 0,
+    "ineligible_count": 8,
+    "eligibility_rate_percentage": 0.0,
+    "mapped_course": "Scientist",
+    "mapping_category": "Unmapped (Resolves to Career Name; Absent from Eligibility Policy)",
+    "required_allowed_streams": "N/A (Course not defined in eligibility rules)",
+    "required_subjects": [],
+    "score_threshold": "N/A",
+    "rejection_reasons": {
+      "UNKNOWN_COURSE: Unknown course: Scientist": 8
+    },
+    "score_distribution": {
+      "math_score": {
+        "mean": 86.75,
+        "std": 7.74,
+        "min": 75.0,
+        "max": 98.0
+      },
+      "history_score": {
+        "mean": 80.5,
+        "std": 14.21,
+        "min": 60.0,
+        "max": 98.0
+      },
+      "physics_score": {
+        "mean": 91.88,
+        "std": 2.76,
+        "min": 89.0,
+        "max": 96.0
+      },
+      "chemistry_score": {
+        "mean": 90.38,
+        "std": 3.67,
+        "min": 85.0,
+        "max": 97.0
+      },
+      "biology_score": {
+        "mean": 87.25,
+        "std": 5.97,
+        "min": 80.0,
+        "max": 99.0
+      },
+      "english_score": {
+        "mean": 76.75,
+        "std": 10.54,
+        "min": 62.0,
+        "max": 89.0
+      },
+      "geography_score": {
+        "mean": 80.75,
+        "std": 9.43,
+        "min": 68.0,
+        "max": 92.0
+      }
+    }
+  },
+  "Social Network Studies": {
+    "career_aspiration": "Social Network Studies",
+    "holdout_students_count": 44,
+    "eligible_count": 0,
+    "ineligible_count": 44,
+    "eligibility_rate_percentage": 0.0,
+    "mapped_course": "Social Network Studies",
+    "mapping_category": "Unmapped (Resolves to Career Name; Absent from Eligibility Policy)",
+    "required_allowed_streams": "N/A (Course not defined in eligibility rules)",
+    "required_subjects": [],
+    "score_threshold": "N/A",
+    "rejection_reasons": {
+      "UNKNOWN_COURSE: Unknown course: Social Network Studies": 44
+    },
+    "score_distribution": {
+      "math_score": {
+        "mean": 78.3,
+        "std": 11.51,
+        "min": 60.0,
+        "max": 100.0
+      },
+      "history_score": {
+        "mean": 77.02,
+        "std": 10.9,
+        "min": 61.0,
+        "max": 100.0
+      },
+      "physics_score": {
+        "mean": 81.45,
+        "std": 11.55,
+        "min": 60.0,
+        "max": 100.0
+      },
+      "chemistry_score": {
+        "mean": 76.59,
+        "std": 11.74,
+        "min": 60.0,
+        "max": 99.0
+      },
+      "biology_score": {
+        "mean": 78.82,
+        "std": 11.59,
+        "min": 60.0,
+        "max": 100.0
+      },
+      "english_score": {
+        "mean": 79.2,
+        "std": 10.61,
+        "min": 61.0,
+        "max": 99.0
+      },
+      "geography_score": {
+        "mean": 78.89,
+        "std": 11.89,
+        "min": 60.0,
+        "max": 100.0
+      }
+    }
+  },
+  "Software Engineer": {
+    "career_aspiration": "Software Engineer",
+    "holdout_students_count": 63,
+    "eligible_count": 63,
+    "ineligible_count": 0,
+    "eligibility_rate_percentage": 100.0,
+    "mapped_course": "B.Tech / B.E. \u2014 Computer Science & IT",
+    "mapping_category": "Mapped and Defined",
+    "required_allowed_streams": [
+      "PCMCS",
+      "PCMBZ"
+    ],
+    "required_subjects": [
+      "physics",
+      "mathematics"
+    ],
+    "score_threshold": "score > 0 (subject availability check)",
+    "rejection_reasons": {},
+    "score_distribution": {
+      "math_score": {
+        "mean": 91.52,
+        "std": 4.14,
+        "min": 85.0,
+        "max": 100.0
+      },
+      "history_score": {
+        "mean": 82.71,
+        "std": 11.6,
+        "min": 60.0,
+        "max": 100.0
+      },
+      "physics_score": {
+        "mean": 80.25,
+        "std": 10.96,
+        "min": 60.0,
+        "max": 100.0
+      },
+      "chemistry_score": {
+        "mean": 81.37,
+        "std": 12.71,
+        "min": 60.0,
+        "max": 100.0
+      },
+      "biology_score": {
+        "mean": 79.43,
+        "std": 12.48,
+        "min": 60.0,
+        "max": 100.0
+      },
+      "english_score": {
+        "mean": 80.87,
+        "std": 11.33,
+        "min": 61.0,
+        "max": 99.0
+      },
+      "geography_score": {
+        "mean": 80.75,
+        "std": 11.61,
+        "min": 60.0,
+        "max": 100.0
+      }
+    }
+  },
+  "Stock Investor": {
+    "career_aspiration": "Stock Investor",
+    "holdout_students_count": 15,
+    "eligible_count": 0,
+    "ineligible_count": 15,
+    "eligibility_rate_percentage": 0.0,
+    "mapped_course": "Banking / Finance",
+    "mapping_category": "Mapped and Defined",
+    "required_allowed_streams": [
+      "NON_SCIENCE"
+    ],
+    "required_subjects": [
+      "economics"
+    ],
+    "score_threshold": "score > 0 (subject availability check)",
+    "rejection_reasons": {
+      "STREAM_ROUTE_UNKNOWN: Commerce route is unavailable for this stream.": 15
+    },
+    "score_distribution": {
+      "math_score": {
+        "mean": 88.8,
+        "std": 7.97,
+        "min": 75.0,
+        "max": 100.0
+      },
+      "history_score": {
+        "mean": 77.33,
+        "std": 11.34,
+        "min": 62.0,
+        "max": 97.0
+      },
+      "physics_score": {
+        "mean": 78.67,
+        "std": 12.29,
+        "min": 61.0,
+        "max": 100.0
+      },
+      "chemistry_score": {
+        "mean": 79.47,
+        "std": 11.68,
+        "min": 60.0,
+        "max": 96.0
+      },
+      "biology_score": {
+        "mean": 85.73,
+        "std": 14.18,
+        "min": 61.0,
+        "max": 100.0
+      },
+      "english_score": {
+        "mean": 78.87,
+        "std": 11.6,
+        "min": 60.0,
+        "max": 94.0
+      },
+      "geography_score": {
+        "mean": 76.73,
+        "std": 11.36,
+        "min": 60.0,
+        "max": 99.0
+      }
+    }
+  },
+  "Teacher": {
+    "career_aspiration": "Teacher",
+    "holdout_students_count": 12,
+    "eligible_count": 0,
+    "ineligible_count": 12,
+    "eligibility_rate_percentage": 0.0,
+    "mapped_course": "Teacher",
+    "mapping_category": "Unmapped (Resolves to Career Name; Absent from Eligibility Policy)",
+    "required_allowed_streams": "N/A (Course not defined in eligibility rules)",
+    "required_subjects": [],
+    "score_threshold": "N/A",
+    "rejection_reasons": {
+      "UNKNOWN_COURSE: Unknown course: Teacher": 12
+    },
+    "score_distribution": {
+      "math_score": {
+        "mean": 75.42,
+        "std": 10.54,
+        "min": 61.0,
+        "max": 93.0
+      },
+      "history_score": {
+        "mean": 80.0,
+        "std": 12.68,
+        "min": 62.0,
+        "max": 100.0
+      },
+      "physics_score": {
+        "mean": 86.75,
+        "std": 9.76,
+        "min": 66.0,
+        "max": 99.0
+      },
+      "chemistry_score": {
+        "mean": 82.42,
+        "std": 14.48,
+        "min": 60.0,
+        "max": 99.0
+      },
+      "biology_score": {
+        "mean": 81.25,
+        "std": 11.55,
+        "min": 60.0,
+        "max": 96.0
+      },
+      "english_score": {
+        "mean": 86.92,
+        "std": 8.94,
+        "min": 71.0,
+        "max": 98.0
+      },
+      "geography_score": {
+        "mean": 80.58,
+        "std": 9.51,
+        "min": 66.0,
+        "max": 98.0
+      }
+    }
+  },
+  "Writer": {
+    "career_aspiration": "Writer",
+    "holdout_students_count": 6,
+    "eligible_count": 0,
+    "ineligible_count": 6,
+    "eligibility_rate_percentage": 0.0,
+    "mapped_course": "BA English",
+    "mapping_category": "Mapped and Defined",
+    "required_allowed_streams": [
+      "NON_SCIENCE"
+    ],
+    "required_subjects": [
+      "english"
+    ],
+    "score_threshold": "score > 0 (subject availability check)",
+    "rejection_reasons": {
+      "STREAM_ROUTE_UNKNOWN: Arts/humanities route is unavailable for this stream.": 6
+    },
+    "score_distribution": {
+      "math_score": {
+        "mean": 72.5,
+        "std": 9.96,
+        "min": 62.0,
+        "max": 89.0
+      },
+      "history_score": {
+        "mean": 79.83,
+        "std": 5.61,
+        "min": 73.0,
+        "max": 87.0
+      },
+      "physics_score": {
+        "mean": 85.33,
+        "std": 12.81,
+        "min": 64.0,
+        "max": 96.0
+      },
+      "chemistry_score": {
+        "mean": 78.17,
+        "std": 8.31,
+        "min": 62.0,
+        "max": 87.0
+      },
+      "biology_score": {
+        "mean": 86.83,
+        "std": 7.9,
+        "min": 73.0,
+        "max": 96.0
+      },
+      "english_score": {
+        "mean": 95.17,
+        "std": 3.44,
+        "min": 90.0,
+        "max": 99.0
+      },
+      "geography_score": {
+        "mean": 81.83,
+        "std": 8.49,
+        "min": 73.0,
+        "max": 99.0
+      }
+    }
+  }
+}

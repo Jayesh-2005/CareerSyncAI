@@ -1,6 +1,6 @@
 import { useEffect, useState, useMemo } from 'react'
 import { useLocation, Link } from 'react-router-dom'
-import { FiAward, FiBookOpen, FiBriefcase, FiDownload, FiStar, FiTrendingUp, FiCheckCircle, FiTarget, FiZap, FiHelpCircle, FiAlertTriangle, FiExternalLink } from 'react-icons/fi'
+import { FiAward, FiBookOpen, FiBriefcase, FiDownload, FiStar, FiCheckCircle, FiZap, FiAlertTriangle, FiExternalLink } from 'react-icons/fi'
 import Card from '../components/UI/Card'
 import Button from '../components/UI/Button'
 import LoadingSpinner from '../components/UI/LoadingSpinner'
@@ -95,7 +95,6 @@ const generatePersonalizedJustification = (courseName, academicDetails = {}, kno
 
   const reasoningScore = knowledgeScores?.reasoning_knowledge || 0;
   const progScore = knowledgeScores?.programming_knowledge || 0;
-  const mathsScore = knowledgeScores?.mathematics_knowledge || 0;
   const businessScore = knowledgeScores?.business_studies_knowledge || 0;
   const accScore = knowledgeScores?.accountancy_knowledge || 0;
 
@@ -235,7 +234,6 @@ const generatePersonalizedJustification = (courseName, academicDetails = {}, kno
     }
     evidencePoints.push(`Eligible for Humanities & Social Sciences pathways`);
 
-    const subjList = subjectsStr.length > 0 ? subjectsStr.join(' and ') : 'humanities and social sciences';
     justificationText = `Psychology / Humanities is recommended because your background in ${stream} and assessment performance indicate a stronger alignment with analytical, communication, human-behaviour, and policy-oriented subjects.`;
   }
 

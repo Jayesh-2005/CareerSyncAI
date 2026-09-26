@@ -1,0 +1,543 @@
+{
+  "experiment_name": "stage_5_eligibility_rule_audit",
+  "dataset_source": "ml/research_experiments/data/clean_student_scores_2k.csv",
+  "raw_dataset_source": "ml/data/raw/student-scores-6k.csv",
+  "holdout_sample_size": 400,
+  "overall_eligibility": {
+    "eligible_count": 179,
+    "ineligible_count": 221,
+    "eligibility_rate_percentage": 44.75
+  },
+  "rejection_cause_aggregation": [
+    {
+      "reason": "STREAM_ROUTE_UNKNOWN: Commerce route is unavailable for this stream.",
+      "affected_students_count": 74,
+      "affected_percentage_of_holdout": 18.5,
+      "affected_percentage_of_ineligible": 33.48
+    },
+    {
+      "reason": "UNKNOWN_COURSE: Unknown course: Social Network Studies",
+      "affected_students_count": 44,
+      "affected_percentage_of_holdout": 11.0,
+      "affected_percentage_of_ineligible": 19.91
+    },
+    {
+      "reason": "UNKNOWN_COURSE: Unknown course: BA LLB \u2014 Integrated Law",
+      "affected_students_count": 27,
+      "affected_percentage_of_holdout": 6.75,
+      "affected_percentage_of_ineligible": 12.22
+    },
+    {
+      "reason": "STREAM_ROUTE_UNKNOWN: Arts/humanities route is unavailable for this stream.",
+      "affected_students_count": 18,
+      "affected_percentage_of_holdout": 4.5,
+      "affected_percentage_of_ineligible": 8.14
+    },
+    {
+      "reason": "UNKNOWN_COURSE: Unknown course: Construction Engineer",
+      "affected_students_count": 14,
+      "affected_percentage_of_holdout": 3.5,
+      "affected_percentage_of_ineligible": 6.33
+    },
+    {
+      "reason": "UNKNOWN_COURSE: Unknown course: Artist",
+      "affected_students_count": 13,
+      "affected_percentage_of_holdout": 3.25,
+      "affected_percentage_of_ineligible": 5.88
+    },
+    {
+      "reason": "UNKNOWN_COURSE: Unknown course: Teacher",
+      "affected_students_count": 12,
+      "affected_percentage_of_holdout": 3.0,
+      "affected_percentage_of_ineligible": 5.43
+    },
+    {
+      "reason": "UNKNOWN_COURSE: Unknown course: Designer",
+      "affected_students_count": 11,
+      "affected_percentage_of_holdout": 2.75,
+      "affected_percentage_of_ineligible": 4.98
+    },
+    {
+      "reason": "UNKNOWN_COURSE: Unknown course: Scientist",
+      "affected_students_count": 8,
+      "affected_percentage_of_holdout": 2.0,
+      "affected_percentage_of_ineligible": 3.62
+    }
+  ],
+  "rejection_categories": {
+    "UNKNOWN_COURSE (Course not recognized in eligibility policy)": {
+      "count": 129,
+      "percentage_of_holdout": 32.25,
+      "affected_careers": [
+        "Artist",
+        "Construction Engineer",
+        "Designer",
+        "Lawyer",
+        "Scientist",
+        "Social Network Studies",
+        "Teacher"
+      ]
+    },
+    "STREAM_ROUTE_UNKNOWN (Simulated PCMBZ stream ineligible for Commerce/Arts routes)": {
+      "count": 92,
+      "percentage_of_holdout": 23.0,
+      "affected_careers": [
+        "Accountant",
+        "Banker",
+        "Government Officer",
+        "Stock Investor",
+        "Writer"
+      ]
+    },
+    "MANDATORY_SUBJECT_UNAVAILABLE (Missing or non-positive score)": {
+      "count": 0,
+      "percentage_of_holdout": 0.0,
+      "affected_careers": []
+    }
+  },
+  "ceiling_analysis": {
+    "ground_truth_eligible_count": 179,
+    "total_holdout_students": 400,
+    "ground_truth_eligible_rate": 44.75,
+    "passable_classes_under_simulation": [
+      "Business Owner",
+      "Doctor",
+      "Game Developer",
+      "Real Estate Developer",
+      "Software Engineer"
+    ],
+    "number_of_passable_classes": 5,
+    "mechanism_explanation": "Because every student in the dataset has positive marks across all science subjects, the evaluation simulation assigned stream='PCMBZ' to all 400 holdout profiles. Under stream='PCMBZ', exactly 5 of the 17 candidate career classes ('Business Owner', 'Doctor', 'Game Developer', 'Real Estate Developer', 'Software Engineer') satisfy the eligibility policy. Consequently, for every student, the post-filter candidate recommendation list contains at most 5 careers. When a student's ground truth aspiration belongs to these 5 classes (179 students, exactly 44.75%), that true career is always included in the top-5 eligible candidates regardless of rank. When a student's aspiration is among the remaining 12 classes (221 students, exactly 55.25%), the true career is excluded by the filter. Hence, post-filter Top-5 accuracy converges mathematically to exactly 44.75% across all ranking models."
+  },
+  "distinction_stated_vs_recommended": {
+    "dimension_A_stated_aspiration_eligibility": {
+      "definition": "Evaluation of whether the student's self-declared ground truth career aspiration satisfies the deterministic eligibility policy given their curriculum stream and marks.",
+      "holdout_eligible_count": 179,
+      "holdout_ineligible_count": 221,
+      "holdout_eligibility_rate": 44.75,
+      "nature": "Property of the test dataset and course catalog mapping."
+    },
+    "dimension_B_model_recommendation_eligibility": {
+      "definition": "Evaluation of whether the predicted careers output by the recommender pass the deterministic eligibility policy before presentation to the user.",
+      "production_filter_behavior": "Post-prediction safety filter removes ineligible candidates from the ranked list.",
+      "post_filter_recommendation_eligibility_rate": "100.0% (all delivered recommendations are guaranteed eligible by definition).",
+      "nature": "Operational safety constraint of the recommendation engine."
+    },
+    "critical_insight": "An ineligible stated aspiration does not signify model error. If a student aspiring to become an Accountant is evaluated under a science-only stream profile without Accountancy evidence, the recommendation filter correctly suppresses Accountant recommendations in accordance with policy. The 44.75% ceiling reflects cross-stream curriculum incompatibility between the dataset's ground truth aspirations and the eligibility policy, not a predictive deficiency of the Random Forest or Semantic models."
+  },
+  "career_mapping_analysis": {
+    "Accountant": {
+      "compatibility_json_entry": [
+        "B.Com"
+      ],
+      "resolved_course": "B.Com",
+      "defined_in_eligibility_rules": true,
+      "mapping_category": "Mapped and Defined"
+    },
+    "Artist": {
+      "compatibility_json_entry": [],
+      "resolved_course": "Artist",
+      "defined_in_eligibility_rules": false,
+      "mapping_category": "Unmapped (Resolves to Career Name; Absent from Eligibility Policy)"
+    },
+    "Banker": {
+      "compatibility_json_entry": [
+        "Banking / Finance"
+      ],
+      "resolved_course": "Banking / Finance",
+      "defined_in_eligibility_rules": true,
+      "mapping_category": "Mapped and Defined"
+    },
+    "Business Owner": {
+      "compatibility_json_entry": [
+        "BBA \u2014 Business Administration"
+      ],
+      "resolved_course": "BBA \u2014 Business Administration",
+      "defined_in_eligibility_rules": true,
+      "mapping_category": "Mapped and Defined"
+    },
+    "Construction Engineer": {
+      "compatibility_json_entry": [],
+      "resolved_course": "Construction Engineer",
+      "defined_in_eligibility_rules": false,
+      "mapping_category": "Unmapped (Resolves to Career Name; Absent from Eligibility Policy)"
+    },
+    "Designer": {
+      "compatibility_json_entry": [],
+      "resolved_course": "Designer",
+      "defined_in_eligibility_rules": false,
+      "mapping_category": "Unmapped (Resolves to Career Name; Absent from Eligibility Policy)"
+    },
+    "Doctor": {
+      "compatibility_json_entry": [
+        "MBBS \u2014 Medicine"
+      ],
+      "resolved_course": "MBBS \u2014 Medicine",
+      "defined_in_eligibility_rules": true,
+      "mapping_category": "Mapped and Defined"
+    },
+    "Game Developer": {
+      "compatibility_json_entry": [
+        "B.Tech / B.E. \u2014 Computer Science & IT"
+      ],
+      "resolved_course": "B.Tech / B.E. \u2014 Computer Science & IT",
+      "defined_in_eligibility_rules": true,
+      "mapping_category": "Mapped and Defined"
+    },
+    "Government Officer": {
+      "compatibility_json_entry": [
+        "BA Political Science"
+      ],
+      "resolved_course": "BA Political Science",
+      "defined_in_eligibility_rules": true,
+      "mapping_category": "Mapped and Defined"
+    },
+    "Lawyer": {
+      "compatibility_json_entry": [
+        "BA LLB \u2014 Integrated Law"
+      ],
+      "resolved_course": "BA LLB \u2014 Integrated Law",
+      "defined_in_eligibility_rules": false,
+      "mapping_category": "Mapped but Missing in Eligibility Policy"
+    },
+    "Real Estate Developer": {
+      "compatibility_json_entry": [
+        "BBA \u2014 Business Administration"
+      ],
+      "resolved_course": "BBA \u2014 Business Administration",
+      "defined_in_eligibility_rules": true,
+      "mapping_category": "Mapped and Defined"
+    },
+    "Scientist": {
+      "compatibility_json_entry": [],
+      "resolved_course": "Scientist",
+      "defined_in_eligibility_rules": false,
+      "mapping_category": "Unmapped (Resolves to Career Name; Absent from Eligibility Policy)"
+    },
+    "Social Network Studies": {
+      "compatibility_json_entry": [],
+      "resolved_course": "Social Network Studies",
+      "defined_in_eligibility_rules": false,
+      "mapping_category": "Unmapped (Resolves to Career Name; Absent from Eligibility Policy)"
+    },
+    "Software Engineer": {
+      "compatibility_json_entry": [
+        "B.Tech / B.E. \u2014 Computer Science & IT"
+      ],
+      "resolved_course": "B.Tech / B.E. \u2014 Computer Science & IT",
+      "defined_in_eligibility_rules": true,
+      "mapping_category": "Mapped and Defined"
+    },
+    "Stock Investor": {
+      "compatibility_json_entry": [
+        "Banking / Finance"
+      ],
+      "resolved_course": "Banking / Finance",
+      "defined_in_eligibility_rules": true,
+      "mapping_category": "Mapped and Defined"
+    },
+    "Teacher": {
+      "compatibility_json_entry": [],
+      "resolved_course": "Teacher",
+      "defined_in_eligibility_rules": false,
+      "mapping_category": "Unmapped (Resolves to Career Name; Absent from Eligibility Policy)"
+    },
+    "Writer": {
+      "compatibility_json_entry": [
+        "BA English"
+      ],
+      "resolved_course": "BA English",
+      "defined_in_eligibility_rules": true,
+      "mapping_category": "Mapped and Defined"
+    }
+  },
+  "rule_inventory": {
+    "valid_streams": [
+      "PCMCS",
+      "PCMBZ",
+      "PCBZCS",
+      "NON_SCIENCE"
+    ],
+    "stream_aliases": {
+      "SCIENCE": "PCMCS",
+      "BIOLOGY": "PCMBZ",
+      "PURE SCIENCE": "PCMBZ",
+      "ARTS": "NON_SCIENCE",
+      "COMMERCE": "NON_SCIENCE",
+      "BUSINESS MATHS": "NON_SCIENCE"
+    },
+    "course_catalog_rules": {
+      "B.Tech / B.E. \u2014 Computer Science & IT": {
+        "group": "Science / Technology",
+        "allowed_streams": [
+          "PCMCS",
+          "PCMBZ"
+        ],
+        "required_subjects": [
+          "physics",
+          "mathematics"
+        ],
+        "score_threshold": "score > 0 (subject availability check)",
+        "special_conditions": null
+      },
+      "B.Sc. Computer Science": {
+        "group": "Science / Technology",
+        "allowed_streams": [
+          "PCMCS",
+          "PCMBZ"
+        ],
+        "required_subjects": [
+          "mathematics"
+        ],
+        "score_threshold": "score > 0 (subject availability check)",
+        "special_conditions": null
+      },
+      "B.Sc. Data Science": {
+        "group": "Science / Technology",
+        "allowed_streams": [
+          "PCMCS",
+          "PCMBZ"
+        ],
+        "required_subjects": [
+          "mathematics"
+        ],
+        "score_threshold": "score > 0 (subject availability check)",
+        "special_conditions": null
+      },
+      "BCA": {
+        "group": "Science / Technology",
+        "allowed_streams": [
+          "PCMCS",
+          "PCMBZ"
+        ],
+        "required_subjects": [
+          "english"
+        ],
+        "score_threshold": "score > 0 (subject availability check)",
+        "special_conditions": null
+      },
+      "B.Tech Electronics": {
+        "group": "Science / Technology",
+        "allowed_streams": [
+          "PCMCS",
+          "PCMBZ"
+        ],
+        "required_subjects": [
+          "physics",
+          "mathematics"
+        ],
+        "score_threshold": "score > 0 (subject availability check)",
+        "special_conditions": null
+      },
+      "MBBS \u2014 Medicine": {
+        "group": "Medical / Biology",
+        "allowed_streams": [
+          "PCMBZ",
+          "PCBZCS"
+        ],
+        "required_subjects": [
+          "english",
+          "physics",
+          "chemistry",
+          "biology"
+        ],
+        "score_threshold": "score > 0 (subject availability check)",
+        "special_conditions": "Botany/Zoology equivalence must be KNOWN for MBBS and B.Sc. Nursing"
+      },
+      "B.Sc. Nursing": {
+        "group": "Medical / Biology",
+        "allowed_streams": [
+          "PCMBZ",
+          "PCBZCS"
+        ],
+        "required_subjects": [
+          "english",
+          "physics",
+          "chemistry",
+          "biology"
+        ],
+        "score_threshold": "score > 0 (subject availability check)",
+        "special_conditions": "Botany/Zoology equivalence must be KNOWN for MBBS and B.Sc. Nursing"
+      },
+      "B.Pharm": {
+        "group": "Medical / Biology",
+        "allowed_streams": [
+          "PCMBZ",
+          "PCBZCS"
+        ],
+        "required_subjects": [
+          "chemistry",
+          "biology"
+        ],
+        "score_threshold": "score > 0 (subject availability check)",
+        "special_conditions": null
+      },
+      "Biotechnology": {
+        "group": "Medical / Biology",
+        "allowed_streams": [
+          "PCMBZ",
+          "PCBZCS"
+        ],
+        "required_subjects": [
+          "chemistry",
+          "biology"
+        ],
+        "score_threshold": "score > 0 (subject availability check)",
+        "special_conditions": null
+      },
+      "B.Com": {
+        "group": "Commerce",
+        "allowed_streams": [
+          "NON_SCIENCE"
+        ],
+        "required_subjects": [
+          "accountancy"
+        ],
+        "score_threshold": "score > 0 (subject availability check)",
+        "special_conditions": null
+      },
+      "CA": {
+        "group": "Commerce",
+        "allowed_streams": [
+          "NON_SCIENCE"
+        ],
+        "required_subjects": [
+          "accountancy",
+          "economics"
+        ],
+        "score_threshold": "score > 0 (subject availability check)",
+        "special_conditions": null
+      },
+      "CMA": {
+        "group": "Commerce",
+        "allowed_streams": [
+          "NON_SCIENCE"
+        ],
+        "required_subjects": [
+          "accountancy"
+        ],
+        "score_threshold": "score > 0 (subject availability check)",
+        "special_conditions": null
+      },
+      "CS": {
+        "group": "Commerce",
+        "allowed_streams": [
+          "NON_SCIENCE"
+        ],
+        "required_subjects": [
+          "business_studies"
+        ],
+        "score_threshold": "score > 0 (subject availability check)",
+        "special_conditions": null
+      },
+      "Banking / Finance": {
+        "group": "Commerce",
+        "allowed_streams": [
+          "NON_SCIENCE"
+        ],
+        "required_subjects": [
+          "economics"
+        ],
+        "score_threshold": "score > 0 (subject availability check)",
+        "special_conditions": null
+      },
+      "BA English": {
+        "group": "Arts / Humanities",
+        "allowed_streams": [
+          "NON_SCIENCE"
+        ],
+        "required_subjects": [
+          "english"
+        ],
+        "score_threshold": "score > 0 (subject availability check)",
+        "special_conditions": null
+      },
+      "BA Economics": {
+        "group": "Arts / Humanities",
+        "allowed_streams": [
+          "NON_SCIENCE"
+        ],
+        "required_subjects": [
+          "economics"
+        ],
+        "score_threshold": "score > 0 (subject availability check)",
+        "special_conditions": null
+      },
+      "BA History": {
+        "group": "Arts / Humanities",
+        "allowed_streams": [
+          "NON_SCIENCE"
+        ],
+        "required_subjects": [
+          "history"
+        ],
+        "score_threshold": "score > 0 (subject availability check)",
+        "special_conditions": null
+      },
+      "BA Political Science": {
+        "group": "Arts / Humanities",
+        "allowed_streams": [
+          "NON_SCIENCE"
+        ],
+        "required_subjects": [
+          "history"
+        ],
+        "score_threshold": "score > 0 (subject availability check)",
+        "special_conditions": null
+      },
+      "Journalism / Mass Communication": {
+        "group": "Arts / Humanities",
+        "allowed_streams": [
+          "NON_SCIENCE"
+        ],
+        "required_subjects": [
+          "english"
+        ],
+        "score_threshold": "score > 0 (subject availability check)",
+        "special_conditions": null
+      },
+      "Psychology": {
+        "group": "Arts / Humanities",
+        "allowed_streams": [
+          "NON_SCIENCE"
+        ],
+        "required_subjects": [
+          "english"
+        ],
+        "score_threshold": "score > 0 (subject availability check)",
+        "special_conditions": null
+      },
+      "Social Work": {
+        "group": "Arts / Humanities",
+        "allowed_streams": [
+          "NON_SCIENCE"
+        ],
+        "required_subjects": [
+          "english"
+        ],
+        "score_threshold": "score > 0 (subject availability check)",
+        "special_conditions": null
+      },
+      "BBA \u2014 Business Administration": {
+        "group": "Interdisciplinary / Open",
+        "allowed_streams": [
+          "PCMCS",
+          "PCMBZ",
+          "PCBZCS",
+          "NON_SCIENCE"
+        ],
+        "required_subjects": [
+          "english"
+        ],
+        "score_threshold": "score > 0 (subject availability check)",
+        "special_conditions": "Open to all valid streams"
+      }
+    },
+    "pre_inference_rules": {
+      "unresolved_profile_check": "mode == unknown or final_dataset_status in [UNKNOWN, BORDERLINE]",
+      "stream_support_check": "Stream must normalize to PCMCS, PCMBZ, PCBZCS, or NON_SCIENCE",
+      "science_core_check": "Science streams require core science subjects not MISSING/INVALID/UNKNOWN, and at least one science mark > 0",
+      "non_science_core_check": "NON_SCIENCE stream requires english not MISSING/INVALID/UNKNOWN"
+    }
+  }
+}

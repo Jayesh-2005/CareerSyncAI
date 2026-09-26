@@ -53,6 +53,7 @@ def train_model(test_size=0.2, random_state=42):
     f1 = f1_score(y_test, y_test_pred, average='weighted')
 
     report = classification_report(y_test, y_test_pred, target_names=label_encoder.classes_, output_dict=True)
+    assert isinstance(report, dict)
 
     metrics = {
         'best_params': grid_search.best_params_,
@@ -149,12 +150,14 @@ if __name__ == '__main__':
     print(f"F1 Score: {metrics['f1_score']:.4f}")
 
     print("\nClassification Report:")
-    for class_name, class_metrics in metrics['classification_report'].items():
-        if isinstance(class_metrics, dict):
-            print(f"\n{class_name}:")
-            print(f"  Precision: {class_metrics['precision']:.4f}")
-            print(f"  Recall: {class_metrics['recall']:.4f}")
-            print(f"  F1-Score: {class_metrics['f1-score']:.4f}")
+    report_dict = metrics['classification_report']
+    if isinstance(report_dict, dict):
+        for class_name, class_metrics in report_dict.items():
+            if isinstance(class_metrics, dict):
+                print(f"\n{class_name}:")
+                print(f"  Precision: {class_metrics['precision']:.4f}")
+                print(f"  Recall: {class_metrics['recall']:.4f}")
+                print(f"  F1-Score: {class_metrics['f1-score']:.4f}")
 
     print("\nConfusion Matrix:")
     for row in metrics['confusion_matrix']:

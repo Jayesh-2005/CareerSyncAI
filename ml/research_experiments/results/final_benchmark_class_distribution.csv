@@ -1,0 +1,18 @@
+career_class,clean_dataset_total,train_count,holdout_count,percentage_of_dataset
+Accountant,126,101,25,6.3
+Artist,67,54,13,3.35
+Banker,169,135,34,8.45
+Business Owner,309,247,62,15.45
+Construction Engineer,68,54,14,3.4
+Designer,56,45,11,2.8
+Doctor,119,95,24,5.95
+Game Developer,63,50,13,3.15
+Government Officer,61,49,12,3.05
+Lawyer,138,111,27,6.9
+Real Estate Developer,83,66,17,4.15
+Scientist,39,31,8,1.95
+Social Network Studies,223,179,44,11.15
+Software Engineer,315,252,63,15.75
+Stock Investor,73,58,15,3.65
+Teacher,59,47,12,2.95
+Writer,32,26,6,1.6
